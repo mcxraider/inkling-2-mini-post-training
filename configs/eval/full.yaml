@@ -1,7 +1,7 @@
 experiment: eval_full
 seed: 42
 split: test
-benchmark_dir: data/benchmarks
+benchmark_dir: data/benchmarks/singlish
 tasks: [sg_gen, sg_comp, minimal_pairs]
 judge_model_env: OPENAI_JUDGE_MODEL
 style_guide: prompts/style_guide.md

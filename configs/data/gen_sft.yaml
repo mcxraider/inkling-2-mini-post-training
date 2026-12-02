@@ -2,7 +2,7 @@ experiment: gen_sft
 provider: kimi
 model_env: KIMI_MODEL
 seed: 42
-seeds: data/raw/seeds.jsonl
+seeds: null
 output_root: data/generated
 style_guide: prompts/style_guide.md
 prompts:

@@ -4,7 +4,18 @@ UV ?= uv
 RUN = $(UV) run --locked --isolated
 ARGS ?=
 
-.PHONY: test screen-baseline generate generate-replay build-mix train-sft train-sft-pilot eval-fast eval-full sample-for-dpo judge-pairs train-dpo
+EXTERNAL_SOURCES = tulu3_mixture tulu3_if numinamath xlam hermes_fc ultrachat wikipedia_en wildguardmix coconot
+SINGLISH_BENCHMARKS = sg_gen sg_comp minimal_pairs mcq register_leakage
+REGRESSION_BENCHMARKS = ifeval gsm8k math_500 bfcl flores_200 xstest
+BENCHMARK_DIRS = $(addprefix data/benchmarks/singlish/,$(SINGLISH_BENCHMARKS)) \
+	$(addprefix data/benchmarks/regression/,$(REGRESSION_BENCHMARKS))
+
+.PHONY: init-data test screen-baseline generate generate-replay build-mix train-sft train-sft-pilot eval-fast eval-full sample-for-dpo judge-pairs train-dpo
+
+init-data:
+	mkdir -p $(addprefix data/external/,$(EXTERNAL_SOURCES)) \
+		data/generated data/filtered data/processed/sft_v1 data/preference/dpo_v1 \
+		$(addsuffix /dev,$(BENCHMARK_DIRS)) $(addsuffix /test,$(BENCHMARK_DIRS))
 
 test:
 	$(RUN) pytest

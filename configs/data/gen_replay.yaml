@@ -1,8 +1,8 @@
 experiment: gen_replay
-provider: kimi
-model_env: KIMI_MODEL
+provider: inkling_base
+model_env: INKLING_BASE_MODEL
 seed: 42
-seeds: data/raw/replay_seeds.jsonl
+seeds: null
 output_root: data/generated
 style_guide: prompts/style_guide.md
 prompts:

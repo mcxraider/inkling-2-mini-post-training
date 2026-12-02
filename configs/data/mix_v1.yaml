@@ -1,7 +1,7 @@
 experiment: mix_v1
 seed: 42
-gold_dir: data/gold
 generation_runs: []
+filtered_root: data/filtered
 benchmark_dir: data/benchmarks
 validation_fraction: 0.1
 output_dir: data/processed/sft_v1

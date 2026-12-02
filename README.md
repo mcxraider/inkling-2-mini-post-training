@@ -22,13 +22,26 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 │   ├── judge/       rubric_gen.jinja, pairwise_dpo.jinja
 │   └── style_guide.md         # What counts as good Singlish
 │
-├── data/                      # Mostly gitignored. Preserve prior artifact versions.
-│   ├── gold/                  # 150–300 hand-written examples, tracked in Git
-│   ├── raw/                   # Real Singlish seeds
-│   ├── generated/<run_id>/    # Raw Kimi outputs saved for re-filtering
-│   ├── processed/sft_v1/      # train.jsonl, val.jsonl, manifest.json
-│   ├── preference/dpo_v1/     # Samples, human labels, judge labels, and pairs
-│   └── benchmarks/            # sg_gen/, sg_comp/, minimal_pairs/ with dev and test splits, plus CHECKSUMS
+├── data/                      # Gitignored. Create the directory tree with make init-data.
+│   ├── external/              # Downloaded prompts and inputs, one directory per source
+│   │   ├── tulu3_mixture/
+│   │   ├── tulu3_if/
+│   │   ├── numinamath/        # GSM8K and MATH sources excluded
+│   │   ├── xlam/
+│   │   ├── hermes_fc/
+│   │   ├── ultrachat/
+│   │   ├── wikipedia_en/      # Translation inputs
+│   │   ├── wildguardmix/
+│   │   └── coconot/
+│   ├── generated/<run_id>/    # Raw, unfiltered outputs
+│   │   ├── kimi/              # Singlish tasks, formal English, neighbouring languages, safety rewrites
+│   │   └── inkling_base/      # Replay and safety answers
+│   ├── filtered/<run_id>/     # Survivors and drop_log.jsonl with a reason per drop
+│   ├── processed/sft_v1/      # train.jsonl, val.jsonl, and manifest.json with slice counts
+│   ├── preference/dpo_v1/     # SFT samples, 50 human labels, GPT-6.2 labels, judge agreement, and pairs
+│   └── benchmarks/            # dev and test splits, plus CHECKSUMS
+│       ├── singlish/          # sg_gen, sg_comp, minimal_pairs, mcq, register_leakage
+│       └── regression/        # ifeval, gsm8k (test), math_500, bfcl (subset), flores_200 (devtest), xstest
 │
 ├── src/singlish/              # Importable library code
 │   ├── data/      schema.py, grid.py, generate.py, filters.py, dedup.py,
@@ -70,6 +83,7 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 From this directory, use Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
 
 ```sh
+make init-data
 make test
 make generate ARGS=--check
 make train-sft ARGS=--check
@@ -85,16 +99,20 @@ The numbered scripts and Make targets validate their YAML and prompt templates w
 | Step | Make targets | Intended outcome |
 | --- | --- | --- |
 | 01 | `screen-baseline` | Screen candidate base models on development benchmarks |
-| 02 | `generate`, `generate-replay` | Preserve raw Kimi responses under `data/generated/<run_id>/` |
+| 02 | `generate`, `generate-replay` | Preserve raw responses in the provider subdirectory under `data/generated/<run_id>/` |
 | 03 | `build-mix` | Filter, deduplicate, decontaminate, and create the SFT split and manifest |
 | 04 | `train-sft-pilot`, `train-sft` | Train SFT adapters from a selected base checkpoint |
 | 05 | `eval-fast`, `eval-full` | Evaluate development and held-out test splits, respectively |
 | 06–07 | `sample-for-dpo`, `judge-pairs` | Prepare candidate responses and preference labels |
 | 08 | `train-dpo` | Train on chosen and rejected response pairs |
 
-Keep experiment settings in `configs/` and prompt text in `prompts/`. Add the 150–300 hand-written examples to `data/gold/` and keep benchmark releases under `data/benchmarks/` with SHA-256 checksums.
+Keep experiment settings in `configs/` and prompt text in `prompts/`. Each downloaded source under `data/external/` has a `manifest.json` recording its Hugging Face revision, the filters applied, and the retained row count. Set `seeds` in each generation config to the relevant file under `data/external/<source>/` once the inputs are available. Configure the replay model with `INKLING_BASE_MODEL`.
 
-Store the SFT mix as `train.jsonl`, `val.jsonl`, and `manifest.json` under `data/processed/sft_v1/`. Keep candidate samples, human labels, judge labels, and final pairs under `data/preference/dpo_v1/`. Use a fresh run ID or dataset version for each revision and preserve prior artifacts. Record resolved config, metrics, and samples under `outputs/runs/<run_id>/`.
+For hand-written examples, use JSONL with an `id` and `messages` in each row. Messages may start with a system message and then alternate between user and assistant, ending with an assistant response.
+
+Use benchmark `dev` splits for iteration and reserve `test` splits for held-out evaluation. Check training prompts against both splits in both benchmark families before mixing the training data. Record SHA-256 hashes for released benchmark files in `data/benchmarks/CHECKSUMS` using paths relative to `data/benchmarks/`.
+
+Use a fresh run ID or dataset version for each revision and preserve prior artifacts. Record resolved config, metrics, and samples under `outputs/runs/<run_id>/`.
 
 ## Results
 

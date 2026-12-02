@@ -1,7 +1,7 @@
 experiment: eval_fast
 seed: 42
 split: dev
-benchmark_dir: data/benchmarks
+benchmark_dir: data/benchmarks/singlish
 tasks: [sg_gen, sg_comp, minimal_pairs]
 max_examples_per_task: 20
 judge_model_env: OPENAI_JUDGE_MODEL
