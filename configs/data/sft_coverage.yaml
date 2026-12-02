@@ -1,0 +1,328 @@
+singlish:
+  en2sg:
+    rewrite: 1800
+  sg2en:
+    literal: 900
+    meaning_and_tone: 540
+  comprehension:
+    paraphrase: 400
+    particle_function: 300
+    expression_in_context: 300
+    implied_meaning: 240
+    chat_qa: 200
+  conversation:
+    english_reply: 600
+    singlish_reply: 500
+    professional_reply: 340
+  paragraph:
+    en_paragraph_to_singlish: 300
+    scene_to_singlish: 300
+    sg_paragraph_to_english: 120
+  dual_register:
+    formal_to_singlish: 180
+    side_by_side: 180
+formal_en:
+  formal_to_formal: 750
+  singlish_to_formal: 500
+  professional_reply: 250
+neighbour:
+  Manglish: 520
+  Malay: 384
+  Mandarin: 320
+  Tamil: 320
+  Indonesian: 256
+domains:
+  food and hawker centres: 864
+  family and home: 864
+  work and office: 864
+  friends and social: 720
+  school and university: 648
+  National Service: 576
+  transport and MRT: 504
+  shopping and money: 504
+  online and gaming: 504
+  housing and neighbours: 432
+  festivals: 360
+  health and clinics: 360
+settings:
+  food and hawker centres:
+  - sharing a table during lunch
+  - collecting a takeaway order
+  - checking who paid for drinks
+  family and home:
+  - dividing chores after dinner
+  - changing plans for a family visit
+  - checking where something was put
+  work and office:
+  - sorting out a missed handover
+  - changing a meeting time
+  - asking for an update before a deadline
+  friends and social:
+  - making weekend plans
+  - waiting for a late friend
+  - remembering who was invited
+  school and university:
+  - organising a group assignment
+  - returning something borrowed
+  - finding a room before class
+  National Service:
+  - checking a duty handover
+  - arranging equipment collection
+  - coordinating after a routine briefing
+  transport and MRT:
+  - choosing a route after a delay
+  - deciding where to meet at a station
+  - checking directions at an interchange
+  shopping and money:
+  - splitting a payment
+  - returning an item
+  - checking what a promotion includes
+  online and gaming:
+  - coordinating with a game teammate
+  - sorting out a missed group message
+  - arranging an online meetup
+  housing and neighbours:
+  - asking about shared corridor space
+  - coordinating a repair visit
+  - following up on a delivery
+  festivals:
+  - arranging a gathering
+  - assigning food to bring
+  - checking plans after a schedule change
+  health and clinics:
+  - checking an appointment time
+  - arranging a ride home
+  - locating the correct counter
+speech_acts:
+- request
+- inform
+- ask for clarification
+- offer
+- agree
+- decline
+- remind
+- express an opinion
+tones:
+- neutral
+- friendly
+- amused
+- concerned
+- frustrated
+relationships:
+- close_relationship
+- acquaintance
+- professional_relationship
+- stranger
+features:
+  discourse_particles:
+    subfeatures:
+      common_particle:
+        minimum: 300
+        items:
+          lah:
+          - assuring
+          - softening
+          - emphasising
+          leh:
+          - mild objection
+          - seeking agreement
+          - softening
+          lor:
+          - resignation
+          - obvious consequence
+          meh:
+          - doubt
+          - surprise
+          sia:
+          - emphasis
+          - surprise
+          what:
+          - asserting a fact already known
+          - correcting an assumption
+          ah:
+          - drawing attention
+          - seeking agreement
+          - softening
+          one:
+          - emphatic assertion
+          - habitual characterisation
+      less_common_particle:
+        minimum: 75
+        items:
+          hor:
+          - checking agreement
+          mah:
+          - giving an obvious explanation
+          nia:
+          - restricting to only this much
+          hah:
+          - marking surprise or asking for confirmation
+          ya:
+          - acknowledging
+      exclamation:
+        minimum: 150
+        items:
+        - walao
+        - wah lau eh
+        - wah piang
+        - alamak
+        - aiyo
+        - aiyah
+        - haiz
+  grammar_syntax:
+    subfeatures:
+      sentence_structure:
+        minimum: 300
+        items:
+        - topic first
+        - dropped subject or pronoun
+        - dropped copula
+        - no article
+        - no plural suffix
+        - unmarked tense
+      particle_free:
+        minimum: 300
+        items:
+        - Singlish grammar or vocabulary with no particles
+  aspect_time:
+    subfeatures:
+      time_aspect:
+        minimum: 200
+        items:
+        - already
+        - liao
+        - still
+        - never meaning did not
+        - last time meaning previously
+        - next time meaning later
+  modal_existential:
+    subfeatures:
+      got:
+        minimum: 200
+        items:
+        - got meaning there is
+        - got meaning have
+        - got meaning did
+        - got or not
+      ability_permission:
+        minimum: 200
+        items:
+        - can
+        - cannot
+        - can or not
+        - cannot make it
+  questions_negation:
+    subfeatures:
+      question:
+        minimum: 200
+        items:
+        - or not
+        - anot
+        - is it
+        - what for
+        - how come
+        - rhetorical question
+      negation:
+        minimum: 150
+        items:
+        - where got
+        - cannot be
+        - never meaning did not
+        - sure or not
+        - don't play play
+  verb_constructions:
+    subfeatures:
+      passive_causative:
+        minimum: 150
+        items:
+        - kena plus verb or noun
+        - give meaning let
+      verb_sense:
+        minimum: 100
+        items:
+        - on or off the light
+        - borrow meaning lend
+        - follow meaning go with
+        - keep meaning put away
+        - send meaning take someone somewhere
+  degree_reduplication:
+    subfeatures:
+      degree:
+        minimum: 150
+        items:
+        - damn
+        - very
+        - super
+        - until as degree
+        - so ... for what
+      reduplication:
+        minimum: 100
+        items:
+        - quiet quiet
+        - slowly slowly
+        - see see
+        - wait wait
+        - try try
+  local_vocabulary:
+    subfeatures:
+      vocabulary:
+        minimum: 5
+        items:
+        - sian
+        - paiseh
+        - kiasu
+        - jialat
+        - bo jio
+        - kaypoh
+        - suay
+        - siao
+        - bo bian
+        - ho seh
+        - chao keng
+        - makan
+        - kena
+        - alamak
+        - lepak
+        - habis
+        - tahan
+        - agak agak
+        - gostan
+        - jalan jalan
+        - kancheong
+        - ham sup
+        - sui
+        - chi sin
+        - jiayou
+        - suan le
+        - mafan
+        - bu yao
+        - hai shi
+        - goondu
+        - mama shop
+        - thambi
+        - shag
+        - pangseh
+        - fly kite
+        - onz
+        - chio
+        - atas
+        - cmi
+        - kopi-o kosong
+        - teh peng
+        - ah gong
+        - last time ah
+        - chope
+  pragmatics:
+    subfeatures:
+      pragmatics:
+        minimum: 150
+        items:
+        - sarcasm
+        - understatement
+        - indirect request
+        - indirect refusal
+        - resignation
+        - face-saving
+        - natural mild profanity
+tone_fraction: 0.3
+vocabulary_bank: configs/data/vocabulary.yaml

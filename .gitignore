@@ -12,3 +12,6 @@ dist/
 /outputs/**/*
 !/outputs/runs/
 !/outputs/runs/.gitkeep
+
+# macOS
+.DS_Store

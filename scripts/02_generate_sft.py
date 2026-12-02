@@ -1,5 +1,5 @@
-from singlish.utils.run import run_stage
+from singlish.data.generate import main
 
 
 if __name__ == "__main__":
-    run_stage("Generate training examples")
+    raise SystemExit(main())

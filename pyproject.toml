@@ -7,10 +7,32 @@ requires-python = ">=3.11"
 dependencies = [
     "jinja2>=3.1,<4",
     "pyyaml>=6,<7",
+    "requests>=2.32,<3",
 ]
 
 [dependency-groups]
 dev = ["pytest>=8,<10"]
+external = [
+    "huggingface-hub>=1,<2",
+    "ijson>=3.3,<4",
+    "jsonschema>=4,<5",
+    "lingua-language-detector>=2,<3",
+    "onnxruntime>=1.20,<2",
+    "pyarrow>=18",
+    "pysbd>=0.3,<0.4",
+    "tokenizers>=0.21,<1",
+]
+pipeline = [
+    { include-group = "external" },
+    "sacrebleu>=2.4,<3",
+    "sympy>=1.13,<2",
+    "scipy>=1.14,<2",
+    "transformers>=5,<6",
+]
+
+[tool.uv.dependency-groups]
+external = { requires-python = "==3.12.*" }
+pipeline = { requires-python = "==3.12.*" }
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]

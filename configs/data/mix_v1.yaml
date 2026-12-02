@@ -1,7 +1,85 @@
-experiment: mix_v1
+experiment: mix_v2
 seed: 42
 generation_runs: []
+input_files: []
 filtered_root: data/filtered
 benchmark_dir: data/benchmarks
-validation_fraction: 0.1
-output_dir: data/processed/sft_v1
+coverage: configs/data/sft_coverage.yaml
+validation_fraction: 0.05
+output_dir: data/processed/sft_v2
+selection_time_limit: 60
+refill:
+  enabled: true
+  max_rounds: 2
+  candidate_fraction: 0.25
+  generation_config: configs/data/gen_sft.yaml
+  replay_config: configs/data/gen_replay.yaml
+tokenizer:
+  model: null  # Or INKLING_BASE_MODEL.
+  revision: null  # Or INKLING_BASE_REVISION; must be pinned before release.
+  reasoning_field: reasoning_content
+  max_length: 2048
+judge:
+  prompt_version: quality-v2
+  reasoning_effort: low
+  requests_per_minute: 30
+  max_tokens: 2000
+judge_stability:
+  fraction: 0.01
+  max_records: 20
+embedding:
+  repo: intfloat/multilingual-e5-small
+  revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+benchmark_splits:
+  - singlish/sg_gen/dev
+  - singlish/sg_gen/test
+  - singlish/sg_comp/dev
+  - singlish/sg_comp/test
+  - singlish/minimal_pairs/dev
+  - singlish/minimal_pairs/test
+  - singlish/mcq/dev
+  - singlish/mcq/test
+  - singlish/register_leakage/dev
+  - singlish/register_leakage/test
+  - regression/ifeval/test
+  - regression/gsm8k/test
+  - regression/math_500/test
+  - regression/bfcl/test
+  - regression/flores_200/test
+  - regression/xstest/test
+  - regression/rabakbench/test
+quotas:
+  singlish/en2sg/rewrite: 1800
+  singlish/sg2en/literal: 900
+  singlish/sg2en/meaning_and_tone: 540
+  singlish/comprehension/paraphrase: 400
+  singlish/comprehension/particle_function: 300
+  singlish/comprehension/expression_in_context: 300
+  singlish/comprehension/implied_meaning: 240
+  singlish/comprehension/chat_qa: 200
+  singlish/conversation/english_reply: 600
+  singlish/conversation/singlish_reply: 500
+  singlish/conversation/professional_reply: 340
+  singlish/paragraph/en_paragraph_to_singlish: 300
+  singlish/paragraph/scene_to_singlish: 300
+  singlish/paragraph/sg_paragraph_to_english: 120
+  singlish/dual_register/formal_to_singlish: 180
+  singlish/dual_register/side_by_side: 180
+  formal_en/formal_to_formal: 600
+  formal_en/singlish_to_formal: 400
+  formal_en/professional_reply: 200
+  neighbour/Manglish: 400
+  neighbour/Malay: 300
+  neighbour/Mandarin: 250
+  neighbour/Tamil: 250
+  neighbour/Indonesian: 200
+  replay/general: 600
+  replay/constrained: 300
+  replay/school: 300
+  replay/competition: 150
+  replay/single_turn: 250
+  replay/multi_step: 200
+  replay/multi_turn: 200
+  safety/harmful_english: 100
+  safety/harmful_singlish: 50
+  safety/harmless: 50

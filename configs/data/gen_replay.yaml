@@ -1,9 +1,24 @@
 experiment: gen_replay
 provider: inkling_base
 model_env: INKLING_BASE_MODEL
+base_url_env: SGLANG_BASE_URL
 seed: 42
-seeds: null
+external_root: data/external
+external_release: v2
 output_root: data/generated
+max_tokens: 4096
+temperature: 0
+requests_per_minute: 30
+max_tool_steps: 20
 style_guide: prompts/style_guide.md
 prompts:
   replay: prompts/generation/replay.jinja
+sources:
+  tulu3_mixture: {count: 900, mix: replay, task: chat, subtype: general}
+  tulu3_if: {count: 450, mix: replay, task: chat, subtype: constrained}
+  numinamath: {count: 675, mix: replay, task: math}
+  xlam: {count: 375, mix: replay, task: tool, subtype: single_turn}
+  hermes_fc: {count: 300, mix: replay, task: tool, subtype: multi_step}
+  ultrachat: {count: 300, mix: replay, task: chat, subtype: multi_turn}
+  wildguardmix: {count: 195, mix: safety, task: refusal}
+  coconot: {count: 65, mix: safety, task: refusal, subtype: harmless}

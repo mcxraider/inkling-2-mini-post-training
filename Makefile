@@ -6,11 +6,14 @@ ARGS ?=
 
 EXTERNAL_SOURCES = tulu3_mixture tulu3_if numinamath xlam hermes_fc ultrachat wikipedia_en wildguardmix coconot
 SINGLISH_BENCHMARKS = sg_gen sg_comp minimal_pairs mcq register_leakage
-REGRESSION_BENCHMARKS = ifeval gsm8k math_500 bfcl flores_200 xstest
+REGRESSION_BENCHMARKS = ifeval gsm8k math_500 bfcl flores_200 xstest rabakbench
 BENCHMARK_DIRS = $(addprefix data/benchmarks/singlish/,$(SINGLISH_BENCHMARKS)) \
 	$(addprefix data/benchmarks/regression/,$(REGRESSION_BENCHMARKS))
 
-.PHONY: init-data test screen-baseline generate generate-replay build-mix train-sft train-sft-pilot eval-fast eval-full sample-for-dpo judge-pairs train-dpo
+.PHONY: init-data pull-external test screen-baseline generate generate-replay build-mix train-sft train-sft-pilot eval-fast eval-full sample-for-dpo judge-pairs train-dpo
+
+pull-external:
+	$(RUN) --python 3.12 --group external $(if $(wildcard .env),--env-file .env) python src/data/pull_external.py $(ARGS)
 
 init-data:
 	mkdir -p $(addprefix data/external/,$(EXTERNAL_SOURCES)) \
@@ -18,19 +21,19 @@ init-data:
 		$(addsuffix /dev,$(BENCHMARK_DIRS)) $(addsuffix /test,$(BENCHMARK_DIRS))
 
 test:
-	$(RUN) pytest
+	$(RUN) --python 3.12 --group pipeline pytest
 
 screen-baseline:
 	$(RUN) python scripts/01_screen_baseline.py --config configs/eval/fast.yaml $(ARGS)
 
 generate:
-	$(RUN) python scripts/02_generate_sft.py --config configs/data/gen_sft.yaml $(ARGS)
+	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/02_generate_sft.py --config configs/data/gen_sft.yaml $(ARGS)
 
 generate-replay:
-	$(RUN) python scripts/02_generate_sft.py --config configs/data/gen_replay.yaml $(ARGS)
+	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/02_generate_sft.py --config configs/data/gen_replay.yaml $(ARGS)
 
 build-mix:
-	$(RUN) python scripts/03_build_mix.py --config configs/data/mix_v1.yaml $(ARGS)
+	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/03_build_mix.py --config configs/data/mix_v1.yaml $(ARGS)
 
 train-sft-pilot:
 	$(RUN) python scripts/04_train_sft.py --config configs/train/sft_pilot.yaml $(ARGS)

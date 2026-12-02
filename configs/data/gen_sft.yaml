@@ -1,11 +1,29 @@
 experiment: gen_sft
 provider: kimi
-model_env: KIMI_MODEL
 seed: 42
-seeds: null
 output_root: data/generated
 style_guide: prompts/style_guide.md
 prompts:
-  en2sg: prompts/generation/en2sg.jinja
-  sg2en: prompts/generation/sg2en.jinja
-  comprehension: prompts/generation/comprehension.jinja
+  teacher: prompts/generation/kimi_sft.jinja
+coverage: configs/data/sft_coverage.yaml
+workers: 3
+requests_per_minute: 30
+tokens_per_minute: null
+max_tokens: 4000
+reasoning_effort: low
+
+# Optional approved sources replace synthetic jobs within the existing plan.
+authentic_inputs: null
+authentic_fraction: 0.20
+wikipedia_inputs: null
+benchmark_dir: data/benchmarks
+external_config: configs/data/external_v1.yaml
+# Planning and task-answering calls both use low effort. Outer planning traces
+# stay in the checkpoint; only task-answering traces enter training messages.
+answer_reasoning_effort: low
+
+# Optional accounting assumptions. Null rates keep cost unknown.
+pricing:
+  currency: USD
+  input_per_million: null
+  output_per_million: null

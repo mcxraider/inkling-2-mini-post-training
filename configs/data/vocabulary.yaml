@@ -1,0 +1,635 @@
+version: v1
+entries:
+- id: sian
+  expression: sian
+  meaning: bored, weary or fed up
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - hokkien_teochew
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: paiseh
+  expression: paiseh
+  meaning: embarrassed; 'sorry' for a small imposition
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - hokkien_teochew
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: kiasu
+  expression: kiasu
+  meaning: afraid of losing out; overly competitive
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - hokkien_teochew
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: jialat
+  expression: jialat
+  meaning: terrible; in serious trouble
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - hokkien_teochew
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: bo_jio
+  expression: bo jio
+  meaning: '''didn''t invite me'', a complaint about being left out'
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts:
+  - friends and social
+  - online and gaming
+  origins:
+  - hokkien_teochew
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: kaypoh
+  expression: kaypoh
+  meaning: nosy; a busybody
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - hokkien_teochew
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: suay
+  expression: suay
+  meaning: unlucky
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - hokkien_teochew
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: siao
+  expression: siao
+  meaning: crazy or ridiculous
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - hokkien_teochew
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: bo_bian
+  expression: bo bian
+  meaning: no choice; nothing can be done
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - hokkien_teochew
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: ho_seh
+  expression: ho seh
+  meaning: great or awesome, as approval
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - hokkien_teochew
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: chao_keng
+  expression: chao keng
+  meaning: faking illness or malingering to skip duty
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts:
+  - National Service
+  - work and office
+  origins:
+  - hokkien_teochew
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: makan
+  expression: makan
+  meaning: eat; food or a meal
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - malay
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: kena
+  expression: kena
+  meaning: suffer or be hit by something unpleasant
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - malay
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: alamak
+  expression: alamak
+  meaning: exclamation of dismay or alarm, like 'oh no'
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - malay
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: lepak
+  expression: lepak
+  meaning: hang out or loaf around
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - malay
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: habis
+  expression: habis
+  meaning: finished or used up; done for
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - malay
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: tahan
+  expression: tahan
+  meaning: endure or put up with
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - malay
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: agak_agak
+  expression: agak agak
+  meaning: estimate roughly; use one's judgement
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - malay
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: gostan
+  expression: gostan
+  meaning: reverse a vehicle; back off
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts:
+  - transport and MRT
+  origins:
+  - malay
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: jalan_jalan
+  expression: jalan jalan
+  meaning: go out for a stroll or outing
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts:
+  - friends and social
+  - shopping and money
+  origins:
+  - malay
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: kancheong
+  expression: kancheong
+  meaning: anxious, flustered or rushing
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - cantonese
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: ham_sup
+  expression: ham sup
+  meaning: lecherous or pervy (mildly rude)
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - cantonese
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: sui
+  expression: sui
+  meaning: pretty or nice-looking
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - cantonese
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: chi_sin
+  expression: chi sin
+  meaning: crazy or mad
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - cantonese
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: jiayou
+  expression: jiayou
+  meaning: '''add oil''; keep going, you can do it'
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - mandarin
+  origin_status: unverified
+  code_switching: true
+  variants: []
+- id: suan_le
+  expression: suan le
+  meaning: forget it; let it go (dropping a matter)
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - mandarin
+  origin_status: unverified
+  code_switching: true
+  variants: []
+- id: mafan
+  expression: mafan
+  meaning: troublesome; a hassle
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - mandarin
+  origin_status: unverified
+  code_switching: true
+  variants: []
+- id: bu_yao
+  expression: bu yao
+  meaning: don't want; no thanks
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - mandarin
+  origin_status: unverified
+  code_switching: true
+  variants: []
+- id: hai_shi
+  expression: hai shi
+  meaning: '''or'' in a choice, or ''still / better to'' (还是)'
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - mandarin
+  origin_status: unverified
+  code_switching: true
+  variants: []
+- id: goondu
+  expression: goondu
+  meaning: fool or idiot (mild insult)
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - tamil
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: mama_shop
+  expression: mama shop
+  meaning: small neighbourhood provision shop
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts:
+  - shopping and money
+  - housing and neighbours
+  origins:
+  - tamil
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: thambi
+  expression: thambi
+  meaning: younger brother; friendly address for a younger man
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts:
+  - friends and social
+  - shopping and money
+  origins:
+  - tamil
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: shag
+  expression: shag
+  meaning: exhausted or worn out
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - youth
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: pangseh
+  expression: pangseh
+  meaning: stand someone up; bail on plans
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - youth
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: fly_kite
+  expression: fly kite
+  meaning: stand someone up; break a promise to meet
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - youth
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: onz
+  expression: onz
+  meaning: agreed; it's on
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - youth
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: chio
+  expression: chio
+  meaning: pretty or attractive
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - youth
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: atas
+  expression: atas
+  meaning: posh, high-class or snobbish
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - youth
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: cmi
+  expression: cmi
+  meaning: '''cannot make it''; not good enough'
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts: []
+  origins:
+  - youth
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: kopi_o_kosong
+  expression: kopi-o kosong
+  meaning: black coffee without sugar, as a drink order
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts:
+  - food and hawker centres
+  origins:
+  - older
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: teh_peng
+  expression: teh peng
+  meaning: iced milk tea, as a drink order
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts:
+  - food and hawker centres
+  origins:
+  - older
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: ah_gong
+  expression: ah gong
+  meaning: grandfather
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts:
+  - family and home
+  origins:
+  - older
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: last_time_ah
+  expression: last time ah
+  meaning: '''in the past...'', opening a reminiscence'
+  usage: Use with the stated meaning in a compatible situation; do not force insertion.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts:
+  - family and home
+  - friends and social
+  origins:
+  - older
+  origin_status: unverified
+  code_switching: false
+  variants: []
+- id: chope
+  expression: chope
+  meaning: reserve a seat or spot
+  usage: Reserve a seat or place; often used with tables or seats.
+  registers:
+  - light
+  - medium
+  - heavy
+  contexts:
+  - food and hawker centres
+  - friends and social
+  origins: []
+  origin_status: unverified
+  code_switching: false
+  variants: []
