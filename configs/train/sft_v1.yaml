@@ -1,0 +1,9 @@
+experiment: sft_v1
+method: sft
+base_model: null
+base_revision: null
+seed: 42
+dataset_dir: data/processed/sft_v1
+assistant_only_loss: true
+epochs: 1
+output_root: outputs/runs

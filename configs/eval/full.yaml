@@ -1,0 +1,10 @@
+experiment: eval_full
+seed: 42
+split: test
+benchmark_dir: data/benchmarks
+tasks: [sg_gen, sg_comp, minimal_pairs]
+judge_model_env: OPENAI_JUDGE_MODEL
+style_guide: prompts/style_guide.md
+prompts:
+  rubric: prompts/judge/rubric_gen.jinja
+output_root: outputs/runs

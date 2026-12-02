@@ -1,0 +1,11 @@
+experiment: gen_sft
+provider: kimi
+model_env: KIMI_MODEL
+seed: 42
+seeds: data/raw/seeds.jsonl
+output_root: data/generated
+style_guide: prompts/style_guide.md
+prompts:
+  en2sg: prompts/generation/en2sg.jinja
+  sg2en: prompts/generation/sg2en.jinja
+  comprehension: prompts/generation/comprehension.jinja

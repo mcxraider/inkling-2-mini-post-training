@@ -1,0 +1,10 @@
+experiment: dpo_v1
+method: dpo
+initial_checkpoint: null
+seed: 42
+preference_dir: data/preference/dpo_v1
+judge_model_env: OPENAI_JUDGE_MODEL
+style_guide: prompts/style_guide.md
+prompts:
+  pairwise: prompts/judge/pairwise_dpo.jinja
+output_root: outputs/runs

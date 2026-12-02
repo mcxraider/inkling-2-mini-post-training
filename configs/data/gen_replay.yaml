@@ -1,0 +1,9 @@
+experiment: gen_replay
+provider: kimi
+model_env: KIMI_MODEL
+seed: 42
+seeds: data/raw/replay_seeds.jsonl
+output_root: data/generated
+style_guide: prompts/style_guide.md
+prompts:
+  replay: prompts/generation/replay.jinja
