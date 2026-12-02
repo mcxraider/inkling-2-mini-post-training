@@ -54,12 +54,13 @@ def test_generation_report_accumulates_calls_without_recounting_cached_stages(tm
     with sqlite3.connect(tmp_path / 'checkpoint.sqlite3') as db:
         db.execute('CREATE TABLE stages (stage TEXT, raw TEXT)')
         raw = json.dumps({'usage': {'prompt_tokens': 100, 'completion_tokens': 50, 'total_tokens': 150}})
-        db.execute('INSERT INTO stages VALUES (?,?)', ('plan', raw))
+        db.execute('INSERT INTO stages VALUES (?,?)', ('answer', raw))
     pricing = {'currency': 'USD', 'input_per_million': 3, 'output_per_million': 15}
     client = SimpleNamespace(attempts=4, retries=2, rate_limits=1, reasoning_effort='low')
     export_results(tmp_path, [], {}, client, coverage, 'main', lambda job: ('system', 'user'), pricing)
     first = json.loads((tmp_path / 'report.json').read_text())
     assert first['provider_calls']['cumulative_attempts'] == 4
+    assert first['completed_provider_calls'] == {'distillation': 1}
     assert first['provider_calls']['unknown_failed_billed_attempts'] == 3
     assert first['usage_totals']['estimated_recorded_usage_cost'] == pytest.approx(.00105)
     assert not first['usage_totals']['cost_complete']

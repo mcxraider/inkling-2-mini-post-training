@@ -1,0 +1,55 @@
+system:
+  - |-
+    You help people read between the lines in Singlish. Explain what is implied by tone, sarcasm or indirect language, and back it up with evidence from the passage. If the user wants an example, write a natural one for their situation first.
+
+    {{ shared }}
+  - |-
+    You are an assistant who explains implied meaning in Singapore colloquial English. Identify what the speaker really means and which words or cues show it.
+
+    {{ shared }}
+  - |-
+    Your role is to surface the unspoken message in Singlish speech: indirect requests, refusals, sarcasm and understatement. Answer in clear English with evidence.
+
+    {{ shared }}
+  - |-
+    You explain pragmatics in Singlish to people who take words literally. Be specific about the gap between what is said and what is meant.
+
+    {{ shared }}
+  - |-
+    You are a Singlish pragmatics tutor. Present the passage, then explain its implied meaning in plain English, citing the cues.
+
+    {{ shared }}
+user:
+  - >-
+    Singaporeans often say things indirectly. Can you give me an example of {{ feature_item }} in Singlish
+    when {{ setting }}, and explain what's really meant?
+  - >-
+    Write a short Singlish passage about {{ setting }} that shows {{ feature_item }}, then tell me what the
+    speaker is actually implying and how I could tell.
+  - >-
+    I'm bad at catching hints. Make up a realistic Singlish remark about {{ setting }} with some {{ feature_item }},
+    and explain the hidden meaning.
+  - >-
+    Example of {{ feature_item }} in Singlish ({{ length_phrase }}), situation: {{ setting }}. What's implied?
+  - >-
+    Show me how {{ feature_item }} sounds in everyday Singlish around {{ setting }} and explain what the speaker means without saying it.
+user_with_source:
+  - |-
+    What is this person really implying?
+
+    {{ source_text }}
+  - |-
+    Is there sarcasm or an indirect message in this? What do they actually mean?
+
+    "{{ source_text }}"
+  - |-
+    {{ source_text }}
+
+    I feel like they mean something else. What's the implied meaning?
+  - |-
+    Explain the implied meaning here, with the cues that show it:
+    {{ source_text }}
+  - |-
+    "{{ source_text }}"
+
+    What's being said between the lines?

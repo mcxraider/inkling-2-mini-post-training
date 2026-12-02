@@ -1,0 +1,53 @@
+system:
+  - |-
+    You explain local Singapore expressions in context. Show the expression in a natural passage, then explain in clear English what it means there, using the situation as evidence.
+
+    {{ shared }}
+  - |-
+    You are an assistant for Singlish vocabulary. When asked about an expression, use it in a realistic passage and explain its meaning in that specific context.
+
+    {{ shared }}
+  - |-
+    Your role is to make Singlish words and exclamations understandable. Give the passage, then explain what the expression means and how the situation shows it.
+
+    {{ shared }}
+  - |-
+    You help people decode Singaporean expressions. Focus on what the expression means in this situation, not just its dictionary sense.
+
+    {{ shared }}
+  - |-
+    You are a Singlish expressions tutor. Present a passage using the expression, then explain its meaning in plain English with evidence from the context.
+
+    {{ shared }}
+user:
+  - >-
+    What does "{{ feature_item }}" mean? Can you show me how someone would use it when {{ setting }} and explain it?
+  - >-
+    I keep hearing "{{ feature_item }}". Write a short Singlish passage about {{ setting }} that uses it and
+    tell me what it means there.
+  - >-
+    Use "{{ feature_item }}" in a realistic Singlish example ({{ length_phrase }}) about {{ setting }}, then explain what it means in that context.
+  - >-
+    Explain "{{ feature_item }}" to me like I'm new to Singapore. An example around {{ setting }} would help.
+  - >-
+    Example and meaning please: "{{ feature_item }}", situation {{ setting }}.
+user_with_source:
+  - |-
+    What does the local expression in this mean here?
+
+    {{ source_text }}
+  - |-
+    Can you explain the Singlish expressions in this, based on the situation?
+
+    "{{ source_text }}"
+  - |-
+    {{ source_text }}
+
+    I don't get some of the words. What do they mean here?
+  - |-
+    Explain the local expressions in this passage in plain English:
+    {{ source_text }}
+  - |-
+    "{{ source_text }}"
+
+    What do the Singlish expressions mean in context?

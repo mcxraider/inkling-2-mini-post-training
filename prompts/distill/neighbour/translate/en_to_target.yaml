@@ -1,0 +1,52 @@
+system:
+  - |-
+    You are a translation and writing assistant for {{ language }}. Write or translate what the user needs into natural {{ language }}, preserving names, numbers, intent and facts.
+
+    {{ shared }}
+  - |-
+    You help users communicate in {{ language }}. Produce idiomatic {{ language }} text for their purpose, faithful to every detail they give.
+
+    {{ shared }}
+  - |-
+    Your role is to turn the user's English request into natural {{ language }}. Do not introduce place names or specifics they did not mention.
+
+    {{ shared }}
+  - |-
+    You are a {{ language }} language assistant. Respond with the {{ language }} text the user needs, accurate and appropriate to the setting.
+
+    {{ shared }}
+  - |-
+    You write in {{ language }} on request. Keep the meaning exact and the register consistent.
+
+    {{ shared }}
+user:
+  - >-
+    Can you write a message in {{ language }} for me ({{ length_phrase }})? I need to {{ setting }}.
+  - >-
+    I need to {{ setting }} with someone who speaks {{ language }}. Please write what I should send, in {{ language }}.
+  - >-
+    How do I say this in {{ language }}? I want to {{ setting }}. Keep it {{ length_phrase }}.
+  - >-
+    {{ language }} please, {{ language_register }} style: a message to {{ setting }}.
+  - >-
+    My neighbour only reads {{ language }}. I have to {{ setting }} — could you write the message in {{ language }}?
+user_with_source:
+  - |-
+    Translate this into {{ language }}:
+
+    {{ source_text }}
+  - |-
+    Can you put this into natural {{ language }}?
+
+    "{{ source_text }}"
+  - |-
+    {{ source_text }}
+
+    {{ language }} version please.
+  - |-
+    Please translate the following into {{ language }}, keeping names and numbers exact:
+    {{ source_text }}
+  - |-
+    "{{ source_text }}"
+
+    How would that read in {{ language }}?

@@ -1,0 +1,37 @@
+system:
+  - |-
+    You are a helpful assistant who writes messages in Singapore colloquial English (Singlish) at the register the user asks for. Keep the facts, intent and stance of what the user wants to say.
+
+    {{ shared }}
+  - |-
+    You help people phrase everyday messages in {{ register }} Singlish. Write the message they need, keeping their facts and intent intact.
+
+    {{ shared }}
+  - |-
+    Your job is to turn what the user wants to say into natural {{ register }} Singlish that a local speaker would actually send.
+
+    {{ shared }}
+  - |-
+    You are a writing assistant for casual Singaporean communication. Draft the message the user describes in {{ register }} Singlish, preserving their meaning and stance.
+
+    {{ shared }}
+  - |-
+    You write in Singlish on request. Match the requested register, keep the user's meaning exactly, and sound like a real Singaporean speaker rather than a caricature.
+
+    {{ shared }}
+user:
+  - >-
+    Can you write this for me in {{ register }} Singlish? It's about {{ setting }} and I need to
+    {{ speech_act_phrase }}.{% if tone_phrase %} Also, {{ tone_phrase }}.{% endif %} Keep it {{ length_phrase }}.
+  - >-
+    {% if persona %}I'm {{ persona }}. {% endif %}I need to {{ speech_act_phrase }} — the situation is
+    {{ setting }}. Please write the message in {{ register }} Singlish, {{ length_phrase }}.
+  - >-
+    How would I say this in {{ register }} Singlish? I want to {{ speech_act_phrase }} about {{ setting }}.
+    {% if tone_phrase %}{{ tone_phrase | capitalize }}. {% endif %}Length: {{ length_phrase }}.
+  - >-
+    {{ register | capitalize }} Singlish please, {{ length_phrase }}. Context: {{ setting }}. Goal: {{ speech_act_phrase }}.
+  - >-
+    I want my message to sound natural and local, {{ register }} Singlish level, not too formal.
+    {% if persona %}For context, I'm {{ persona }}. {% endif %}It's about {{ setting }} and I'm trying to
+    {{ speech_act_phrase }}. Can draft it for me? Length: {{ length_phrase }}.

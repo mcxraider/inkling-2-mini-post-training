@@ -18,6 +18,7 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 │   └── serve/  sglang.yaml
 │
 ├── prompts/                   # Versioned prompt templates
+│   ├── distill/     5 system + 5 user templates per subtype (<mix>/<task>/<subtype>.yaml)
 │   ├── generation/  en2sg.jinja, sg2en.jinja, comprehension.jinja, replay.jinja
 │   ├── judge/       rubric_gen.jinja, pairwise_dpo.jinja
 │   └── style_guide.md         # What counts as good Singlish
@@ -124,16 +125,27 @@ Run the pull-specific tests, including fixtures for gated sources, with `uv run 
 The generator uses the repo's `.env` through `make generate`. Set
 `AI_PLATFORM_BASE_URL` and `AI_PLATFORM_API_KEY`, or the existing
 `KIMI_BASE_URL` and `KIMI_API_KEY` pair. The model defaults to `kimi-k3` with
-low reasoning effort. Kimi first plans an example, then answers each assistant
-turn using only the actual training conversation. These are separate low-effort
-requests. Only the task-answering trace enters `reasoning_content`; outer
-example-writing traces stay in the checkpoint's stage audit. The teacher system
-prompt stays in candidate audit metadata and is removed from released records.
-Configure coverage and rate limits in
+low reasoning effort.
+
+Generation is distillation: **one API call per candidate**. For each job, the
+prompt builder (`src/singlish/data/prompt_builder.py`) picks that subtype's pool
+in `prompts/distill/<mix>/<task>/<subtype>.yaml`. It samples one of five system
+templates and one of five user templates, seeded by run seed and job ID, and fills
+them from the job's scenario fields. Every system template includes the shared
+rules in `prompts/distill/_shared_system.jinja` (register, style guide, feature
+focus, locale, grounding). Kimi answers that system + user pair directly. Its
+`reasoning_content` and reply become the assistant turn. The record stores
+`[system, user, assistant]`, so the student trains on exactly what the teacher
+saw. Each candidate's `prompt_templates` and the report's
+`planned_template_usage` show which templates were used. All jobs are
+single-turn. Subtypes that normally read a supplied passage (sg2en,
+comprehension, sg→en paragraphs) become "write an example, then explain it"
+unless the job has an approved `source_text`, which uses the pool's
+`user_with_source` templates. Configure coverage and rate limits in
 `configs/data/sft_coverage.yaml` and `configs/data/gen_sft.yaml`.
 
 ```sh
-make generate ARGS="--spike --run-id kimi-live-spike-04"
+make generate ARGS="--spike --run-id kimi-distill-spike-01"
 make generate ARGS="--run-id kimi-pilot-v1"
 make generate ARGS="--profile main --run-id kimi-main-v1"
 ```
@@ -146,8 +158,8 @@ repeat the command with the same run ID and inputs.
 The pilot generates all 2,217 planned candidates without a manual review pause.
 The main run independently plans another 13,300 jobs under a fresh run ID and
 requires no pilot approval. It does not resume or subtract the pilot's jobs:
-completing both means 15,517 planned candidate requests, excluding the spike
-and retries. New jobs may still resemble or duplicate pilot examples;
+completing both means 15,517 provider calls, one per candidate, excluding the
+spike and retries. New jobs may still resemble or duplicate pilot examples;
 cross-run deduplication happens during dataset preparation.
 
 Runs created before removal of exemplars and pilot review use incompatible
@@ -155,9 +167,8 @@ manifests. Use fresh run IDs; existing artifacts are left untouched.
 
 The exported JSONL contains structurally valid candidates. Training selection
 still requires quality filtering, coverage verification, and contamination
-screening. The old one-call-per-example budget no longer applies: manifests and
-reports separately count planning calls, per-turn answering calls, retries, and
-usage. Use fresh run IDs after changes to prompts, sources, or generation logic.
+screening. Manifests and reports count distillation calls, retries, and usage.
+Use fresh run IDs after changes to prompt pools, sources, or generation logic.
 
 Coverage uses nine parent feature groups, a unified vocabulary bank, one primary
 requested feature per synthetic job, optional tone, and four relationship types

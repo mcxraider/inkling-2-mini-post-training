@@ -3,8 +3,8 @@ provider: kimi
 seed: 42
 output_root: data/generated
 style_guide: prompts/style_guide.md
-prompts:
-  teacher: prompts/generation/kimi_sft.jinja
+# Five system and five user templates per subtype; one of each is sampled per job.
+prompt_pools: prompts/distill
 coverage: configs/data/sft_coverage.yaml
 workers: 3
 requests_per_minute: 30
@@ -18,9 +18,6 @@ authentic_fraction: 0.20
 wikipedia_inputs: null
 benchmark_dir: data/benchmarks
 external_config: configs/data/external_v1.yaml
-# Planning and task-answering calls both use low effort. Outer planning traces
-# stay in the checkpoint; only task-answering traces enter training messages.
-answer_reasoning_effort: low
 
 # Optional accounting assumptions. Null rates keep cost unknown.
 pricing:

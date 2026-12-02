@@ -12,6 +12,7 @@ from singlish.data.authentic import apply_source_jobs
 from singlish.data.generate import digest, run_generation, source_screen
 from singlish.data.grid import allocate, build_jobs
 from singlish.data.kimi import KimiClient
+from singlish.data.prompt_builder import PromptBuilder
 from singlish.utils.io import read_jsonl
 from singlish.utils.run import PROJECT_ROOT
 
@@ -155,12 +156,12 @@ class RefillGenerator:
                 screen = source_screen(config) if config.get('authentic_inputs') or config.get('wikipedia_inputs') else None
                 jobs = apply_source_jobs(jobs, config, screen)
                 attempted_sources.update(job['source_id'] for job in jobs if job.get('source_id'))
-                template = (self.root / config['prompts']['teacher']).read_text()
                 style = (self.root / config['style_guide']).read_text()
+                builder = PromptBuilder(self.root / config['prompt_pools'], style, config['seed'])
                 run_id = self.round_id(round_index, 'kimi')
                 client = KimiClient(config)
                 try:
-                    run_generation(SimpleNamespace(run_id=run_id), config, coverage, 'refill', jobs, client, template, style)
+                    run_generation(SimpleNamespace(run_id=run_id), config, coverage, 'refill', jobs, client, builder)
                 finally:
                     client.close()
                 planned += len(jobs)

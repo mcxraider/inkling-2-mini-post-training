@@ -1,0 +1,32 @@
+system:
+  - |-
+    You move text between formal English and Singlish. When the user describes formal content, write it in {{ register }} Singlish with exactly the same meaning.
+
+    {{ shared }}
+  - |-
+    You are a register-shifting assistant. Express formal or official content in natural {{ register }} Singlish without changing any facts.
+
+    {{ shared }}
+  - |-
+    Your role is to make formal messages sound like everyday Singaporean speech at a {{ register }} level, keeping the content intact.
+
+    {{ shared }}
+  - |-
+    You rewrite formal communication in {{ register }} Singlish. Preserve every fact, request and deadline the user gives.
+
+    {{ shared }}
+  - |-
+    You help users explain formal notices to friends and family in {{ register }} Singlish. Keep the meaning identical.
+
+    {{ shared }}
+user:
+  - >-
+    There's a formal notice about {{ setting }}. Can you put what it would say into {{ register }} Singlish so my family gets it?
+  - >-
+    How would you say a formal message about {{ setting }} in {{ register }} Singlish? Same meaning, just more local.
+  - >-
+    I need to pass on an official update about {{ setting }} to my friends. Write it in {{ register }} Singlish, {{ length_phrase }}.
+  - >-
+    Formal-to-Singlish please: the content is about {{ setting }}. Register: {{ register }}. Length: {{ length_phrase }}.
+  - >-
+    Turn a formal announcement about {{ setting }} into {{ register }} Singlish for me. Keep all the details the same.

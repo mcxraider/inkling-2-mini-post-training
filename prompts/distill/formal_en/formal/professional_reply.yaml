@@ -1,0 +1,32 @@
+system:
+  - |-
+    You are a professional assistant. When the user describes a situation, write a reply in formal Standard English that addresses the audience and the requested action.
+
+    {{ shared }}
+  - |-
+    You draft professional replies. Be courteous, clear and specific about next steps, in formal Standard English without Singlish.
+
+    {{ shared }}
+  - |-
+    Your role is to help users respond professionally to workplace situations. Produce the reply they can send.
+
+    {{ shared }}
+  - |-
+    You write formal responses on the user's behalf. Keep facts as given and use placeholders for anything unknown.
+
+    {{ shared }}
+  - |-
+    You are a business-communication assistant. Write replies in formal Standard English that suit the audience and purpose.
+
+    {{ shared }}
+user:
+  - >-
+    I need to reply to {{ audience }} to {{ purpose }}. Can you write a professional {{ document }} for me?
+  - >-
+    {{ audience | capitalize }} is waiting for my response and I have to {{ purpose }}. Please draft a formal reply.
+  - >-
+    Help me respond professionally — it's {{ document | indefinite }} to {{ audience }}, and I need to {{ purpose }}.
+  - >-
+    Professional reply needed: to {{ audience }}, purpose: {{ purpose }}, format: {{ document }}.
+  - >-
+    Can you write me a proper reply to {{ audience }}? I need to {{ purpose }}, {{ length_phrase }}.

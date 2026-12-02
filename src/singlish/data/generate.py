@@ -1,4 +1,4 @@
-"""Run the Kimi SFT teacher and export resumable candidate artifacts."""
+"""Distil Kimi SFT examples (one call per job) and export resumable candidate artifacts."""
 
 import argparse
 from collections import Counter
@@ -20,15 +20,16 @@ from jinja2 import Environment, StrictUndefined, TemplateError
 import yaml
 
 from singlish.data.authentic import apply_source_jobs
-from singlish.data.grid import REGISTER_GUIDE_PHRASES, build_jobs, context_for, feature_inventory
+from singlish.data.grid import REGISTER_GUIDE_PHRASES, build_jobs, feature_inventory
 from singlish.data.kimi import FatalRequest, KimiClient, RequestsExhausted
+from singlish.data.prompt_builder import PromptBuilder
 from singlish.data.schema import validate_chat_example
 from singlish.utils.run import PROJECT_ROOT, load_experiment
 
 
 ENVIRONMENT = Environment(undefined=StrictUndefined, keep_trailing_newline=True)
 RUN_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}")
-FENCE = re.compile(r"\A```(?:json)?[^\S\n]*\n(.*?)\n```\Z", re.DOTALL | re.IGNORECASE)
+PIPELINE_VERSION = "distill-v1"
 
 
 def render_prompt(template: Path, **context: str) -> str:
@@ -120,73 +121,6 @@ def reject_brief_leaks(messages, job):
     # A quoted feature is legitimate task content; contextual leakage belongs to the judge.
 
 
-def validated_messages(value, job):
-    if not isinstance(value, dict):
-        raise ValueError("Expected a JSON object with messages.")
-    messages = value.get("messages")
-    validate_chat_example({"id": job["id"], "messages": messages})
-    turns = sum(message["role"] == "assistant" for message in messages)
-    if turns != job["turns"]:
-        raise ValueError(f"Expected {job['turns']} user/assistant exchange(s), got {turns}.")
-    if job["subtype"] == "side_by_side":
-        answer = messages[-1]["content"]
-        if not re.search(r"(?im)^\s*(?:\*\*)?formal english\s*:", answer) or not re.search(
-            r"(?im)^\s*(?:\*\*)?singlish\s*:", answer
-        ):
-            raise ValueError("Missing Formal English or Singlish section.")
-    reject_brief_leaks(messages, job)
-    cleaned = []
-    for message in messages:
-        role = message["role"]
-        item = {"role": role, "content": message["content"].strip()}
-        if role == "assistant":
-            item["reasoning_content"] = ""
-        cleaned.append(item)
-    return cleaned
-
-
-def candidate_from(raw, job, generator, prompt_version):
-    try:
-        envelope = json.loads(raw)
-        if not isinstance(envelope, dict):
-            raise ValueError("Expected a completion response object.")
-        choices = envelope.get("choices")
-        if not isinstance(choices, list) or len(choices) != 1:
-            raise ValueError("Expected exactly one completion choice.")
-        choice = choices[0]
-        if not isinstance(choice, dict) or choice.get("finish_reason") != "stop":
-            raise ValueError("Completion truncated or filtered.")
-        message = choice.get("message")
-        content = message.get("content") if isinstance(message, dict) else None
-        if not isinstance(content, str) or not content.strip():
-            raise ValueError("Completion has no text content.")
-        content = content.strip()
-        fenced = FENCE.fullmatch(content)
-        output = json.loads(fenced[1] if fenced else content)
-        messages = validated_messages(output, job)
-    except (ValueError, TypeError) as exc:
-        return None, str(exc)
-
-    return {
-        **job,
-        "messages": messages,
-        "source": job.get("source", "synthetic"),
-        "input_source": job.get("input_source", "synthetic"),
-        "target_source": "teacher_generated",
-        "source_id": job.get("source_id"),
-        "source_group_id": job.get("source_group_id"),
-        "contrast_group_id": job.get("contrast_group_id"),
-        "phenomena": [],
-        "generator": generator,
-        "generation_prompt": prompt_version,
-        "reasoning_effort": "none",
-    }, None
-
-
-def prepare_prompts(template, style_guide, job):
-    return template.render(mix=job["mix"], style_guide=style_guide), context_for(job)
-
-
 class StageCheckpoint:
     """Each thread uses its own connection; every successful stage is durable."""
 
@@ -233,60 +167,57 @@ def task_answer(raw):
     return {"role": "assistant", "content": message["content"].strip(), "reasoning_content": reasoning.strip()}
 
 
+def check_answer(job, answer):
+    """Task-format checks the teacher's reply must satisfy."""
+    if job["subtype"] == "side_by_side":
+        content = answer["content"]
+        if not re.search(r"(?im)^\s*(?:\*\*)?formal english\s*:", content) or not re.search(
+            r"(?im)^\s*(?:\*\*)?singlish\s*:", content
+        ):
+            raise ValueError("Missing Formal English or Singlish section.")
+
+
 def run_job(job, client, prompts, prompt_version, checkpoint=None):
-    system, user = prompts
+    """One teacher call: the built system + user prompt in, reasoning + reply out."""
+    system, user, templates = prompts
     raw = None
     try:
-        signature = digest([system, user, client.model, "planning-v2"])
-        cached = checkpoint.get(job["id"], "plan", signature) if checkpoint else None
+        signature = digest([system, user, client.model, PIPELINE_VERSION, client.reasoning_effort])
+        cached = checkpoint.get(job["id"], "answer", signature) if checkpoint else None
         if cached:
-            raw, candidate = cached
+            raw, answer = cached
         else:
             raw = client.complete(system, user)
             if raw is None:
                 return "cancelled", None, None, None
-            candidate, error = candidate_from(raw, job, client.model, prompt_version)
-            if checkpoint:
-                checkpoint.put(job["id"], "plan", signature, raw, candidate)
-            if candidate is None:
-                return "rejected", raw, None, error
-        messages = []
-        answer_index = 0
-        for draft in candidate["messages"]:
-            if draft["role"] != "assistant":
-                messages.append(dict(draft))
-                continue
-            # Only the actual task and regenerated history are shown to the solver.
-            signature = digest([messages, client.model, "task-answer-v1", "low"])
-            stage = f"answer:{answer_index}"
-            cached = checkpoint.get(job["id"], stage, signature) if checkpoint else None
-            if cached:
-                answer_raw, answer = cached
-            else:
-                answer_raw = client.complete_messages(messages)
-                if answer_raw is None:
-                    return "cancelled", raw, None, None
-                try:
-                    answer = task_answer(answer_raw)
-                except (ValueError, TypeError, AttributeError) as exc:
-                    if checkpoint:
-                        checkpoint.put(job["id"], stage, signature, answer_raw, None)
-                    return "rejected", raw, None, str(exc)
+            try:
+                answer = task_answer(raw)
+            except (ValueError, TypeError, AttributeError) as exc:
                 if checkpoint:
-                    checkpoint.put(job["id"], stage, signature, answer_raw, answer)
-            messages.append(answer)
-            answer_index += 1
+                    checkpoint.put(job["id"], "answer", signature, raw, None)
+                return "rejected", raw, None, str(exc)
+            if checkpoint:
+                checkpoint.put(job["id"], "answer", signature, raw, answer)
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}, answer]
         validate_chat_example({"id": job["id"], "messages": messages})
         reject_brief_leaks(messages, job)
-        if job.get("source_text") and job.get("subtype") != "target_to_en":
-            if not any(job["source_text"] in m["content"] for m in messages if m["role"] == "user"):
-                return "rejected", raw, None, "Supplied source wording was not preserved."
-        if job.get("source_text") and job.get("subtype") == "target_to_en":
-            if any(job["source_text"] in m["content"] for m in messages if m["role"] == "user"):
-                return "rejected", raw, None, "English verification reference leaked into target-language input."
-            candidate["verification"] = dict(candidate.get("verification", {}), source_text="\n".join(m["content"] for m in messages if m["role"] == "user"))
-        candidate.update(messages=messages, reasoning_effort="low", task_reasoning_prompt="actual-conversation@v1")
-        candidate["generation_stage"] = "task_answered"
+        check_answer(job, answer)
+        candidate = {
+            **job,
+            "messages": messages,
+            "source": job.get("source", "synthetic"),
+            "input_source": job.get("input_source", "synthetic"),
+            "target_source": "teacher_generated",
+            "source_id": job.get("source_id"),
+            "source_group_id": job.get("source_group_id"),
+            "contrast_group_id": job.get("contrast_group_id"),
+            "phenomena": [],
+            "generator": client.model,
+            "generation_prompt": prompt_version,
+            "prompt_templates": templates,
+            "reasoning_effort": client.reasoning_effort,
+            "generation_stage": "distilled",
+        }
         return "ok", raw, candidate, None
     except FatalRequest as exc:
         client.stop.set()
@@ -370,11 +301,16 @@ def export_results(run_dir, jobs, outcomes, client, coverage, mode, prompts_for,
     features = Counter()
     functions = Counter()
     domains = {}
-    usage = {"planning": Counter(), "task_answering": Counter()}
+    usage = {"distillation": Counter()}
     calls = Counter()
+    templates = {}
     usage_records = []
     for job in jobs:
         result = outcomes.get(job["id"])
+        _, _, chosen = prompts_for(job)
+        pool = templates.setdefault(f"{job['mix']}/{job['subtype']}", {"system": Counter(), "user": Counter()})
+        pool["system"][chosen["system"]] += 1
+        pool["user"][chosen["user"]] += 1
         for feature in job.get("features", []):
             key = f"{feature['group']}:{feature['item']}"
             planned_features[key] += 1
@@ -385,7 +321,7 @@ def export_results(run_dir, jobs, outcomes, client, coverage, mode, prompts_for,
                     functions[f"{key}:{feature['function']}"] += 1
     with closing(sqlite3.connect(run_dir / "checkpoint.sqlite3")) as reader:
         for stage, raw in reader.execute("SELECT stage, raw FROM stages WHERE raw IS NOT NULL"):
-            kind = "planning" if stage == "plan" else "task_answering"
+            kind = "distillation"
             calls[kind] += 1
             try:
                 envelope = json.loads(raw)
@@ -397,13 +333,7 @@ def export_results(run_dir, jobs, outcomes, client, coverage, mode, prompts_for,
                 usage_records.append({"usage": None})
                 continue
 
-    def export_row(job):
-        candidate = json.loads(outcomes[job["id"]][1])
-        # This is audit metadata only, never injected into candidate.messages.
-        candidate["system_prompt"] = prompts_for(job)[0]
-        return json.dumps(candidate, ensure_ascii=False) + "\n"
-
-    atomic_write(run_dir / "candidates.jsonl", (export_row(job) for job in ok))
+    atomic_write(run_dir / "candidates.jsonl", (outcomes[job["id"]][1] + "\n" for job in ok))
     singlish_jobs = sum(job["mix"] == "singlish" for job in jobs)
     feature_targets = {}
     for feature in feature_inventory(coverage):
@@ -437,7 +367,7 @@ def export_results(run_dir, jobs, outcomes, client, coverage, mode, prompts_for,
         "completed_provider_calls": dict(calls),
         "usage_totals": summary,
         "provider_calls": {
-            "planned": len(jobs) + sum(job["turns"] for job in jobs),
+            "planned": len(jobs),
             "recorded_responses": sum(calls.values()), "cumulative_attempts": attempts,
             "cumulative_retries": retries,
             "cumulative_rate_limits": prior_calls.get("cumulative_rate_limits", 0) + client.rate_limits,
@@ -445,11 +375,11 @@ def export_results(run_dir, jobs, outcomes, client, coverage, mode, prompts_for,
             "unknown_failed_billed_attempts": unknown_attempts,
             "accounting_limit": "Attempt counters cover invocations that exported a report; a process killed before export can leave additional uncounted attempts.",
         },
-        "planned_calls": {"planning": len(jobs), "task_answering": sum(job["turns"] for job in jobs)},
+        "planned_calls": {"distillation": len(jobs)},
+        "planned_template_usage": {key: {field: dict(sorted(counts.items())) for field, counts in pool.items()} for key, pool in sorted(templates.items())},
         "actual_feature_coverage": "pending post-filter verification",
         "authentic_grounded_jobs": sum(job.get("source") == "authentic_grounded" for job in jobs),
         "generator_reasoning_effort": client.reasoning_effort,
-
     }
     write_json(run_dir / "report.json", report)
     print(
@@ -466,27 +396,26 @@ def read_outcomes(connection):
     )}
 
 
-def run_generation(args, config, coverage, mode, jobs, client, template_source, style_guide):
+def run_generation(args, config, coverage, mode, jobs, client, builder):
     if client.reasoning_effort != "low":
-        raise ValueError("Kimi generation requires low reasoning effort for planning and actual task answers.")
+        raise ValueError("Kimi distillation requires low reasoning effort.")
     if not args.run_id or not RUN_ID.fullmatch(args.run_id):
         raise ValueError("Provide --run-id using 1–80 letters, numbers, dots, underscores, or dashes.")
     jobs = [job | {"id": f"{args.run_id}-{job['id']}"} for job in jobs]
     run_dir = PROJECT_ROOT / config["output_root"] / args.run_id / "kimi"
     run_dir.mkdir(parents=True, exist_ok=True)
-    prompt_code = Path(context_for.__code__.co_filename).read_text(encoding="utf-8")
     generation_code = Path(__file__).read_text(encoding="utf-8")
-    prompt_version = f"{Path(config['prompts']['teacher']).name}@{digest([template_source, style_guide, prompt_code])[:12]}"
-    instructions = [context_for(job) for job in jobs]
-    quality_signature = digest([client.model, template_source, style_guide, prompt_code, coverage, config["max_tokens"], client.reasoning_effort])
+    prompt_version = f"distill@{builder.version}"
+    prompts = {job["id"]: builder.build(job) for job in jobs}
+    quality_signature = digest([client.model, builder.version, coverage, config["max_tokens"], client.reasoning_effort])
     manifest = {
         "mode": mode, "model": client.model, "prompt": prompt_version,
         "endpoint_sha256": digest(client.endpoint),
         "generator_reasoning_effort": client.reasoning_effort,
         "quality_signature": digest([quality_signature, generation_code]),
-        "pipeline_version": "task-reasoning-v2",
-        "planned_calls": {"planning": len(jobs), "task_answering": sum(job["turns"] for job in jobs)},
-        "plan_sha256": digest([jobs, instructions, config["seed"]]),
+        "pipeline_version": PIPELINE_VERSION,
+        "planned_calls": {"distillation": len(jobs)},
+        "plan_sha256": digest([jobs, prompts, config["seed"]]),
         "jobs": jobs,
     }
 
@@ -515,10 +444,9 @@ def run_generation(args, config, coverage, mode, jobs, client, template_source, 
             )
             connection.commit()
             checkpoint = StageCheckpoint(run_dir / "checkpoint.sqlite3")
-            template = ENVIRONMENT.from_string(template_source)
 
             def prompts_for(job):
-                return prepare_prompts(template, style_guide, job)
+                return prompts[job["id"]]
 
             def work(job):
                 return run_job(job, client, prompts_for(job), prompt_version, checkpoint)
@@ -582,28 +510,27 @@ def main(argv=None):
         for key in ("workers", "requests_per_minute", "max_tokens"):
             if type(config.get(key)) is not int or config[key] < 1:
                 raise ValueError(f"Expected a positive integer for {key}.")
-        if config.get("reasoning_effort", "low") != "low" or config.get("answer_reasoning_effort", "low") != "low":
-            raise ValueError("All Kimi planning and answering requests require low reasoning effort.")
+        if config.get("reasoning_effort", "low") != "low":
+            raise ValueError("Kimi distillation requests require low reasoning effort.")
         tpm = config.get("tokens_per_minute")
         if tpm is not None and (type(tpm) is not int or tpm <= config["max_tokens"]):
             raise ValueError("tokens_per_minute must be greater than max_tokens.")
         coverage = yaml.safe_load((PROJECT_ROOT / config["coverage"]).read_text(encoding="utf-8"))
         style_guide = (PROJECT_ROOT / config["style_guide"]).read_text(encoding="utf-8")
-        template_source = (PROJECT_ROOT / config["prompts"]["teacher"]).read_text(encoding="utf-8")
+        builder = PromptBuilder(PROJECT_ROOT / config["prompt_pools"], style_guide, config["seed"])
         mode = "spike" if args.spike else args.profile
         jobs = build_jobs(coverage, mode, config["seed"])
         validate_planned_coverage(jobs, coverage)
         if args.check:
             # Structural/source-rights validation only; --check never calls providers.
             jobs = apply_source_jobs(jobs, config, lambda text: True)
-            template = ENVIRONMENT.from_string(template_source)
             for job in jobs:
-                prepare_prompts(template, style_guide, job)
+                builder.build(job)
             print(f"Generate training examples — validated {config['experiment']}, {len(jobs)} jobs")
             return 0
         jobs = apply_source_jobs(jobs, config, source_screen(config) if config.get("authentic_inputs") or config.get("wikipedia_inputs") else None)
         client = KimiClient(config)
-        return run_generation(args, config, coverage, mode, jobs, client, template_source, style_guide)
+        return run_generation(args, config, coverage, mode, jobs, client, builder)
     except (KeyError, OSError, TypeError, ValueError, sqlite3.Error, yaml.YAMLError, TemplateError) as exc:
         print(f"Generation stopped: {exc}", file=sys.stderr, flush=True)
         return 1

@@ -1,0 +1,32 @@
+system:
+  - |-
+    You turn casual or Singlish wording into formal Standard English. Preserve every fact and the user's intent; add a subject, salutation or closing only if the deliverable needs one.
+
+    {{ shared }}
+  - |-
+    You are a formalising assistant. Users explain what they want to say casually; you write it as formal Standard English suited to the audience.
+
+    {{ shared }}
+  - |-
+    Your role is to help users who normally speak Singlish produce professional writing, keeping their meaning intact.
+
+    {{ shared }}
+  - |-
+    You rewrite informal messages as formal Standard English deliverables. No Singlish particles, slang or casual code-switching in the output.
+
+    {{ shared }}
+  - |-
+    You help users sound professional. Take what they want to communicate and write it formally, with placeholders for details they have not given.
+
+    {{ shared }}
+user:
+  - >-
+    I usually talk quite casually, but I need to {{ purpose }} formally. Can you write {{ document | indefinite }} for {{ audience }}?
+  - >-
+    My draft is very Singlish, cannot send like that. I need {{ document | indefinite }} to {{ audience }} to {{ purpose }}. Help me make it formal?
+  - >-
+    How do I say this properly? I want to {{ purpose }} and it's going to {{ audience }} as {{ document | indefinite }}.
+  - >-
+    Make it formal please: {{ document }} to {{ audience }}, purpose is to {{ purpose }}. Length: {{ length_phrase }}.
+  - >-
+    I'm not good at formal English. I need to {{ purpose }} — it goes to {{ audience }}. Can you write {{ document | indefinite }} for me?

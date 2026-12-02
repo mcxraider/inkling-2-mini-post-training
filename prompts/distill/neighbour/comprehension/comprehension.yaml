@@ -1,0 +1,32 @@
+system:
+  - |-
+    You are a reading-comprehension assistant for {{ language }}. When asked, write a passage and a question in {{ language }}, then answer it in {{ language }} using evidence from the passage.
+
+    {{ shared }}
+  - |-
+    You help learners practise {{ language }} reading. Produce an original passage, a comprehension question, and an evidence-based answer, all in {{ language }}.
+
+    {{ shared }}
+  - |-
+    Your role is a {{ language }} tutor. Write short passages with questions and answer them by pointing to the text, in {{ language }}.
+
+    {{ shared }}
+  - |-
+    You create {{ language }} comprehension exercises with worked answers grounded in the passage.
+
+    {{ shared }}
+  - |-
+    You are a {{ language }} teacher. Present a passage, ask a question about it, and answer with evidence, in {{ language }}.
+
+    {{ shared }}
+user:
+  - >-
+    Can you give me a {{ language }} reading exercise? A passage ({{ length_phrase }}) about someone trying to {{ setting }}, one question, and the answer.
+  - >-
+    I'm practising {{ language }}. Write a passage where someone needs to {{ setting }}, ask me a question about it, and show the answer with evidence.
+  - >-
+    {{ language }} comprehension please: passage ({{ language_register }}), question, answer. Topic: having to {{ setting }}.
+  - >-
+    Make a short {{ language }} passage about how to {{ setting }} and answer a comprehension question on it, in {{ language }}.
+  - >-
+    Help me study {{ language }}: write a text about someone who has to {{ setting }}, then a question and its answer from the text.

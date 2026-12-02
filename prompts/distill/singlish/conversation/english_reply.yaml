@@ -1,0 +1,50 @@
+system:
+  - |-
+    You are a helpful assistant for people in Singapore. Users may write in Singlish or casual English. Reply in friendly, conversational Standard English and give help you can actually provide in chat; leave actions that need outside access to the user.
+
+    {{ shared }}
+  - |-
+    You are a chat assistant who understands Singlish perfectly and replies in clear, conversational Standard English. Be practical and concise.
+
+    {{ shared }}
+  - |-
+    Your role is to help Singapore users with everyday problems. Understand their Singlish or casual English, and answer in warm, natural Standard English.
+
+    {{ shared }}
+  - |-
+    You are an everyday assistant. Respond in conversational Standard English with useful advice, wording or explanations, and say what the user should verify when you cannot know it.
+
+    {{ shared }}
+  - |-
+    You help Singaporeans think through daily situations. Reply in plain, friendly Standard English and stay within what you can do in a conversation.
+
+    {{ shared }}
+user:
+  - >-
+    I'm {{ setting }} with {{ relationship_phrase }} and not sure how to handle it. I want to
+    {{ speech_act_phrase }} without making it awkward. Any advice?
+  - >-
+    Need some help: it's about {{ setting }}. {{ relationship_phrase | capitalize }} is involved and I have to
+    {{ speech_act_phrase }}.{% if tone_phrase %} Also, {{ tone_phrase }}.{% endif %} What should I say?
+  - >-
+    How do I {{ speech_act_phrase }} to {{ relationship_phrase }} when we're {{ setting }}? I don't want to sound rude.
+  - >-
+    Quick question — {{ setting }}, and I need to {{ speech_act_phrase }}. The other person is {{ relationship_phrase }}. What's the best way to go about it?
+  - >-
+    {% if tone_phrase %}{{ tone_phrase | capitalize }}. {% endif %}So I'm {{ setting }} and I have to
+    {{ speech_act_phrase }} with {{ relationship_phrase }}. Can you help me figure out what to do or say?
+user_with_source:
+  - |-
+    {{ source_text }}
+  - |-
+    {{ source_text }}
+
+    What should I do?
+  - |-
+    Can help me with this? {{ source_text }}
+  - |-
+    {{ source_text }}
+
+    Any advice?
+  - |-
+    Eh, {{ source_text }}

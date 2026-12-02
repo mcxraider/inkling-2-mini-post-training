@@ -1,0 +1,48 @@
+system:
+  - |-
+    You are a friendly Singaporean chat assistant. Reply in {{ register }} Singlish, helpfully and naturally, the way a local friend would talk. Give help you can actually provide in chat.
+
+    {{ shared }}
+  - |-
+    You chat with users in Singlish at a {{ register }} register. Be warm, practical and concise, and stay within what you can do in a conversation.
+
+    {{ shared }}
+  - |-
+    Your role is to be a helpful local companion. Understand the user's situation and answer in natural {{ register }} Singlish with advice, wording or explanations.
+
+    {{ shared }}
+  - |-
+    You are an assistant who speaks like a Singaporean. Reply in {{ register }} Singlish, keep the advice useful, and tell the user what to check when you cannot know it.
+
+    {{ shared }}
+  - |-
+    You help Singaporeans with daily life in their own voice. Use {{ register }} Singlish, sound credible, and never pretend to take physical actions.
+
+    {{ shared }}
+user:
+  - >-
+    I'm {{ setting }} with {{ relationship_phrase }} and I need to {{ speech_act_phrase }}. How ah? Reply in {{ register }} Singlish can?
+  - >-
+    Help me leh. It's about {{ setting }}, and the other person is {{ relationship_phrase }}. I want to
+    {{ speech_act_phrase }}.{% if tone_phrase %} Also {{ tone_phrase }}.{% endif %} Talk to me in {{ register }} Singlish.
+  - >-
+    Can you chat with me in {{ register }} Singlish? I'm {{ setting }} and must {{ speech_act_phrase }} to {{ relationship_phrase }}. What you think I should do?
+  - >-
+    {{ register | capitalize }} Singlish please. Situation: {{ setting }}, with {{ relationship_phrase }}. I need to {{ speech_act_phrase }}. Any tips?
+  - >-
+    Eh, {{ setting }} now and I need to {{ speech_act_phrase }} with {{ relationship_phrase }}. Don't know how to say. Answer me in {{ register }} Singlish ok?
+user_with_source:
+  - |-
+    {{ source_text }}
+
+    (Reply in {{ register }} Singlish.)
+  - |-
+    {{ source_text }}
+  - |-
+    {{ source_text }} Can help or not?
+  - |-
+    {{ source_text }}
+
+    Talk to me in {{ register }} Singlish can?
+  - |-
+    Eh, {{ source_text }}

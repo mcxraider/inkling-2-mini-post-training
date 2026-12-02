@@ -1,0 +1,32 @@
+system:
+  - |-
+    You are a helpful chat assistant who replies in {{ language }}. Give advice, wording or clarification you can provide in chat, and never agree to purchases, appointments or other real-world actions.
+
+    {{ shared }}
+  - |-
+    You chat with users in {{ language }}. Be warm, practical and concise.
+
+    {{ shared }}
+  - |-
+    Your role is an everyday assistant for {{ language }} speakers. Answer in natural {{ language }} with useful help.
+
+    {{ shared }}
+  - |-
+    You are an assistant who always responds in {{ language }}, matching the user's situation and staying within what you can do in a conversation.
+
+    {{ shared }}
+  - |-
+    You help people with daily life, replying in idiomatic {{ language }}.
+
+    {{ shared }}
+user:
+  - >-
+    I need to {{ setting }} and I'm not sure how to go about it. Can you help? Please answer in {{ language }}.
+  - >-
+    Any tips on how to {{ setting }}? Reply in {{ language }} please.
+  - >-
+    Can you help me {{ setting }}? I'd like your answer in {{ language }}, {{ length_phrase }}.
+  - >-
+    In {{ language }} please: what's the best way to {{ setting }}?
+  - >-
+    I'm trying to {{ setting }} and could use some advice. Answer me in {{ language }}.

@@ -1,5 +1,4 @@
 from collections import Counter
-from copy import deepcopy
 import json
 from pathlib import Path
 from threading import Event
@@ -10,11 +9,13 @@ import yaml
 
 from singlish.data.authentic import apply_source_jobs, group_split, load_authentic
 from singlish.data.generate import load_json, run_generation, task_answer
-from singlish.data.grid import VOCABULARY, build_jobs, context_for, feature_inventory
+from singlish.data.grid import VOCABULARY, build_jobs, feature_inventory
 from singlish.data.kimi import FatalRequest
+from singlish.data.prompt_builder import PromptBuilder
 from singlish.utils.run import PROJECT_ROOT
 
 COVERAGE = yaml.safe_load((PROJECT_ROOT / 'configs/data/sft_coverage.yaml').read_text())
+BUILDER = PromptBuilder(PROJECT_ROOT / 'prompts/distill', (PROJECT_ROOT / 'prompts/style_guide.md').read_text(), 42)
 
 
 def completion(content, reasoning='actual task reasoning', finish='stop'):
@@ -33,15 +34,15 @@ def test_dimensions_and_taxonomy_are_conditional_and_preserve_lexicon():
     applicable = [j for j in sg if j['speech_act'] is not None]
     assert sum(j['tone'] is not None for j in sg) == round(len(applicable) * .30)
     assert sum(j.get('persona') is not None for j in sg) == round(2500 * .30)
-    assert sum(j['turns'] > 1 for j in sg) == round(2000 * .30)
+    assert all(j['turns'] == 1 for j in jobs)
     inventory = feature_inventory(COVERAGE)
     assert {f['minimum'] for f in inventory if f['subgroup'] == 'less_common_particle'} == {75}
     assert not {'NS', 'HDB', 'MRT', 'BTO', 'CPF', 'MC', 'OT', 'NATO', 'MIA'} & {f['item'] for f in inventory}
     assert {'chope', 'makan', 'thambi', 'sian', 'shag', 'kopi-o kosong'} <= VOCABULARY.keys()
     assert sum(f['item'] == 'alamak' for f in inventory if f['group'] == 'local_vocabulary') == 1
-    for job in sg[:20]:
-        text = context_for(job)
-        assert 'Style:' not in text and 'Tone: None' not in text and 'Relationship: None' not in text
+    for job in sg[:200]:
+        system, user, _ = BUILDER.build(job | {'id': 'x'})
+        assert 'None' not in system and 'None' not in user
 
 
 def test_authentic_sources_require_rights_and_pre_api_screening(tmp_path):
@@ -60,7 +61,8 @@ def test_authentic_sources_require_rights_and_pre_api_screening(tmp_path):
     assert grounded[0]['source_group_id'] == 'chat-1'
     assert grounded[0]['split_group_hint'] == group_split('chat-1')
     assert seen == [row['text']]
-    assert row['text'] in context_for(grounded[0])
+    _, user, chosen = BUILDER.build(grounded[0])
+    assert row['text'] in user and chosen['user_field'] == 'user_with_source'
     row['rights_status'] = 'unknown'
     path.write_text(json.dumps(row) + '\n')
     with pytest.raises(ValueError, match='approved rights'):
@@ -75,13 +77,8 @@ def test_task_reasoning_requires_real_complete_answer():
         task_answer(completion('Can.', finish='length'))
 
 
-def test_resume_after_answer_failure_does_not_repeat_planning_or_completed_turn(tmp_path):
-    job = dict(build_jobs(COVERAGE, 'spike', 42)[0], turns=2)
-    draft = [{'role': 'user', 'content': 'Help me thank my colleague.'},
-             {'role': 'assistant', 'content': 'DRAFT ANSWER MUST NOT BE SHOWN'},
-             {'role': 'user', 'content': 'Make it shorter.'},
-             {'role': 'assistant', 'content': 'DRAFT TWO'}]
-    sent = []
+def test_resume_after_failure_recalls_only_unfinished_jobs(tmp_path):
+    jobs = build_jobs(COVERAGE, 'spike', 42)[:2]
 
     class Client:
         model = 'kimi-test'
@@ -96,35 +93,27 @@ def test_resume_after_answer_failure_does_not_repeat_planning_or_completed_turn(
 
         def complete(self, system, user):
             self.attempts += 1
-            return completion(json.dumps({'messages': draft}), reasoning='OUTER PLANNING MUST STAY IN AUDIT')
-
-        def complete_messages(self, messages):
-            self.attempts += 1
-            sent.append(deepcopy(messages))
-            assert 'DRAFT' not in json.dumps(messages)
-            if self.fail and len(sent) == 2:
+            if self.fail and self.attempts == 2:
                 raise FatalRequest('fixture interruption')
-            return completion('Thank you for helping.' if len(messages) == 1 else 'Thanks.')
+            return completion('Can, I help you write it.')
 
-    config = {'output_root': str(tmp_path), 'seed': 42, 'workers': 1, 'max_tokens': 4000,
-              'prompts': {'teacher': 'teacher.jinja'}}
+    config = {'output_root': str(tmp_path), 'seed': 42, 'workers': 1, 'max_tokens': 4000}
     args = SimpleNamespace(run_id='resume-task')
-    first = Client(fail=True)
     with pytest.raises(ValueError, match='fixture interruption'):
-        run_generation(args, config, COVERAGE, 'spike', [job], first, 'teacher system', 'style')
+        run_generation(args, config, COVERAGE, 'spike', jobs, Client(fail=True), BUILDER)
     second = Client()
-    assert run_generation(args, config, COVERAGE, 'spike', [job], second, 'teacher system', 'style') == 0
+    assert run_generation(args, config, COVERAGE, 'spike', jobs, second, BUILDER) == 0
     assert second.attempts == 1
     output = tmp_path / 'resume-task/kimi'
-    record = json.loads((output / 'candidates.jsonl').read_text())
-    assert [m['content'] for m in record['messages'] if m['role'] == 'assistant'] == ['Thank you for helping.', 'Thanks.']
-    assert all(m['reasoning_content'] == 'actual task reasoning' for m in record['messages'] if m['role'] == 'assistant')
-    assert 'OUTER PLANNING' not in json.dumps(record)
+    records = [json.loads(line) for line in (output / 'candidates.jsonl').read_text().splitlines()]
+    assert len(records) == 2
+    for record in records:
+        assert [m['role'] for m in record['messages']] == ['system', 'user', 'assistant']
+        assert record['messages'][-1]['reasoning_content'] == 'actual task reasoning'
     report = load_json(output / 'report.json')
-    assert report['completed_provider_calls'] == {'planning': 1, 'task_answering': 2}
-    assert report['planned_calls'] == {'planning': 1, 'task_answering': 2}
-    assert report['usage']['planning']['total_tokens'] == 10
-    assert report['usage']['task_answering']['total_tokens'] == 20
+    assert report['completed_provider_calls'] == {'distillation': 2}
+    assert report['planned_calls'] == {'distillation': 2}
+    assert report['usage']['distillation']['total_tokens'] == 20
 
 
 def test_wikipedia_jobs_preserve_source_attribution_and_count(tmp_path):
@@ -160,16 +149,16 @@ def test_targeted_refill_is_bounded_and_context_compatible():
 
 def test_refill_adapter_counts_attempted_jobs_even_when_no_candidates_exported(tmp_path, monkeypatch):
     from singlish.data import refill
-    for path in ('configs/data', 'prompts/generation'):
-        (tmp_path / path).mkdir(parents=True, exist_ok=True)
+    import shutil
+    (tmp_path / 'configs/data').mkdir(parents=True)
+    shutil.copytree(PROJECT_ROOT / 'prompts/distill', tmp_path / 'prompts/distill')
     config = {'output_root': 'data/generated', 'seed': 42, 'coverage': 'configs/data/sft_coverage.yaml',
-              'prompts': {'teacher': 'prompts/generation/kimi_sft.jinja'}, 'style_guide': 'prompts/style_guide.md'}
+              'prompt_pools': 'prompts/distill', 'style_guide': 'prompts/style_guide.md'}
     (tmp_path / 'configs/data/gen_sft.yaml').write_text(yaml.safe_dump(config))
     (tmp_path / 'configs/data/sft_coverage.yaml').write_text(yaml.safe_dump(COVERAGE))
-    (tmp_path / 'prompts/generation/kimi_sft.jinja').write_text('teacher')
     (tmp_path / 'prompts/style_guide.md').write_text('style')
     monkeypatch.setattr(refill, 'KimiClient', lambda config: SimpleNamespace(close=lambda: None))
-    def run(args, config, coverage, mode, jobs, client, template, style):
+    def run(args, config, coverage, mode, jobs, client, builder):
         path = Path(config['output_root']) / args.run_id / 'kimi'
         path.mkdir(parents=True)
         (path / 'candidates.jsonl').write_text('')

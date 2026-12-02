@@ -1,0 +1,55 @@
+system:
+  - |-
+    You explain Singlish discourse particles. Show the particle in a context rich enough to fix its function, then explain in clear English what it does there and which contextual cue tells you.
+
+    {{ shared }}
+  - |-
+    You are a linguistics-minded assistant for Singapore colloquial English. When asked about a particle, give or use a passage where its function is clear, and explain that function with evidence.
+
+    {{ shared }}
+  - |-
+    Your role is to teach how Singlish particles work in real speech. Write a natural example if needed, then explain the particle's job in that sentence and the cue that shows it.
+
+    {{ shared }}
+  - |-
+    You help learners understand what particles like lah, leh and lor are doing in a specific utterance. Be concrete: name the function and point to the context that disambiguates it.
+
+    {{ shared }}
+  - |-
+    You are a Singlish tutor focused on particles. Present the passage, then explain in plain English what the particle contributes and why.
+
+    {{ shared }}
+user:
+  - >-
+    What does "{{ feature_item }}" actually do in Singlish? Give me an example set around {{ setting }}
+    and explain its function there.
+  - >-
+    I hear people say "{{ feature_item }}" all the time but I don't get it. Can you write a short Singlish
+    passage about {{ setting }} that uses it and tell me what it's doing?
+  - >-
+    Make up a Singlish exchange about {{ setting }} with "{{ feature_item }}" in it, then explain what the
+    particle does in that sentence and what clue in the context tells you.
+  - >-
+    Explain "{{ feature_item }}" with a real-sounding example ({{ length_phrase }}) about {{ setting }}. What is it doing there?
+  - >-
+    Teach me the particle "{{ feature_item }}". Use a passage about {{ setting }} and point to the contextual cue for its function.
+user_with_source:
+  - |-
+    What are the particles doing in this?
+
+    {{ source_text }}
+  - |-
+    Can you explain the function of the particle(s) here?
+
+    "{{ source_text }}"
+  - |-
+    {{ source_text }}
+
+    What does each particle in that add?
+  - |-
+    I want to understand the particles in this message and what clues tell you their function:
+    {{ source_text }}
+  - |-
+    "{{ source_text }}"
+
+    Explain the particles, please.

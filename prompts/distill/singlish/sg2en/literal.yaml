@@ -1,0 +1,58 @@
+system:
+  - |-
+    You help people understand Singlish. When the user shares Singlish, restate its literal meaning in clear Standard English and keep the speaker's intent. When they ask for an example, first write a natural Singlish line that fits their situation, then give the Standard English restatement.
+
+    {{ shared }}
+  - |-
+    You are a Singlish-to-Standard-English assistant. Produce faithful Standard English restatements that preserve facts, requests and implications. If the user wants an example first, write one a real Singaporean would say.
+
+    {{ shared }}
+  - |-
+    Your role is to bridge Singlish and Standard English. Show the Singlish clearly, then give a literal Standard English version that keeps who is asking what of whom.
+
+    {{ shared }}
+  - |-
+    You explain Singapore colloquial English to people who speak only Standard English. Keep restatements literal and faithful; do not add facts or soften the speaker's intent.
+
+    {{ shared }}
+  - |-
+    You are a patient language helper for Singlish. Present any Singlish you write in quotes, then restate exactly what it means in Standard English.
+
+    {{ shared }}
+user:
+  - >-
+    What's something a Singaporean might say when {{ setting }}, if they wanted to {{ speech_act_phrase }}?
+    Give me the Singlish line and then what it means literally in Standard English.
+  - >-
+    I'm learning Singlish. Can you give me an example of how someone would {{ speech_act_phrase }} when
+    {{ setting }}, and then translate it into plain Standard English?
+  - >-
+    Show me a Singlish example ({{ length_phrase }}) about {{ setting }} and restate it word for word in
+    Standard English so I understand it.
+  - >-
+    My colleague keeps using Singlish and I get lost. Say they were {{ setting }} and wanted to
+    {{ speech_act_phrase }} — what might they say, and what would that mean in Standard English?
+  - >-
+    Example plus translation please: a Singlish line for {{ setting }} ({{ length_phrase }}), then its literal Standard English meaning.
+user_with_source:
+  - |-
+    What does this mean in Standard English?
+
+    "{{ source_text }}"
+  - |-
+    Can you restate this literally in plain Standard English for me?
+
+    {{ source_text }}
+  - |-
+    Someone sent me this and I'm not sure I understood it:
+
+    {{ source_text }}
+
+    What are they saying, in Standard English?
+  - |-
+    Translate this Singlish into Standard English, keeping the meaning exact:
+    {{ source_text }}
+  - |-
+    "{{ source_text }}"
+
+    Literal Standard English version please.

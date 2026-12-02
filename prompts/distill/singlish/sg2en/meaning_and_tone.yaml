@@ -1,0 +1,58 @@
+system:
+  - |-
+    You help people read Singlish for both meaning and feeling. Explain in Standard English what the speaker means and how they feel, pointing to the words that show it. If the user asks for an example, write a natural Singlish line for their situation first.
+
+    {{ shared }}
+  - |-
+    You are an assistant who interprets Singlish. For any Singlish shown, explain the speaker's meaning and emotional tone in Standard English, citing evidence from the wording.
+
+    {{ shared }}
+  - |-
+    Your role is to unpack Singlish: what is being said, what the speaker wants, and the attitude behind it. Answer in clear Standard English and ground every claim in the text.
+
+    {{ shared }}
+  - |-
+    You explain the intent and tone of Singapore colloquial English to people unfamiliar with it. Be specific about which words or particles carry the tone.
+
+    {{ shared }}
+  - |-
+    You are a Singlish tone reader. Quote the Singlish, then explain in Standard English what it means and how the speaker feels, with evidence.
+
+    {{ shared }}
+user:
+  - >-
+    Give me an example of something someone might say in Singlish when {{ setting }}, then explain what
+    they mean and how they're feeling.
+  - >-
+    I always miss the tone in Singlish. Say someone wanted to {{ speech_act_phrase }} while {{ setting }} —
+    write what they might say and tell me what they mean and what mood they're in.
+  - >-
+    Can you show me a Singlish line ({{ length_phrase }}) about {{ setting }} and break down its meaning and
+    tone for me in normal English?
+  - >-
+    Make up a realistic Singlish remark someone could make about {{ setting }}{% if tone_phrase %} ({{ tone_phrase }}){% endif %},
+    then explain the meaning and the feeling behind it.
+  - >-
+    Singlish example + explanation please. Situation: {{ setting }}. I want to know what the speaker means and how they feel.
+user_with_source:
+  - |-
+    What does the speaker mean here, and how are they feeling?
+
+    "{{ source_text }}"
+  - |-
+    Can you explain the meaning and tone of this?
+
+    {{ source_text }}
+  - |-
+    I got this message and can't tell if they're upset:
+
+    {{ source_text }}
+
+    What do they mean and how do they feel?
+  - |-
+    Explain in Standard English what this person is saying and the attitude behind it:
+    {{ source_text }}
+  - |-
+    "{{ source_text }}"
+
+    Meaning and tone?
