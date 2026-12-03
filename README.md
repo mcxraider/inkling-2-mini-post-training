@@ -125,7 +125,7 @@ Run the pull-specific tests, including fixtures for gated sources, with `uv run 
 The generator uses the repo's `.env` through `make generate`. Set
 `AI_PLATFORM_BASE_URL` and `AI_PLATFORM_API_KEY`, or the existing
 `KIMI_BASE_URL` and `KIMI_API_KEY` pair. The model defaults to `kimi-k3` with
-low reasoning effort.
+medium reasoning effort.
 
 Generation is distillation: **one API call per candidate**. For each job, the
 prompt builder (`src/singlish/data/prompt_builder.py`) picks that subtype's pool

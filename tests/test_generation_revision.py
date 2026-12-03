@@ -83,7 +83,7 @@ def test_resume_after_failure_recalls_only_unfinished_jobs(tmp_path):
     class Client:
         model = 'kimi-test'
         endpoint = 'https://example.invalid'
-        reasoning_effort = 'low'
+        reasoning_effort = 'medium'
         retries = rate_limits = 0
 
         def __init__(self, fail=False):

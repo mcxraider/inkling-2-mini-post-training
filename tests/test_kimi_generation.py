@@ -39,7 +39,7 @@ def answer_body(content="Thank you for your help.", reasoning="Answer the actual
 class FakeClient:
     model = "kimi-test"
     endpoint = "https://example.invalid"
-    reasoning_effort = "low"
+    reasoning_effort = "medium"
 
     def __init__(self, body):
         from threading import Event
@@ -158,7 +158,7 @@ def test_shared_limiter_honors_retry_after_and_worker_spacing(monkeypatch):
     def post(session, endpoint, *, json, timeout, allow_redirects):
         assert session.headers["x-api-key"] == "test-key"
         assert endpoint.endswith("/v1/chat/completions")
-        assert not allow_redirects and json["reasoning_effort"] == "low"
+        assert not allow_redirects and json["reasoning_effort"] == "medium"
         calls.append(endpoint)
         code = 429 if len(calls) == 1 else 200
         return SimpleNamespace(status_code=code, text="{}", headers={"Retry-After": "30"} if code == 429 else {})
@@ -213,12 +213,12 @@ def test_checkpoint_resume_and_manifest_guard(tmp_path, monkeypatch):
             client.close()
         report = load_json(run_dir / "report.json")
         assert report["attempts_this_invocation"] == expected
-        assert report["generator_reasoning_effort"] == "low"
+        assert report["generator_reasoning_effort"] == "medium"
         for line in (run_dir / "candidates.jsonl").read_text().splitlines():
             candidate = json.loads(line)
             assert "reasoning_content" not in candidate
             assert "generator_reasoning_content" not in candidate
-            assert candidate["reasoning_effort"] == "low"
+            assert candidate["reasoning_effort"] == "medium"
             assert [m["role"] for m in candidate["messages"]] == ["system", "user", "assistant"]
             assert candidate["messages"][2]["reasoning_content"] == "Task-specific answer reasoning."
         assert report["planned_calls"] == {"distillation": 2}
@@ -313,7 +313,7 @@ def test_full_generation_without_review_gate(tmp_path, monkeypatch, mode, expect
     from singlish.data import generate
 
     client = SimpleNamespace(
-        model="test", endpoint="https://example.invalid", reasoning_effort="low",
+        model="test", endpoint="https://example.invalid", reasoning_effort="medium",
         attempts=0, retries=0, rate_limits=0, stop=Event(),
     )
     config = {

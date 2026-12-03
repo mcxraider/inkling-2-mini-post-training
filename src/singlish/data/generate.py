@@ -397,8 +397,8 @@ def read_outcomes(connection):
 
 
 def run_generation(args, config, coverage, mode, jobs, client, builder):
-    if client.reasoning_effort != "low":
-        raise ValueError("Kimi distillation requires low reasoning effort.")
+    if client.reasoning_effort != "medium":
+        raise ValueError("Kimi distillation requires medium reasoning effort.")
     if not args.run_id or not RUN_ID.fullmatch(args.run_id):
         raise ValueError("Provide --run-id using 1–80 letters, numbers, dots, underscores, or dashes.")
     jobs = [job | {"id": f"{args.run_id}-{job['id']}"} for job in jobs]
@@ -510,8 +510,8 @@ def main(argv=None):
         for key in ("workers", "requests_per_minute", "max_tokens"):
             if type(config.get(key)) is not int or config[key] < 1:
                 raise ValueError(f"Expected a positive integer for {key}.")
-        if config.get("reasoning_effort", "low") != "low":
-            raise ValueError("Kimi distillation requests require low reasoning effort.")
+        if config.get("reasoning_effort", "medium") != "medium":
+            raise ValueError("Kimi distillation requests require medium reasoning effort.")
         tpm = config.get("tokens_per_minute")
         if tpm is not None and (type(tpm) is not int or tpm <= config["max_tokens"]):
             raise ValueError("tokens_per_minute must be greater than max_tokens.")

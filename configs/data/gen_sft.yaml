@@ -10,7 +10,7 @@ workers: 3
 requests_per_minute: 30
 tokens_per_minute: null
 max_tokens: 4000
-reasoning_effort: low
+reasoning_effort: medium
 
 # Optional approved sources replace synthetic jobs within the existing plan.
 authentic_inputs: null

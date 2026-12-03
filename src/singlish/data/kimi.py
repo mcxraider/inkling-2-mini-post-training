@@ -93,7 +93,7 @@ class KimiClient:
         configured_model = os.environ.get("AI_PLATFORM_MODEL") or os.environ.get("KIMI_MODEL")
         self.model = configured_model or "kimi-k3"
         self.max_tokens = config["max_tokens"]
-        self.reasoning_effort = config.get("reasoning_effort", "low")
+        self.reasoning_effort = config.get("reasoning_effort", "medium")
         self.stop = Event()
         self.limiter = RequestLimiter(config["requests_per_minute"], config.get("tokens_per_minute"), self.stop)
         self.thread = local()
