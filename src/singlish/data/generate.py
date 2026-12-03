@@ -28,6 +28,7 @@ from singlish.data.answer_format import ANSWER_FORMAT_VERSION, with_output_block
 from singlish.data.authentic import apply_source_jobs
 from singlish.data.grid import REGISTER_GUIDE_PHRASES, build_jobs, feature_inventory
 from singlish.data.filters import PARTICLES
+from singlish.data.progress import Progress
 from singlish.data.kimi import ChatClient, FatalRequest, RequestsExhausted, gateway_limiter, role_spec
 from singlish.data.prompt_builder import AUTHOR_ATTEMPTS, PromptBuilder, primary_feature, required_token, token_present
 from singlish.data.schema import validate_chat_example
@@ -467,12 +468,14 @@ def run_job(job, client, builder, prompt_version, checkpoint=None, author=None, 
         return "rejected", raw, None, str(exc)
 
 
-def run_pending(connection, jobs, client, workers, work):
+def run_pending(connection, jobs, client, workers, work, progress=None):
     prior = dict(connection.execute("SELECT id, status FROM outcomes"))
     pending = iter(job for job in jobs if prior.get(job["id"]) not in {"ok", "rejected"})
     consecutive_exhausted = 0
     failure = None
     interrupted = False
+    if progress is None:
+        progress = Progress("generate", len(jobs), Counter(prior[job["id"]] for job in jobs if job["id"] in prior), [client])
 
     with ThreadPoolExecutor(max_workers=workers) as executor:
         active = {}
@@ -483,9 +486,11 @@ def run_pending(connection, jobs, client, workers, work):
 
         for _ in range(workers):
             submit_next()
+        progress.active = len(active)
+        progress.render(force=True)
         while active:
             try:
-                done, _ = wait(active, return_when=FIRST_COMPLETED)
+                done, _ = wait(active, timeout=1.0, return_when=FIRST_COMPLETED)
                 for future in done:
                     job = active[future]
                     status, raw, candidate, reason = future.result()
@@ -500,13 +505,22 @@ def run_pending(connection, jobs, client, workers, work):
                         consecutive_exhausted += 1
                     elif status in {"ok", "rejected"}:
                         consecutive_exhausted = 0
+                    if status != "cancelled":
+                        progress.record(prior.get(job["id"]), status)
+                        prior[job["id"]] = status
                     if status == "fatal" or consecutive_exhausted >= 10:
                         failure = reason
                         client.stop.set()
                     submit_next()
+                progress.active = len(active)
+                progress.render()
             except KeyboardInterrupt:
+                if not interrupted:
+                    progress.note(f"Interrupted: waiting for {len(active)} in-flight request(s) to stop; completed jobs are checkpointed.")
                 client.stop.set()
                 interrupted = True
+    progress.active = 0
+    progress.close()
     if interrupted:
         return "Interrupted. Completed jobs were checkpointed."
     return failure
@@ -735,7 +749,12 @@ def run_generation(args, config, coverage, mode, jobs, client, builder, author=N
                     config.get("shard_size", SHARD_SIZE),
                 )
 
-            failure = run_pending(connection, jobs, client, config["workers"], work)
+            prior = dict(connection.execute("SELECT id, status FROM outcomes"))
+            progress = Progress(
+                args.run_id, len(jobs), Counter(prior[job["id"]] for job in jobs if job["id"] in prior),
+                [client, author], run_dir / "progress.json",
+            )
+            failure = run_pending(connection, jobs, client, config["workers"], work, progress)
             outcomes = read_outcomes(connection)
             status = export(outcomes)
             if failure:

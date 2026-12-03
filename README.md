@@ -189,6 +189,12 @@ no index checksum to verify. The spike covers 24 real
 candidate jobs. Keep its outputs outside the training mix. To resume a run,
 repeat the command with the same run ID and inputs.
 
+While a run is going, the generator prints a status line to stderr: resolved jobs,
+ok/rejected counts, active jobs, throughput, ETA and API calls. In a terminal it
+redraws once a second. Piped to a log, it prints one line every 30 seconds. The same
+snapshot goes to `data/generated/<run_id>/kimi/progress.json`, so another shell can
+watch it (for example `watch -n5 cat data/generated/<run_id>/kimi/progress.json`).
+
 The pilot generates all 2,217 planned candidates without a manual review pause.
 The main run independently plans another 13,300 jobs under a fresh run ID and
 requires no pilot approval. It does not resume or subtract the pilot's jobs:

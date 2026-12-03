@@ -8,7 +8,10 @@ __pycache__/
 dist/
 .ipynb_checkpoints/
 
-/data/
+/data/**
+!/data/**/
+!/data/generated/**/candidates/part-*.jsonl
+!/data/generated/**/candidates/index.json
 /outputs/**/*
 !/outputs/runs/
 !/outputs/runs/.gitkeep

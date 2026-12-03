@@ -520,7 +520,7 @@ def test_full_generation_without_review_gate(tmp_path, monkeypatch, mode, expect
     assert len(seen) == len(set(seen)) == expected
     assert len(candidates_text(run_dir).splitlines()) == expected
     assert {path.name for path in run_dir.iterdir()} == {
-        ".lock", "manifest.json", "checkpoint.sqlite3", "candidates", "report.json",
+        ".lock", "manifest.json", "checkpoint.sqlite3", "candidates", "report.json", "progress.json",
     }
     # At most 1000 records per shard: ceil(expected / 1000) shards in total.
     shards = candidate_files(run_dir)
