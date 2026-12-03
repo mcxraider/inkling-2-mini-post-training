@@ -12,7 +12,7 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 ├── .env.example               # Kimi, GPT-6.2, W&B, and HF settings. Never commit .env.
 │
 ├── configs/                   # One YAML file per experiment
-│   ├── data/   gen_sft.yaml, gen_replay.yaml, mix_v1.yaml
+│   ├── data/   gen_sft.yaml, gen_replay.yaml, gen_replay_v3.yaml, mix_v3.yaml
 │   ├── train/  sft_pilot.yaml, sft_v1.yaml, dpo_v1.yaml
 │   ├── eval/   fast.yaml, full.yaml
 │   └── serve/  sglang.yaml
@@ -35,7 +35,7 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 │   │   ├── wildguardmix/
 │   │   └── coconot/
 │   ├── generated/<run_id>/    # Raw, unfiltered outputs
-│   │   ├── kimi/              # Singlish tasks, formal English, neighbouring languages, safety rewrites
+│   │   ├── kimi/              # Singlish tasks, formal English, neighbouring languages
 │   │   └── inkling_base/      # Replay and safety answers
 │   ├── filtered/<run_id>/     # Survivors and drop_log.jsonl with a reason per drop
 │   ├── processed/sft_v1/      # train.jsonl, val.jsonl, and manifest.json with slice counts
@@ -124,42 +124,76 @@ Run the pull-specific tests, including fixtures for gated sources, with `uv run 
 
 The generator uses the repo's `.env` through `make generate`. Set
 `AI_PLATFORM_BASE_URL` and `AI_PLATFORM_API_KEY`, or the existing
-`KIMI_BASE_URL` and `KIMI_API_KEY` pair. The model defaults to `kimi-k3` with
-medium reasoning effort.
+`KIMI_BASE_URL` and `KIMI_API_KEY` pair. Both models go through that gateway.
+Model IDs live only in `.env`, never in committed config: `AUTHOR_MODEL` names
+the **author** model and `KIMI_MODEL` (or `AI_PLATFORM_MODEL`) names the
+**distill** model. `models:` in `configs/data/gen_sft.yaml` sets only their
+reasoning efforts (author low, distill medium) and limits, and rejects a
+`model:` key. Live runs refuse any other efforts.
 
-Generation is distillation: **one API call per candidate**. For each job, the
-prompt builder (`src/singlish/data/prompt_builder.py`) picks that subtype's pool
-in `prompts/distill/<mix>/<task>/<subtype>.yaml`. It samples one of five system
-templates and one of five user templates, seeded by run seed and job ID, and fills
-them from the job's scenario fields. Every system template includes the shared
-rules in `prompts/distill/_shared_system.jinja` (register, style guide, feature
-focus, locale, grounding). Kimi answers that system + user pair directly. Its
-`reasoning_content` and reply become the assistant turn. The record stores
-`[system, user, assistant]`, so the student trains on exactly what the teacher
-saw. Each candidate's `prompt_templates` and the report's
-`planned_template_usage` show which templates were used. All jobs are
-single-turn. Subtypes that normally read a supplied passage (sg2en,
-comprehension, sg→en paragraphs) become "write an example, then explain it"
-unless the job has an approved `source_text`, which uses the pool's
-`user_with_source` templates. Configure coverage and rate limits in
-`configs/data/sft_coverage.yaml` and `configs/data/gen_sft.yaml`.
+Generation is distillation. Each subtype's pool,
+`prompts/distill/<mix>/<task>/<subtype>.yaml`, declares its `kind`, its
+`input` (`none`, `singlish`, `english`, `target` or `passage_question`), where
+its Singlish feature lives (`feature_in`), and whether it writes Singlish. The
+prompt builder (`src/singlish/data/prompt_builder.py`) validates this at load
+time.
+
+- **Call 1, author** (pools with input): the author model writes the text the
+  user brings, such as a Singlish message, an English draft, or a
+  target-language passage and question. Singlish input uses the fixed system
+  prompt in `prompts/distill/_author/singlish_system.txt`, verbatim.
+  Other inputs use `prompts/distill/_author/<input>.yaml`. Author gates check
+  the text before call 2: no commentary, the right script and length, the
+  assigned feature present, and no duplicates in the run. A failed gate retries
+  with a new template, up to three attempts. A job with an approved
+  `source_text` skips call 1.
+- **Call 2, distillation**: the builder samples one of five system and five
+  user templates, seeded by run seed and job ID. The authored text fills
+  `{{ content }}`. Every system template includes
+  `prompts/distill/_shared_system.jinja`, which covers register, the style
+  guide (Singlish-output pools only), any output-feature goal, locale and
+  grounding. Kimi's `reasoning_content` and reply become the assistant turn.
+
+Only call 2 is trained on. The record stores its `[system, user, assistant]`.
+The author output is kept for audit as `source_generation` and its reasoning is
+discarded. `dual_register/side_by_side` is the only one-call pool. Reply checks
+reject:
+
+- side-by-side answers that are missing a section;
+- replies that only ask a question back;
+- missing lexical output features, recorded as `feature_realised`.
+
+The report breaks down author attempts, gate and rejection reasons, feature
+realisation and short reasoning traces by pool. Configure coverage and rate
+limits in `configs/data/sft_coverage.yaml` and `configs/data/gen_sft.yaml`.
+`requests_per_minute` is one gateway budget shared by author and distillation
+calls, and a 429 from either role pauses both; `workers` sets how many jobs run
+concurrently.
+`scripts/render_prompt_samples.py` writes every template render and each pool's
+5×5 pairing grid to `reports/prompt_samples.md` for review.
 
 ```sh
-make generate ARGS="--spike --run-id kimi-distill-spike-01"
+make generate ARGS="--spike --run-id kimi-distill-spike-02"
 make generate ARGS="--run-id kimi-pilot-v1"
 make generate ARGS="--profile main --run-id kimi-main-v1"
 ```
 
-Each run writes `manifest.json`, `checkpoint.sqlite3`, `candidates.jsonl`, and
-`report.json` under `data/generated/<run_id>/kimi/`. The spike covers 24 real
+Each run writes `manifest.json`, `checkpoint.sqlite3`, `candidates/`, and
+`report.json` under `data/generated/<run_id>/kimi/`. Candidates are sharded as
+`candidates/part-NNNNN.jsonl` with at most `shard_size` (default 1000) records
+each, so N candidates give ceil(N/1000) shards. `candidates/index.json` is
+written last and lists each shard's record count and SHA-256 checksum. Readers
+verify each indexed shard's checksum before use and reject missing or changed shards.
+Runs exported before sharding fall back to a single `candidates.jsonl`, which has
+no index checksum to verify. The spike covers 24 real
 candidate jobs. Keep its outputs outside the training mix. To resume a run,
 repeat the command with the same run ID and inputs.
 
 The pilot generates all 2,217 planned candidates without a manual review pause.
 The main run independently plans another 13,300 jobs under a fresh run ID and
 requires no pilot approval. It does not resume or subtract the pilot's jobs:
-completing both means 15,517 provider calls, one per candidate, excluding the
-spike and retries. New jobs may still resemble or duplicate pilot examples;
+completing both means 15,517 distillation calls plus 15,226 author calls,
+excluding the spike and retries. New jobs may still resemble or duplicate pilot examples;
 cross-run deduplication happens during dataset preparation.
 
 Runs created before removal of exemplars and pilot review use incompatible
@@ -167,7 +201,8 @@ manifests. Use fresh run IDs; existing artifacts are left untouched.
 
 The exported JSONL contains structurally valid candidates. Training selection
 still requires quality filtering, coverage verification, and contamination
-screening. Manifests and reports count distillation calls, retries, and usage.
+screening. Manifests and reports count author and distillation calls, retries,
+and usage separately.
 Use fresh run IDs after changes to prompt pools, sources, or generation logic.
 
 Coverage uses nine parent feature groups, a unified vocabulary bank, one primary
@@ -193,22 +228,27 @@ make generate-replay ARGS="--profile main --run-id base-main-v2"
 
 Main replay generation plans 3,000 replay and 260 safety candidates. Maths and
 approximately one-quarter of tool examples retain base-model task reasoning.
-Kimi rewrites harmful Singlish inputs at low effort; the base model writes safety
-answers. Tool fixtures are replayed only when the regenerated call matches their
+Safety inputs keep their original English wording and the base model writes the
+answers; there is no Singlish safety rewrite and no Kimi call. The v2 WildGuardMix
+export still contains 65 `singlish_input` rows that only existed for the removed
+rewrite, so a v2 main replay fails before any request; English-only refill from v2
+still works. Use the offline v3 workflow (`docs/modal_replay.md`) for new replay
+runs. Tool fixtures are replayed only when the regenerated call matches their
 name and arguments; no live tools execute. Stage checkpoints allow interrupted
 runs to resume without repeating successful calls.
 
 ## Judge, refill, and release the SFT mix
 
-Configure `generation_runs` in `configs/data/mix_v1.yaml` with run directories,
+Configure `generation_runs` in `configs/data/mix_v3.yaml` with run directories,
 or use `input_files` for versioned candidate JSONL. The default output is a new
-`data/processed/sft_v2` release. Supply frozen checksummed benchmarks, the actual
+`data/processed/sft_v3` release. `mix_v3` matches `mix_v1` without the
+`safety/harmful_singlish` quota; `mix_v1.yaml` is kept for its existing releases. Supply frozen checksummed benchmarks, the actual
 judge endpoint/model, and the pinned native tokenizer before a real build.
 
 ```sh
 make build-mix ARGS=--check
-make build-mix ARGS="--run-id dataset-main-v2"
-make build-mix ARGS="--profile pilot --run-id dataset-pilot-v2"
+make build-mix ARGS="--run-id dataset-main-v3"
+make build-mix ARGS="--profile pilot --run-id dataset-pilot-v3"
 ```
 
 The builder performs schema/native rendering checks, contamination screening,
@@ -224,8 +264,9 @@ remain provisional. There is no 100-label calibration requirement or manual
 approval gate. Your later corrected copies must use a new dataset run/version;
 changed content cannot reuse an old acceptance decision.
 
-The main release contains 12,000 records, split 11,400/600. The pilot contains
-2,000 records with 1,200 Singlish and 800 retention examples. Related source,
+The `mix_v3` main release contains 11,950 records with a 5% grouped validation
+split. The pilot contains 1,992 records with 1,200 Singlish and 792 retention
+examples. Related source,
 contrast, and semantic groups stay in one split. Exact quota shortfalls prevent a
 complete release; provisional linguistic or authentic-source gaps are reported.
 Manglish records require explicit speaker-validation metadata before acceptance.
@@ -261,7 +302,7 @@ Keep experiment settings in `configs/` and prompt text in `prompts/`. Each downl
 
 For hand-written examples, use JSONL with an `id` and `messages` in each row. Messages may start with a system message and then alternate between user and assistant, ending with an assistant response.
 
-Use benchmark `dev` splits for iteration and reserve `test` splits for held-out evaluation. Check training prompts against both splits in both benchmark families before mixing the training data. Record SHA-256 hashes for released benchmark files in `data/benchmarks/CHECKSUMS` using paths relative to `data/benchmarks/`.
+Use benchmark `dev` splits for iteration and reserve `test` splits for held-out evaluation. Check training prompts against both splits in both benchmark families before mixing the training data; the regression benchmarks are test-only, so their test splits are screened. Record SHA-256 hashes for released benchmark files in `data/benchmarks/CHECKSUMS` using paths relative to `data/benchmarks/`.
 
 Use a fresh run ID or dataset version for each revision and preserve prior artifacts. Record resolved config, metrics, and samples under `outputs/runs/<run_id>/`.
 
@@ -273,3 +314,10 @@ Use a fresh run ID or dataset version for each revision and preserve prior artif
 | SFT pilot | Pending | Pending | Pending |
 | SFT v1 | Pending | Pending | Pending |
 | DPO v1 | Pending | Pending | Pending |
+
+## Modal offline replay (v3)
+
+The CPU-to-H100 replay workflow, revised source quotas, frozen held-out exports,
+and resume/download commands are documented in [docs/modal_replay.md](docs/modal_replay.md).
+Start with `make replay-check`. All offline inference settings are in
+`configs/serve/vllm_replay.yaml`; the legacy HTTP replay workflow remains available.

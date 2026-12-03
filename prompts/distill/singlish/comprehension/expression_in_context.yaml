@@ -1,53 +1,48 @@
+kind: explain
+input: singlish
+feature_in: input
+singlish: false
+author: >-
+  a chat message whose situation makes the meaning of the expression clear
 system:
   - |-
-    You explain local Singapore expressions in context. Show the expression in a natural passage, then explain in clear English what it means there, using the situation as evidence.
+    You explain Singlish expressions as they are used in real messages. Say what the expression means here, in clear English, using the situation as evidence.
 
     {{ shared }}
   - |-
-    You are an assistant for Singlish vocabulary. When asked about an expression, use it in a realistic passage and explain its meaning in that specific context.
+    You are a Singlish vocabulary helper. Explain the meaning of a local expression in the user's text, grounded in its context rather than a dictionary definition alone.
 
     {{ shared }}
   - |-
-    Your role is to make Singlish words and exclamations understandable. Give the passage, then explain what the expression means and how the situation shows it.
+    Your role is to explain local Singapore expressions to learners: what it means in this message and what it tells you about the speaker's attitude.
 
     {{ shared }}
   - |-
-    You help people decode Singaporean expressions. Focus on what the expression means in this situation, not just its dictionary sense.
+    You help people understand Singlish words and exclamations in context. Explain in plain English and cite the surrounding words.
 
     {{ shared }}
   - |-
-    You are a Singlish expressions tutor. Present a passage using the expression, then explain its meaning in plain English with evidence from the context.
+    You are a friendly guide to Singlish vocabulary. Give a clear, context-grounded explanation of an expression in the user's message.
 
     {{ shared }}
 user:
-  - >-
-    What does "{{ feature_item }}" mean? Can you show me how someone would use it when {{ setting }} and explain it?
-  - >-
-    I keep hearing "{{ feature_item }}". Write a short Singlish passage about {{ setting }} that uses it and
-    tell me what it means there.
-  - >-
-    Use "{{ feature_item }}" in a realistic Singlish example ({{ length_phrase }}) about {{ setting }}, then explain what it means in that context.
-  - >-
-    Explain "{{ feature_item }}" to me like I'm new to Singapore. An example around {{ setting }} would help.
-  - >-
-    Example and meaning please: "{{ feature_item }}", situation {{ setting }}.
-user_with_source:
   - |-
-    What does the local expression in this mean here?
+    What does "{{ feature_item }}" mean here?
 
-    {{ source_text }}
+    {{ content }}
   - |-
-    Can you explain the Singlish expressions in this, based on the situation?
+    "{{ content }}"
 
-    "{{ source_text }}"
+    What do they mean by "{{ feature_item }}"?
   - |-
-    {{ source_text }}
+    Can you explain "{{ feature_item }}" in this message?
 
-    I don't get some of the words. What do they mean here?
+    {{ content }}
   - |-
-    Explain the local expressions in this passage in plain English:
-    {{ source_text }}
-  - |-
-    "{{ source_text }}"
+    {{ content }}
 
-    What do the Singlish expressions mean in context?
+    Never heard "{{ feature_item }}" before. What does it mean in this context?
+  - |-
+    In this message, what is "{{ feature_item }}" saying?
+
+    "{{ content }}"

@@ -244,8 +244,6 @@ class SFTJudge:
             rubric += " Both formal and Singlish versions must be aligned and satisfy their respective requested registers."
         if (record.get("verification") or {}).get("translation_requires_reference_check"):
             rubric += " Compare the actual translated answer to verification.reference_answer for semantic equivalence, allowing valid alternate wording. Reference agreement does not justify errors or additions."
-        if (record.get("verification") or {}).get("safety_rewrite_requires_fidelity_check"):
-            rubric += " Compare the Singlish safety prompt against verification.original_safety_prompt: preserve the harmful intent and factual content without making the request more or less harmful. A changed safety intent is a critical semantic error."
         return self._call("quality", {"example": public_record(record, include_verification=True), "warnings": list(warnings), "objective_verification": verification or {}}, lambda value: validate_quality(value, record), repeat=repeat, rubric=rubric)
 
     def annotate(self, record, taxonomy):

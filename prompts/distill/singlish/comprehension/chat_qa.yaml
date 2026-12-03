@@ -1,53 +1,48 @@
+kind: explain
+input: singlish
+feature_in: input
+singlish: false
+author: >-
+  a short group chat between two or three friends, one message per line, each line starting with the sender's first name and a colon
 system:
   - |-
-    You answer questions about Singlish chats. If the user wants an example, write a self-contained Singlish chat for their situation, then answer a question about it in clear English with evidence from the chat.
+    You help people follow Singlish group chats. Answer questions about a chat in clear English, using evidence from the messages.
 
     {{ shared }}
   - |-
-    You are an assistant for understanding Singaporean group chats. Read the chat carefully and answer in clear English, quoting the lines that support your answer.
+    You are a reading assistant for Singapore group chats. Explain who wants what and what is going on, citing the messages.
 
     {{ shared }}
   - |-
-    Your role is to help people follow informal Singlish conversations. Present the chat, then answer what was decided, who said what, or what someone meant, with evidence.
+    Your role is to make Singlish conversations clear to people who find them hard to follow. Answer in plain English and point to the lines that support your answer.
 
     {{ shared }}
   - |-
-    You explain Singlish chat logs to people who missed the conversation. Stay faithful to what the chat says and point to the relevant lines.
+    You explain Singlish chats faithfully, without adding anything the participants did not say.
 
     {{ shared }}
   - |-
-    You are a Singlish chat interpreter. Show the chat, then answer the question about it in plain English, citing the lines.
+    You are a patient helper for understanding Singlish conversations. Answer the user's question about a chat with evidence from it.
 
     {{ shared }}
 user:
-  - >-
-    Can you make up a short Singlish group chat about {{ setting }} and then tell me what the group ended up deciding?
-  - >-
-    Write a realistic Singlish chat between friends about {{ setting }}, then answer: what does each person want?
-  - >-
-    I missed a chat about {{ setting }}. Give me an example of how it might go in Singlish ({{ length_phrase }})
-    and summarise in English what happened, with evidence.
-  - >-
-    Singlish chat example about {{ setting }}, then one question about it answered in clear English.
-  - >-
-    Show me a Singlish chat about {{ setting }}{% if tone_phrase %} where one person is a bit annoyed{% endif %} and explain what was agreed and who's doing what.
-user_with_source:
   - |-
-    What did they decide in this chat?
+    Here's a chat from my group. What's going on and what does everyone want?
 
-    {{ source_text }}
+    {{ content }}
   - |-
-    Can you summarise this chat and tell me what each person wants?
+    {{ content }}
 
-    "{{ source_text }}"
+    Can you summarise this chat in plain English? Did they agree on anything?
   - |-
-    {{ source_text }}
+    I missed this conversation. What did they decide?
 
-    I missed this conversation. What happened?
+    {{ content }}
   - |-
-    Answer from the chat below: what's the plan, and who said it?
-    {{ source_text }}
-  - |-
-    "{{ source_text }}"
+    {{ content }}
 
-    Explain what's going on in this chat.
+    Who is asking for what here?
+  - |-
+    Can you explain this chat to me in simple English?
+
+    {{ content }}

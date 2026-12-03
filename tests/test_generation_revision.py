@@ -12,7 +12,9 @@ from singlish.data.generate import load_json, run_generation, task_answer
 from singlish.data.grid import VOCABULARY, build_jobs, feature_inventory
 from singlish.data.kimi import FatalRequest
 from singlish.data.prompt_builder import PromptBuilder
+from singlish.data.shards import candidate_files, write_shards
 from singlish.utils.run import PROJECT_ROOT
+from distill_fakes import FakeClient, answer_body, answer_text, fake_author
 
 COVERAGE = yaml.safe_load((PROJECT_ROOT / 'configs/data/sft_coverage.yaml').read_text())
 BUILDER = PromptBuilder(PROJECT_ROOT / 'prompts/distill', (PROJECT_ROOT / 'prompts/style_guide.md').read_text(), 42)
@@ -41,8 +43,11 @@ def test_dimensions_and_taxonomy_are_conditional_and_preserve_lexicon():
     assert {'chope', 'makan', 'thambi', 'sian', 'shag', 'kopi-o kosong'} <= VOCABULARY.keys()
     assert sum(f['item'] == 'alamak' for f in inventory if f['group'] == 'local_vocabulary') == 1
     for job in sg[:200]:
-        system, user, _ = BUILDER.build(job | {'id': 'x'})
+        system, user, _ = BUILDER.build_stub(job | {'id': 'x'})
         assert 'None' not in system and 'None' not in user
+        if BUILDER.needs_author(job):
+            system, user, _ = BUILDER.build_author(job | {'id': 'x'})
+            assert 'None' not in system and 'None' not in user
 
 
 def test_authentic_sources_require_rights_and_pre_api_screening(tmp_path):
@@ -61,8 +66,10 @@ def test_authentic_sources_require_rights_and_pre_api_screening(tmp_path):
     assert grounded[0]['source_group_id'] == 'chat-1'
     assert grounded[0]['split_group_hint'] == group_split('chat-1')
     assert seen == [row['text']]
+    # An approved real source fills the user's text, so the job needs no author call.
+    assert not BUILDER.needs_author(grounded[0])
     _, user, chosen = BUILDER.build(grounded[0])
-    assert row['text'] in user and chosen['user_field'] == 'user_with_source'
+    assert row['text'] in user and set(chosen) == {'system', 'user'}
     row['rights_status'] = 'unknown'
     path.write_text(json.dumps(row) + '\n')
     with pytest.raises(ValueError, match='approved rights'):
@@ -70,50 +77,47 @@ def test_authentic_sources_require_rights_and_pre_api_screening(tmp_path):
 
 
 def test_task_reasoning_requires_real_complete_answer():
-    assert task_answer(completion('Can.'))['reasoning_content'] == 'actual task reasoning'
+    answer = task_answer(completion('{"answer": "Can."}'), 'chat')
+    assert answer['content'] == 'Can.' and answer['reasoning_content'] == 'actual task reasoning'
     with pytest.raises(ValueError, match='Missing task-answering reasoning'):
-        task_answer(completion('Can.', reasoning=''))
+        task_answer(completion('{"answer": "Can."}', reasoning=''), 'chat')
     with pytest.raises(ValueError, match='incomplete'):
-        task_answer(completion('Can.', finish='length'))
+        task_answer(completion('{"answer": "Can."}', finish='length'), 'chat')
 
 
 def test_resume_after_failure_recalls_only_unfinished_jobs(tmp_path):
     jobs = build_jobs(COVERAGE, 'spike', 42)[:2]
+    assert all(BUILDER.needs_author(job) for job in jobs)
 
-    class Client:
-        model = 'kimi-test'
-        endpoint = 'https://example.invalid'
-        reasoning_effort = 'medium'
-        retries = rate_limits = 0
-
-        def __init__(self, fail=False):
-            self.attempts = 0
-            self.stop = Event()
-            self.fail = fail
-
-        def complete(self, system, user):
-            self.attempts += 1
-            if self.fail and self.attempts == 2:
+    def failing_reply(client):
+        def reply(system, user):
+            if client.attempts == 2:
                 raise FatalRequest('fixture interruption')
-            return completion('Can, I help you write it.')
+            return answer_body(answer_text(system, 'Can, I help you write it.'), reasoning='actual task reasoning')
+        return reply
 
     config = {'output_root': str(tmp_path), 'seed': 42, 'workers': 1, 'max_tokens': 4000}
     args = SimpleNamespace(run_id='resume-task')
+    first = FakeClient()
+    first.reply = failing_reply(first)
     with pytest.raises(ValueError, match='fixture interruption'):
-        run_generation(args, config, COVERAGE, 'spike', jobs, Client(fail=True), BUILDER)
-    second = Client()
-    assert run_generation(args, config, COVERAGE, 'spike', jobs, second, BUILDER) == 0
-    assert second.attempts == 1
+        run_generation(args, config, COVERAGE, 'spike', jobs, first, BUILDER, fake_author(first.stop))
+    second = FakeClient(lambda system, user: answer_body(answer_text(system, 'Can, I help you write it.'), reasoning='actual task reasoning'))
+    author = fake_author(second.stop)
+    assert run_generation(args, config, COVERAGE, 'spike', jobs, second, BUILDER, author) == 0
+    # Both authored inputs and the first answer were checkpointed, so only one answer is redone.
+    assert second.attempts == 1 and author.attempts == 0
     output = tmp_path / 'resume-task/kimi'
-    records = [json.loads(line) for line in (output / 'candidates.jsonl').read_text().splitlines()]
+    records = [json.loads(line) for line in ''.join(p.read_text() for p in candidate_files(output)).splitlines()]
     assert len(records) == 2
     for record in records:
         assert [m['role'] for m in record['messages']] == ['system', 'user', 'assistant']
         assert record['messages'][-1]['reasoning_content'] == 'actual task reasoning'
+        assert record['source_generation']['text'] in record['messages'][1]['content']
     report = load_json(output / 'report.json')
-    assert report['completed_provider_calls'] == {'distillation': 2}
-    assert report['planned_calls'] == {'distillation': 2}
-    assert report['usage']['distillation']['total_tokens'] == 20
+    assert report['completed_provider_calls'] == {'author': 2, 'distillation': 2}
+    assert report['planned_calls'] == {'author': 2, 'distillation': 2}
+    assert report['usage']['distillation']['total_tokens'] == 160
 
 
 def test_wikipedia_jobs_preserve_source_attribution_and_count(tmp_path):
@@ -157,11 +161,11 @@ def test_refill_adapter_counts_attempted_jobs_even_when_no_candidates_exported(t
     (tmp_path / 'configs/data/gen_sft.yaml').write_text(yaml.safe_dump(config))
     (tmp_path / 'configs/data/sft_coverage.yaml').write_text(yaml.safe_dump(COVERAGE))
     (tmp_path / 'prompts/style_guide.md').write_text('style')
-    monkeypatch.setattr(refill, 'KimiClient', lambda config: SimpleNamespace(close=lambda: None))
-    def run(args, config, coverage, mode, jobs, client, builder):
+    monkeypatch.setattr(refill, 'ChatClient', lambda config, role, stop=None: SimpleNamespace(close=lambda: None, stop=Event()))
+    def run(args, config, coverage, mode, jobs, client, builder, author):
         path = Path(config['output_root']) / args.run_id / 'kimi'
         path.mkdir(parents=True)
-        (path / 'candidates.jsonl').write_text('')
+        write_shards(path / 'candidates', [])
     monkeypatch.setattr(refill, 'run_generation', run)
     generator = refill.RefillGenerator({}, tmp_path, 'fixture')
     assert generator({'round': 1, 'max_candidates': 5, 'quota_deficits': {'formal_en/formal_to_formal': 2}, 'feature_deficits': {}}) == []

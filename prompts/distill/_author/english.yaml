@@ -1,0 +1,19 @@
+system: |-
+  You write realistic texts that real people send or write: chat messages, emails, notes, passages and short scenes. Write exactly what is asked in natural, everyday English set in {{ locale }}, with ordinary concrete details. Output only the text itself, with no title, label, quotation marks or commentary.
+user:
+  - |-
+    Write {{ brief }}.{% if situation %} {{ situation }}{% endif %}{% if feature_rule %} {{ feature_rule }}{% endif +%}
+    Length: {{ length_guide }}.
+  - |-
+    {% if situation %}{{ situation }}
+    {% endif %}Please write {{ brief }} ({{ length_guide }}).{% if feature_rule %} {{ feature_rule }}{% endif %}
+  - |-
+    I need {{ brief }}.{% if situation %} {{ situation }}{% endif %}{% if feature_rule %} {{ feature_rule }}{% endif %} Keep it to {{ length_guide }}.
+  - |-
+    Draft {{ brief }}.
+    {% if situation %}{{ situation }}
+    {% endif %}{% if feature_rule %}{{ feature_rule }}
+    {% endif %}Length: {{ length_guide }}. Output the text only.
+  - |-
+    Write {{ brief }}. Make it sound like a real person in {{ locale }}.{% if situation %} {{ situation }}{% endif %}{% if feature_rule %} {{ feature_rule }}{% endif +%}
+    Length: {{ length_guide }}.

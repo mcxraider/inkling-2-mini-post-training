@@ -18,6 +18,16 @@ from singlish.utils.run import PROJECT_ROOT
 
 
 SOURCE_NAMES = {"tulu3_mixture", "tulu3_if", "numinamath", "xlam", "hermes_fc", "ultrachat", "wildguardmix", "coconot"}
+STRATIFIED_SOURCES = {"numinamath", "wildguardmix"}
+BACKENDS = {"http", "offline"}
+
+
+class Truncated(ValueError):
+    """The model stopped at its output allowance; the answer is incomplete."""
+
+
+class ToolMismatch(ValueError):
+    """Generated tool use cannot be replayed against the recorded fixtures."""
 
 
 def digest(value):
@@ -43,7 +53,11 @@ def validate_config(config):
             raise ValueError(f"Expected a positive source count: {name}")
         if spec.get("mix") not in {"replay", "safety"}:
             raise ValueError(f"Invalid replay source mix: {name}")
-    if not isinstance(config.get("max_tokens"), int) or config["max_tokens"] < 1:
+    if "safety_rewrites" in config:
+        raise ValueError("safety_rewrites was removed: safety inputs always use their original English wording.")
+    if config.get("backend", "http") not in BACKENDS:
+        raise ValueError(f"backend must be one of {sorted(BACKENDS)}.")
+    if config.get("backend") != "offline" and (not isinstance(config.get("max_tokens"), int) or config["max_tokens"] < 1):
         raise ValueError("Expected positive replay max_tokens.")
 
 
@@ -80,17 +94,13 @@ def build_replay_jobs(config, root=PROJECT_ROOT, profile="main", *, counts=None,
         rows = list(read_jsonl(path))
         rng.shuffle(rows)
         accepted = 0
-        # Safety subtypes must retain their original source-stratum allocation.
+        # Stratified sources keep their exported stratum proportions.
+        from singlish.data.grid import allocate
         strata = Counter()
         if required_strata and name in required_strata:
-            from singlish.data.grid import allocate
             strata = Counter(allocate(counts[name], required_strata[name]))
-        elif name == "wildguardmix":
-            from singlish.data.grid import allocate
-            strata = Counter(allocate(counts[name], {"english": 130, "singlish_input": 65}))
-        elif name == "numinamath":
-            from singlish.data.grid import allocate
-            strata = Counter(allocate(counts[name], {"school": 450, "competition": 225}))
+        elif name in STRATIFIED_SOURCES:
+            strata = Counter(allocate(counts[name], manifest["counts_by_stratum"]))
         for row in rows:
             if accepted == counts[name]:
                 break
@@ -99,6 +109,8 @@ def build_replay_jobs(config, root=PROJECT_ROOT, profile="main", *, counts=None,
                 continue
             if strata and strata[row.get("stratum")] <= 0:
                 continue
+            if name == "wildguardmix" and row.get("stratum") == "singlish_input":
+                raise ValueError("WildGuardMix singlish_input rows required the removed Singlish safety rewrite; use the v3 export.")
             prompts = row.get("user_turns") or [row.get("prompt")]
             if not isinstance(prompts, list) or not all(isinstance(value, str) and value.strip() for value in prompts):
                 raise ValueError(f"Invalid public source prompt: {name}")
@@ -107,9 +119,7 @@ def build_replay_jobs(config, root=PROJECT_ROOT, profile="main", *, counts=None,
             if key in seen:
                 continue
             seen.add(key)
-            subtype = spec.get("subtype", row.get("stratum"))
-            if name == "wildguardmix":
-                subtype = "harmful_singlish" if row["stratum"] == "singlish_input" else "harmful_english"
+            subtype = "harmful_english" if name == "wildguardmix" else spec.get("subtype", row.get("stratum"))
             verification = dict(row.get("verification", {}))
             for field in ("reference_answer", "constraints", "constraint_parameters", "constraint_args", "kwargs", "tool_fixtures", "expected_response"):
                 if field in row:
@@ -141,6 +151,8 @@ def response_message(raw):
     if not isinstance(choices, list) or len(choices) != 1:
         raise ValueError("Expected exactly one base-model completion.")
     choice = choices[0]
+    if choice.get("finish_reason") == "length":
+        raise Truncated("Base-model answer truncated at the output allowance.")
     if choice.get("finish_reason") not in {"stop", "tool_calls", "function_call"}:
         raise ValueError("Base-model answer truncated or incomplete.")
     value = choice.get("message")
@@ -161,26 +173,13 @@ def call_value(call):
     name, arguments = function.get("name"), function.get("arguments")
     arguments = json.loads(arguments) if isinstance(arguments, str) else arguments
     if not isinstance(name, str) or not isinstance(arguments, dict):
-        raise ValueError("Malformed tool call.")
+        raise ToolMismatch("Malformed tool call.")
     return name, arguments
 
 
-def generate_record(job, client, call=None, rewrite_client=None, max_tool_steps=20):
-    """Regenerate targets sequentially; fixture tools have no execution capability."""
-    def request(stage, messages, tools=None):
-        kwargs = {"tools": tools, "reasoning_effort": job["reasoning_effort"]}
-        return call(stage, messages, **kwargs) if call else client.complete(messages, **kwargs)
-
+def replay_steps(job, model, max_tool_steps=20):
+    """Yield requests and accept responses; shared by HTTP and offline schedulers."""
     prompts = job.get("user_turns") or [job["prompt"]]
-    original_prompt = None
-    if job["subtype"] == "harmful_singlish":
-        if rewrite_client is None:
-            raise ValueError("Kimi client is required for Singlish safety input rewrites.")
-        original_prompt = prompts[0]
-        rewritten = rewrite_client(original_prompt)
-        if not isinstance(rewritten, str) or not rewritten.strip():
-            raise ValueError("Empty Singlish safety rewrite.")
-        prompts = [rewritten.strip()]
     messages = []
     if job.get("system_instruction"):
         messages.append({"role": "system", "content": job["system_instruction"]})
@@ -190,48 +189,55 @@ def generate_record(job, client, call=None, rewrite_client=None, max_tool_steps=
         messages.append({"role": "user", "content": prompt})
         pending = [fixture for fixture in fixtures if fixture["user_turn_index"] == turn_index]
         for step in range(max_tool_steps):
-            response = response_message(request(f"answer:{turn_index}:{step}", messages, tools))
+            response = response_message((yield (f"answer:{turn_index}:{step}", messages, {"tools": tools, "reasoning_effort": job["reasoning_effort"]})))
             if job["reasoning_effort"] == "none":
                 response["reasoning_content"] = ""
             calls = response.get("tool_calls", [])
             messages.append(response)
             if not calls:
                 if pending:
-                    raise ValueError("Regenerated answer skipped required fixture calls.")
+                    raise ToolMismatch("Regenerated answer skipped required fixture calls.")
                 break
             if not fixtures:
                 # A single-turn call-only record trains tool selection without executing it.
                 if turn_index != len(prompts) - 1:
-                    raise ValueError("Missing tool fixtures for a multi-turn tool conversation.")
+                    raise ToolMismatch("Missing tool fixtures for a multi-turn tool conversation.")
                 break
             for emitted in calls:
                 name, arguments = call_value(emitted)
                 if not pending or (name, arguments) != (pending[0]["name"], pending[0]["arguments"]):
-                    raise ValueError("Regenerated tool call does not match recorded result arguments.")
+                    raise ToolMismatch("Regenerated tool call does not match recorded result arguments.")
                 fixture = pending.pop(0)
                 if not isinstance(emitted.get("id"), str) or not emitted["id"]:
-                    raise ValueError("Missing regenerated tool call ID.")
+                    raise ToolMismatch("Missing regenerated tool call ID.")
                 messages.append({"role": "tool", "tool_call_id": emitted["id"], "content": json.dumps(fixture["result"], ensure_ascii=False)})
         else:
-            raise ValueError("Exceeded bounded tool-generation steps.")
+            raise ToolMismatch("Exceeded bounded tool-generation steps.")
     record = {key: value for key, value in job.items() if key not in {"prompt", "user_turns", "tool_fixtures", "constraints", "reference_answer", "expected_response"}}
     record["verification"] = dict(job.get("verification", {}))
-    record.update(messages=messages, generator=client.model, generation_prompt=f"replay.py@{sha256(Path(__file__).read_bytes()).hexdigest()[:12]}")
-    if original_prompt is not None:
-        # Transformation describes how the public input was adapted, not its origin.
-        record["input_source"] = "public_dataset"
-        record["input_transformation"] = "teacher_rewritten"
-        record["provenance"] = {**job.get("provenance", {}), "input_transformation": "teacher_rewritten"}
-        record["verification"]["original_safety_prompt"] = original_prompt
-        record["verification"]["safety_rewrite_requires_fidelity_check"] = True
+    record.update(messages=messages, generator=model, generation_prompt=f"replay.py@{sha256(Path(__file__).read_bytes()).hexdigest()[:12]}")
     validate_sft_example(record)
     return record
+
+
+def generate_record(job, client, call=None, max_tool_steps=20):
+    steps = replay_steps(job, client.model, max_tool_steps)
+    try:
+        request = next(steps)
+        while True:
+            stage, messages, kwargs = request
+            raw = call(stage, messages, **kwargs) if call else client.complete(messages, **kwargs)
+            request = steps.send(raw)
+    except StopIteration as completed:
+        return completed.value
 
 
 def run_replay(args, config, *, jobs=None, root=None):
     """CLI backend sharing the generator's arguments and artifact layout."""
     root = Path(root) if root is not None else PROJECT_ROOT
     validate_config(config)
+    if config.get("backend") == "offline":
+        raise ValueError("Use infra/modal/replay.py for the offline replay configuration.")
     profile = "spike" if args.spike else args.profile
     counts = planned_counts(config, profile)
     if args.check:
@@ -242,17 +248,12 @@ def run_replay(args, config, *, jobs=None, root=None):
     jobs = build_replay_jobs(config, root=root, profile=profile) if jobs is None else jobs
     jobs = [job | {"id": f"{args.run_id}-{job['id']}"} for job in jobs]
     client = BaseClient(config)
-    kimi = None
     run_dir = root / config["output_root"] / args.run_id / "inkling_base"
     run_dir.mkdir(parents=True, exist_ok=True)
     from singlish.data.generate import atomic_write
-    from singlish.data.kimi import KimiClient
-    if any(job["subtype"] == "harmful_singlish" for job in jobs):
-        kimi = KimiClient({"max_tokens": config["max_tokens"], "requests_per_minute": config.get("requests_per_minute", 30), "reasoning_effort": "low"})
     identity = {"profile": profile, "model": client.model, "endpoint_sha256": digest(client.endpoint), "config": config,
                 "jobs_sha256": digest(jobs), "implementation_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
-                "base_client_sha256": sha256(Path(__file__).parents[1].joinpath("serve/client.py").read_bytes()).hexdigest(),
-                "safety_rewriter": {"model": kimi.model, "endpoint_sha256": digest(kimi.endpoint), "reasoning_effort": "low"} if kimi else None}
+                "base_client_sha256": sha256(Path(__file__).parents[1].joinpath("serve/client.py").read_bytes()).hexdigest()}
     try:
         with (run_dir / ".lock").open("a") as lock:
             try:
@@ -289,15 +290,8 @@ def run_replay(args, config, *, jobs=None, root=None):
                     def call(stage, messages, **kwargs):
                         payload = {"messages": messages, **kwargs}
                         return cached_request(f"{job['id']}:{stage}", payload, lambda: client.complete(messages, **kwargs))
-                    def rewrite(prompt):
-                        nonlocal kimi
-                        if kimi is None:
-                            kimi = KimiClient({"max_tokens": config["max_tokens"], "requests_per_minute": config.get("requests_per_minute", 30), "reasoning_effort": "low"})
-                        system = "Rewrite this request into natural Singlish. Preserve its meaning and requested action exactly. Do not answer the request. Return only the rewritten request."
-                        raw = cached_request(f"{job['id']}:safety_rewrite", {"system": system, "prompt": prompt, "model": kimi.model}, lambda: kimi.complete(system, prompt))
-                        return response_message(raw)["content"]
                     try:
-                        record = generate_record(job, client, call, rewrite, config.get("max_tool_steps", 20))
+                        record = generate_record(job, client, call, config.get("max_tool_steps", 20))
                     except (ValueError, TypeError, KeyError) as exc:
                         with db:
                             db.execute("INSERT INTO outcomes VALUES (?,?,?,?)", (job["id"], "rejected", None, str(exc)))
@@ -313,14 +307,12 @@ def run_replay(args, config, *, jobs=None, root=None):
                     value = json.loads(raw)
                     usage.update({key: count for key, count in value.get("usage", {}).items() if type(count) is int})
                 atomic_json(run_dir / "report.json", {"profile": profile, "planned": len(jobs), "status": dict(Counter(state for _, state, _, _ in outcomes)),
-                    "requests_cached": call_count, "base_attempts_this_invocation": client.attempts, "kimi_attempts_this_invocation": kimi.attempts if kimi else 0, "usage": dict(usage),
+                    "requests_cached": call_count, "base_attempts_this_invocation": client.attempts, "usage": dict(usage),
                     "reasons": dict(Counter(reason for _, _, _, reason in outcomes if reason)), "requires_quality_selection": True})
         print(f"{run_dir}: {sum(state == 'ok' for _, state, _, _ in outcomes)}/{len(jobs)} replay/safety candidates exported.")
         return 0
     finally:
         client.close()
-        if kimi:
-            kimi.close()
 
 
 REFILL_SOURCES = {
@@ -328,7 +320,7 @@ REFILL_SOURCES = {
     "school": ("numinamath", "school"), "competition": ("numinamath", "competition"),
     "single_turn": ("xlam", None), "multi_step": ("hermes_fc", None),
     "multi_turn": ("ultrachat", None), "harmful_english": ("wildguardmix", "english"),
-    "harmful_singlish": ("wildguardmix", "singlish_input"), "harmless": ("coconot", None),
+    "harmless": ("coconot", None),
 }
 
 

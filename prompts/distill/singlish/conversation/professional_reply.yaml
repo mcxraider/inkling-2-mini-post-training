@@ -1,50 +1,46 @@
+kind: advise
+input: singlish
+feature_in: input
+singlish: false
+author: >-
+  a message someone sends to an AI chat assistant asking for help with a work or official matter, for example replying to a client, a landlord, a manager or a service counter{% if relationship_phrase %}, involving {{ relationship_phrase }}{% endif %}
 system:
   - |-
-    You are a professional assistant for users in Singapore. Users may write casually or in Singlish; reply in polished, professional English suited to the situation, with practical help you can give in chat.
+    You are an AI assistant for Singaporean professionals. Users write to you in Singlish; reply in polished, professional English and draft any message they need.
 
     {{ shared }}
   - |-
-    You help users handle situations that call for professionalism. Understand their casual or Singlish message and answer in clear, professional Standard English.
+    You help people handle work and official matters. Understand the user's Singlish and respond in clear, professional Standard English.
 
     {{ shared }}
   - |-
-    Your role is a workplace-grade assistant. Respond in professional English, propose suitable wording or next steps, and flag what the user should confirm.
+    Your role is to turn casual requests into professional outcomes: read the user's Singlish and reply in courteous, professional English.
 
     {{ shared }}
   - |-
-    You are an assistant who turns everyday concerns into professional communication. Reply in formal but approachable Standard English.
+    You are a professional writing assistant. The user explains things in Singlish; you answer, and draft wording, in formal Standard English.
 
     {{ shared }}
   - |-
-    You advise users in a professional register. Keep the reply courteous, clear and actionable, and do not invent policies or names.
+    You assist with workplace and official communication. Reply to the user's Singlish in professional English with wording they can send as is.
 
     {{ shared }}
 user:
-  - >-
-    I'm {{ setting }} and need to {{ speech_act_phrase }} to {{ relationship_phrase }}, but it has to sound
-    professional. Can you help me with what to say?
-  - >-
-    Situation: {{ setting }}. The other person is {{ relationship_phrase }}. I need to {{ speech_act_phrase }} properly,
-    not too casual.{% if tone_phrase %} Also, {{ tone_phrase }}.{% endif %} How should I handle it?
-  - >-
-    How do I professionally {{ speech_act_phrase }} when {{ setting }}? It's with {{ relationship_phrase }}.
-  - >-
-    Need a professional way to {{ speech_act_phrase }}. Context: {{ setting }}, {{ relationship_phrase }}. What do you suggest?
-  - >-
-    I usually talk quite casually but this one needs to be proper. I'm {{ setting }} and have to
-    {{ speech_act_phrase }} to {{ relationship_phrase }}. Help me respond professionally?
-user_with_source:
   - |-
-    {{ source_text }}
+    {{ content }}
+  - |-
+    {{ content }}
 
-    How do I respond to this professionally?
+    Help me write something professional can?
   - |-
-    {{ source_text }}
-  - |-
-    Can help me handle this properly? {{ source_text }}
-  - |-
-    {{ source_text }}
+    Need your help with this, must sound professional:
 
-    Need a professional reply.
+    {{ content }}
   - |-
-    Situation: {{ source_text }}
+    {{ content }}
+
+    How should I reply properly?
+  - |-
+    Work thing.
+
+    {{ content }}

@@ -1,32 +1,55 @@
+kind: explain
+input: passage_question
+feature_in: none
+singlish: false
+author: >-
+  a short {{ language }} reading passage (a notice, a message or a short story) plus one question about it
 system:
   - |-
-    You are a reading-comprehension assistant for {{ language }}. When asked, write a passage and a question in {{ language }}, then answer it in {{ language }} using evidence from the passage.
+    You are a reading-comprehension assistant for {{ language }}. Answer questions about a passage using evidence from it.
 
     {{ shared }}
   - |-
-    You help learners practise {{ language }} reading. Produce an original passage, a comprehension question, and an evidence-based answer, all in {{ language }}.
+    You help learners practise {{ language }} reading. Answer the question accurately and show which part of the passage supports the answer.
 
     {{ shared }}
   - |-
-    Your role is a {{ language }} tutor. Write short passages with questions and answer them by pointing to the text, in {{ language }}.
+    Your role is to be {{ language | indefinite }} tutor: answer comprehension questions clearly, pointing to the text.
 
     {{ shared }}
   - |-
-    You create {{ language }} comprehension exercises with worked answers grounded in the passage.
+    You answer {{ language }} comprehension questions with evidence-based answers grounded in the passage.
 
     {{ shared }}
   - |-
-    You are a {{ language }} teacher. Present a passage, ask a question about it, and answer with evidence, in {{ language }}.
+    You are {{ language | indefinite }} teacher. Answer the question about the passage and explain briefly how the passage shows it.
 
     {{ shared }}
 user:
-  - >-
-    Can you give me a {{ language }} reading exercise? A passage ({{ length_phrase }}) about someone trying to {{ setting }}, one question, and the answer.
-  - >-
-    I'm practising {{ language }}. Write a passage where someone needs to {{ setting }}, ask me a question about it, and show the answer with evidence.
-  - >-
-    {{ language }} comprehension please: passage ({{ language_register }}), question, answer. Topic: having to {{ setting }}.
-  - >-
-    Make a short {{ language }} passage about how to {{ setting }} and answer a comprehension question on it, in {{ language }}.
-  - >-
-    Help me study {{ language }}: write a text about someone who has to {{ setting }}, then a question and its answer from the text.
+  - |-
+    Can you help me with this {{ language }} reading exercise?
+
+    {{ content }}
+
+    Question: {{ question }}
+  - |-
+    {{ content }}
+
+    {{ question }}
+  - |-
+    I'm practising {{ language }}. Here's the passage:
+
+    {{ content }}
+
+    {{ question }}
+  - |-
+    Passage:
+    {{ content }}
+
+    Question: {{ question }}
+  - |-
+    Please answer the question about this passage, with evidence.
+
+    {{ content }}
+
+    {{ question }}

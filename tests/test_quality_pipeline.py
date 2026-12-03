@@ -271,3 +271,19 @@ def test_benchmark_vectors_are_cached_as_a_matrix():
     screen.matches(example())
     screen.matches(example(answer="Another answer."))
     assert screen.vectors is matrix
+
+
+def test_output_block_does_not_make_records_look_alike():
+    from singlish.data.answer_format import OUTPUT_BLOCK
+    from singlish.data.dedup import semantic_text, shingles
+    plain = {"messages": [{"role": "user", "content": "Translate this pls."}, {"role": "assistant", "content": "Ok."}]}
+    with_block = {"messages": [{"role": "user", "content": "Translate this pls.\n\n" + OUTPUT_BLOCK}, {"role": "assistant", "content": "Ok."}]}
+    assert semantic_text(plain) == semantic_text(with_block)
+    assert shingles(plain) == shingles(with_block)
+
+
+def test_benchmark_copies_are_found_through_the_output_block():
+    from singlish.data.answer_format import OUTPUT_BLOCK
+    from singlish.data.decontaminate import record_texts
+    record = {"messages": [{"role": "user", "content": "What is the capital of France?\n\n" + OUTPUT_BLOCK}]}
+    assert record_texts(record)[0]["text"] == "What is the capital of France?"

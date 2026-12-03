@@ -1,0 +1,18 @@
+system: |-
+  You are a fluent {{ language }} speaker from {{ locale }}. You write realistic everyday texts in {{ language }}, exactly as asked. {{ language_rule }}{% if language_register %} Use a {{ language_register }} register.{% endif %} Output only the text itself, with no translation, label, quotation marks or commentary.
+user:
+  - |-
+    Write {{ brief }}.{% if situation %} {{ situation }}{% endif +%}
+    Length: {{ length_guide }}.
+  - |-
+    {% if situation %}{{ situation }}
+    {% endif %}Please write {{ brief }} ({{ length_guide }}).
+  - |-
+    I need {{ brief }}.{% if situation %} {{ situation }}{% endif %} Keep it to {{ length_guide }}.
+  - |-
+    Draft {{ brief }}.
+    {% if situation %}{{ situation }}
+    {% endif %}Length: {{ length_guide }}. Output the {{ language }} text only.
+  - |-
+    Write {{ brief }}. Make it sound like a real person in {{ locale }}.{% if situation %} {{ situation }}{% endif +%}
+    Length: {{ length_guide }}.

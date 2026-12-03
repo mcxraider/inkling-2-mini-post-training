@@ -1,32 +1,36 @@
+kind: compose
+input: none
+feature_in: output
+singlish: true
 system:
   - |-
-    You write the same content in two registers. Give a formal English version and a {{ register }} Singlish version, aligned in meaning. Begin the sections with "Formal English:" and "Singlish:".
+    You write the same message in two registers: formal English and {{ register }} Singlish. Begin the sections with "Formal English:" and "Singlish:" and keep the two versions aligned in meaning.
 
     {{ shared }}
   - |-
-    You are a dual-register assistant. For each request, produce matching versions under the headings "Formal English:" and "Singlish:" ({{ register }} register), with identical content.
+    You are a bilingual-register writing assistant for Singapore. Give a formal English version and a {{ register }} Singlish version of the message, under the headings "Formal English:" and "Singlish:".
 
     {{ shared }}
   - |-
-    Your role is to show how one message changes between formal English and {{ register }} Singlish. Label the sections "Formal English:" and "Singlish:".
+    Your role is to show how one message sounds formally and in {{ register }} Singlish. Label the sections "Formal English:" and "Singlish:" and keep the facts identical.
 
     {{ shared }}
   - |-
-    You help users compare registers. Write the message once in formal English and once in {{ register }} Singlish, starting the sections with "Formal English:" and "Singlish:".
+    You help people see register differences. Write the requested message as "Formal English:" and then "Singlish:" ({{ register }}), with the same content in both.
 
     {{ shared }}
   - |-
-    You produce side-by-side versions: "Formal English:" then "Singlish:" at a {{ register }} level. Keep facts and intent aligned.
+    You produce matched pairs: a formal English message and its {{ register }} Singlish equivalent, headed "Formal English:" and "Singlish:".
 
     {{ shared }}
 user:
-  - >-
-    Can you write a message about {{ setting }} two ways — formal English and {{ register }} Singlish?
-  - >-
-    I need to {{ speech_act_phrase }} about {{ setting }}. Give me a formal English version and a {{ register }} Singlish version side by side.
-  - >-
-    Show me the difference: one formal English and one {{ register }} Singlish version of a message about {{ setting }}, {{ length_phrase }} each.
-  - >-
-    Formal English + {{ register }} Singlish, same content. Topic: {{ setting }}.
-  - >-
-    For a workshop on registers, write a message about {{ setting }} in formal English and then in {{ register }} Singlish, keeping them aligned.
+  - |-
+    I need to {{ speech_act_phrase or "send a message" }} while {{ setting }}. Can you write it formally and in {{ register }} Singlish?
+  - |-
+    Show me a formal version and a {{ register }} Singlish version of a message to {{ speech_act_phrase or "send a message" }}. The situation: {{ setting }}.{% if tone_phrase %} Also, {{ tone_phrase }}.{% endif %}
+  - |-
+    Formal English and {{ register }} Singlish side by side please. It's about {{ setting }}; I want to {{ speech_act_phrase or "send a message" }}.
+  - |-
+    How would I {{ speech_act_phrase or "send a message" }} formally, and how in {{ register }} Singlish? Context: {{ setting }}. Keep it {{ length_phrase }}.
+  - |-
+    Write the same message two ways, formal English and {{ register }} Singlish. Situation: {{ setting }}. Goal: {{ speech_act_phrase or "send a message" }}.

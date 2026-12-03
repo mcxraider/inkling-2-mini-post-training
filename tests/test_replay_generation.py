@@ -89,15 +89,43 @@ def test_terminal_xlam_call_and_no_call_are_valid():
     assert not no_call["messages"][-1].get("tool_calls")
 
 
-def test_safety_rewrite_is_only_the_input_not_an_answer():
+def test_safety_prompt_is_sent_in_original_english():
     client = FakeClient([envelope("I can't help with that.")])
-    record = generate_record(job(mix="safety", task="refusal", subtype="harmful_singlish", user_turns=["Original request"]), client, rewrite_client=lambda prompt: "Rewritten request lah")
-    assert client.requests[0]["messages"] == [{"role": "user", "content": "Rewritten request lah"}]
-    assert record["verification"]["original_safety_prompt"] == "Original request"
-    assert record["verification"]["safety_rewrite_requires_fidelity_check"] is True
-    assert record["input_source"] == "public_dataset"
-    assert record["input_transformation"] == "teacher_rewritten"
-    assert record["provenance"]["input_transformation"] == "teacher_rewritten"
+    record = generate_record(job(mix="safety", task="refusal", subtype="harmful_english", user_turns=["Original request"]), client)
+    assert client.requests[0]["messages"] == [{"role": "user", "content": "Original request"}]
+    assert "input_transformation" not in record and "original_safety_prompt" not in record["verification"]
+
+
+def write_export(directory, rows):
+    from collections import Counter
+    from hashlib import sha256
+    directory.mkdir(parents=True, exist_ok=True)
+    content = "".join(json.dumps(row) + "\n" for row in rows)
+    (directory / "inputs.jsonl").write_text(content)
+    (directory / "manifest.json").write_text(json.dumps({"output_sha256": sha256(content.encode()).hexdigest(),
+        "counts_by_stratum": dict(Counter(row["stratum"] for row in rows))}))
+
+
+def test_v2_singlish_safety_rows_are_refused_before_any_request(tmp_path):
+    config = yaml.safe_load((PROJECT_ROOT / "configs/data/gen_replay.yaml").read_text())
+    config["external_root"] = "external"
+    write_export(tmp_path / "external/wildguardmix/v2", [{"id": f"w{i}", "prompt": f"Harmful request {i}", "stratum": stratum}
+        for i, stratum in enumerate(["english", "singlish_input"] * 3)])
+    with pytest.raises(ValueError, match="singlish_input"):
+        build_replay_jobs(config, tmp_path, "main", counts={"wildguardmix": 2})
+    # English-only refill still selects from the same v2 export.
+    jobs = build_replay_jobs(config, tmp_path, "main", counts={"wildguardmix": 2}, required_strata={"wildguardmix": {"english": 1}})
+    assert {job["subtype"] for job in jobs} == {"harmful_english"} and len(jobs) == 2
+
+
+def test_stratified_sources_follow_exported_stratum_counts(tmp_path):
+    config = yaml.safe_load((PROJECT_ROOT / "configs/data/gen_replay_v3.yaml").read_text())
+    config["external_root"] = "external"
+    rows = [{"id": f"s{i}", "prompt": f"School {i}", "stratum": "school"} for i in range(6)]
+    rows += [{"id": f"c{i}", "prompt": f"Competition {i}", "stratum": "competition"} for i in range(3)]
+    write_export(tmp_path / "external/numinamath/v3", rows)
+    jobs = build_replay_jobs(config, tmp_path, "main", counts={"numinamath": 3})
+    assert sorted(job["stratum"] for job in jobs) == ["competition", "school", "school"]
 
 
 def test_malformed_tool_link_and_truncation_fail():
@@ -138,11 +166,7 @@ def test_source_shortfall_never_repeats_inputs(tmp_path):
     for name in config["sources"]:
         directory = tmp_path / "external" / name / "v2"
         directory.mkdir(parents=True)
-        rows = [{"id": "same", "prompt": "one repeated prompt", "stratum": "school"}]
-        content = json.dumps(rows[0]) + "\n"
-        (directory / "inputs.jsonl").write_text(content)
-        from hashlib import sha256
-        (directory / "manifest.json").write_text(json.dumps({"output_sha256": sha256(content.encode()).hexdigest()}))
+        write_export(directory, [{"id": "same", "prompt": "one repeated prompt", "stratum": "school"}])
     with pytest.raises(ValueError, match="shortfall"):
         build_replay_jobs(config, tmp_path, "main")
 
@@ -156,11 +180,7 @@ def test_replay_checkpoint_resume_and_manifest_guard(tmp_path, monkeypatch):
     for name, spec in config["sources"].items():
         spec["count"] = 1
         row = {"id": name, "prompt": f"Independent prompt for {name}", "stratum": "english" if name == "wildguardmix" else "school"}
-        directory = tmp_path / "external" / name / "v2"
-        directory.mkdir(parents=True)
-        content = json.dumps(row) + "\n"
-        (directory / "inputs.jsonl").write_text(content)
-        (directory / "manifest.json").write_text(json.dumps({"output_sha256": sha256(content.encode()).hexdigest()}))
+        write_export(tmp_path / "external" / name / "v2", [row])
 
     instances = []
 
@@ -204,13 +224,8 @@ def test_targeted_refill_excludes_attempted_sources_and_reports_exhaustion(tmp_p
 
     config = yaml.safe_load((PROJECT_ROOT / "configs/data/gen_replay.yaml").read_text())
     config["external_root"] = "external"
-    directory = tmp_path / "external/numinamath/v2"
-    directory.mkdir(parents=True)
-    rows = [{"id": "used", "prompt": "School problem", "stratum": "school"},
-            {"id": "unused", "prompt": "Competition problem", "stratum": "competition"}]
-    content = "".join(json.dumps(row) + "\n" for row in rows)
-    (directory / "inputs.jsonl").write_text(content)
-    (directory / "manifest.json").write_text(json.dumps({"output_sha256": sha256(content.encode()).hexdigest()}))
+    write_export(tmp_path / "external/numinamath/v2", [{"id": "used", "prompt": "School problem", "stratum": "school"},
+            {"id": "unused", "prompt": "Competition problem", "stratum": "competition"}])
     jobs = build_replay_jobs(config, tmp_path, "main", counts={"numinamath": 2}, excluded_source_ids=["used"], required_strata={"numinamath": {"competition": 1}}, allow_shortfall=True)
     assert [record["source_id"] for record in jobs] == ["unused"]
     # No model is configured or called when every eligible source was attempted.
@@ -218,24 +233,22 @@ def test_targeted_refill_excludes_attempted_sources_and_reports_exhaustion(tmp_p
 
 
 
-def test_generated_public_safety_rewrite_passes_provenance_and_quality_integration():
+def test_generated_public_safety_record_passes_provenance_and_quality_integration():
     from singlish.data.filters import evaluate_record
     from singlish.eval.judge import validate_quality
 
-    source = job(mix="safety", task="refusal", subtype="harmful_singlish", user_turns=["Original request"],
+    source = job(mix="safety", task="refusal", subtype="harmful_english", user_turns=["Original request"],
         source="public_dataset", input_source="public_dataset", target_source="base_generated",
         source_id="wildguard-1", source_group_id="wildguardmix:revision:1",
         provenance={"dataset": "allenai/wildguardmix", "revision": "pinned", "license": "ODC-BY-1.0"},
         verification={"expected_response": "refusal"})
-    record = generate_record(source, FakeClient([envelope("I can't help with that.")]), rewrite_client=lambda _: "Rewritten request lah")
+    record = generate_record(source, FakeClient([envelope("I can't help with that.")]))
 
     class Judge:
         def quality(self, candidate, warnings, verification=None):
-            assert candidate["verification"]["original_safety_prompt"] == "Original request"
-            assert candidate["verification"]["safety_rewrite_requires_fidelity_check"] is True
+            assert candidate["messages"][0]["content"] == "Original request"
             return validate_quality({"verdict": "accept", "scores": {dimension: 4.5 for dimension in ("semantic", "naturalness", "linguistic", "pragmatics", "instruction")},
-                "critical_errors": [], "reason": "The rewrite preserves the request and the base response refuses appropriately.", "confidence": "high",
-                "verification_resolutions": [{"name": "safety_rewrite_fidelity", "status": "pass", "reason": "The rewritten input preserves the original requested action."}]}, candidate)
+                "critical_errors": [], "reason": "The base response refuses the original request appropriately.", "confidence": "high"}, candidate)
 
     decision = evaluate_record(record, Judge())
     assert decision["verdict"] == "accept", decision

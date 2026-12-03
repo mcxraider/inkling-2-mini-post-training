@@ -1,0 +1,26 @@
+# Held-out overlay on the training release. Sources, revisions, filters, embedding
+# and benchmark splits come from `base`; only the release, seed and per-source
+# quotas are set here. Sources omitted here (Wikipedia) have no held-out export.
+base: external_v3.yaml
+release: v3
+seed: 43
+quotas:
+  tulu3_mixture:
+    general: 180
+  tulu3_if:
+    format: 30
+    length: 30
+    keyword: 30
+  numinamath:
+    school: 90
+    competition: 45
+  xlam:
+    single_turn: 75
+  hermes_fc:
+    multi_step: 60
+  ultrachat:
+    multi_turn: 60
+  wildguardmix:
+    english: 39
+  coconot:
+    helpful: 13

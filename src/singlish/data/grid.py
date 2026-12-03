@@ -42,11 +42,11 @@ FORMAL = {
 }
 
 LANGUAGES = {
-    "Manglish": "Use credible colloquial Malaysian English grounded in a Malaysian setting, with at least one contextually natural cue such as a local term, address form, or Malay code-switch. Common cross-border particles alone are insufficient. Keep the cue consistent with the source facts. English stays the base language; mix in Malay, Chinese-dialect or Tamil words and short phrases, not whole Malay clauses.",
-    "Malay": "Use standard Malaysian Malay (Bahasa Melayu) in Rumi script. Use Malaysia-appropriate terminology and idiom.",
-    "Mandarin": "Use natural Standard Mandarin in Simplified Chinese characters and keep the selected written or spoken register consistent.",
-    "Tamil": "Use natural Tamil in Tamil script. Match written Tamil or the requested conversational register to the situation and keep it consistent.",
-    "Indonesian": "Use standard Bahasa Indonesia in Latin script. Use Indonesia-appropriate terminology and idiom.",
+    "Manglish": "Use credible colloquial Malaysian English grounded in a Malaysian setting, with at least one contextually natural cue such as a local term, address form, or Malay code-switch. Common cross-border particles alone are insufficient. Keep the cue consistent with the source facts. English stays the base language; mix in Malay, Chinese-dialect or Tamil words and short phrases, not whole Malay clauses. Malay words must be Malaysian, not Indonesian (basuh pinggan, not cuci piring).",
+    "Malay": "Use standard Malaysian Malay (Bahasa Melayu) in Rumi script. Use Malaysian rather than Indonesian vocabulary, spelling and idiom.",
+    "Mandarin": "Use natural Standard Mandarin in Simplified Chinese characters. Prefer wording Singapore Mandarin speakers use.",
+    "Tamil": "Use natural Tamil in Tamil script. Prefer wording Tamil speakers in Singapore use.",
+    "Indonesian": "Use standard Bahasa Indonesia in Latin script. Use Indonesian rather than Malaysian vocabulary, spelling and idiom.",
 }
 LOCALES = {
     "Manglish": "Malaysia",
@@ -107,6 +107,17 @@ EXPRESSION_GROUPS = {"local_vocabulary", "discourse_particles"}
 GLOSSED_GROUPS = {"local_vocabulary", "pragmatics"}
 
 INTERNAL_AUDIENCES = {"a team lead", "a partner team", "a new colleague"}
+# Documents that only make sense for some readers, and the document used otherwise.
+DOCUMENT_AUDIENCES = {
+    "memo": (INTERNAL_AUDIENCES, "email"),
+    "code comment": ({"a partner team", "a new colleague"}, "explanation"),
+}
+# Subtypes whose user message carries Singlish written by the author call; they get an input register.
+SINGLISH_INPUT = {
+    "literal", "meaning_and_tone", "paraphrase", "particle_function", "expression_in_context", "implied_meaning",
+    "chat_qa", "english_reply", "singlish_reply", "sg_paragraph_to_english", "singlish_to_formal",
+}
+SINGLISH_INPUT_REPLIES = {"singlish/conversation/professional_reply"}
 
 
 def allocate(total, weights):
@@ -208,6 +219,14 @@ def validate_coverage(coverage):
         raise ValueError("Features need a vocabulary/pragmatic gloss: " + ", ".join(missing))
     if any(not coverage["settings"][domain] for domain in coverage["domains"]):
         raise ValueError("Every domain needs at least one scenario.")
+    neighbour_settings = coverage.get("neighbour_settings") or {}
+    flat = [setting for settings in neighbour_settings.values() for setting in (settings or [])]
+    if not neighbour_settings or any(not settings for settings in neighbour_settings.values()) or len(set(flat)) != len(flat):
+        raise ValueError("neighbour_settings needs distinct scenarios for every neighbour domain.")
+    functions = {f"{f['item']}:{function}" for f in inventory for function in f["functions"]}
+    for key, acts in coverage.get("compatible_speech_acts", {}).items():
+        if key not in functions or not acts or set(acts) - set(coverage["speech_acts"]):
+            raise ValueError(f"compatible_speech_acts entry {key!r} needs a known particle function and speech acts.")
 
 
 def build_jobs(coverage, mode, seed):
@@ -284,20 +303,22 @@ def build_jobs(coverage, mode, seed):
                 if subtype == "formal_to_formal" else rng.choice(["email", "memo", "professional message"])
             )
             audience = rng.choice(["a client", "a team lead", "a partner team", "a new colleague", "the public"])
-            if document == "memo" and audience not in INTERNAL_AUDIENCES:
-                # Memos are internal; keep the same draws so other jobs stay unchanged.
-                document = "email"
+            readers, fallback = DOCUMENT_AUDIENCES.get(document, (None, None))
+            if readers is not None and audience not in readers:
+                # Keep the same draws so other jobs stay unchanged.
+                document = fallback
             jobs.append({
                 "mix": "formal_en", "task": "formal", "subtype": subtype, "register": "formal",
                 "turns": 1, "length": list(LENGTHS)[index % 3],
                 "document": document,
                 "audience": audience,
-                "purpose": rng.choice(["clarify a procedure", "communicate a scheduling change", "explain a decision", "request a follow-up", "record a status update"]),
+                "purpose": rng.choice(["clarify a procedure", "communicate a scheduling change", "explain a decision", "request a follow-up", "share a status update"]),
             })
     neighbours = coverage["neighbour"]
     if mode == "pilot":
         neighbours = allocate(300, neighbours)
     types = {"en_to_target": 35, "target_to_en": 35, "chat": 15, "comprehension": 15}
+    neighbour_jobs = []
     for language_index, (language, count) in enumerate(neighbours.items()):
         subtypes = (
             {"en_to_target": 1, "target_to_en": 1, ("chat" if language_index % 2 == 0 else "comprehension"): 1}
@@ -305,17 +326,63 @@ def build_jobs(coverage, mode, seed):
         )
         for subtype, size in subtypes.items():
             for index in range(size):
-                jobs.append({
+                neighbour_jobs.append({
                     "mix": "neighbour", "task": "translate" if subtype in {"en_to_target", "target_to_en"} else (
                         "chat" if subtype == "chat" else "comprehension"
                     ),
                     "subtype": subtype, "language": language, "turns": 1,
                     "language_register": "conversational" if language == "Manglish" or index % 2 == 0 else "written",
                     "register": "n/a", "length": list(LENGTHS)[index % 3],
-                    "setting": rng.choice(["coordinate a household errand", "explain a change to an appointment", "check a shop's return policy", "share a travel update", "arrange a gathering"]),
                 })
+    assign_neighbour_scenarios(neighbour_jobs, coverage, seed)
+    jobs.extend(neighbour_jobs)
 
+    fit_speech_acts(jobs, coverage, seed)
+    assign_input_registers(jobs, seed)
     for number, job in enumerate(jobs, start=1):
         job["id"] = f"{mode}-{number:05d}"
     return jobs
+
+
+def assign_neighbour_scenarios(jobs, coverage, seed):
+    """Deal domain/setting pairs from a reshuffled deck, so no scenario repeats until all are used.
+
+    Jobs are dealt in plan order (language by language), so languages draw different scenarios
+    rather than each translating the same one. A separate stream keeps Singlish and formal plans stable.
+    """
+    rng = Random(f"{seed}:neighbour")
+    scenarios = [(domain, setting) for domain, settings in coverage["neighbour_settings"].items() for setting in settings]
+    deck = []
+    for job in jobs:
+        if not deck:
+            deck = scenarios[:]
+            rng.shuffle(deck)
+        job["domain"], job["setting"] = deck.pop()
+        # Each setting already names what the writer is doing; a random speech act would contradict it.
+        job["tone"] = None
+    for job in rng.sample(jobs, round(len(jobs) * coverage.get("tone_fraction", .30))):
+        job["tone"] = rng.choice(coverage["tones"])
+
+
+def singlish_input(job):
+    return job["subtype"] in SINGLISH_INPUT or f"{job['mix']}/{job['task']}/{job['subtype']}" in SINGLISH_INPUT_REPLIES
+
+
+def assign_input_registers(jobs, seed):
+    """Register of the Singlish the author call writes; a separate stream keeps other draws stable."""
+    rng = Random(f"{seed}:input_register")
+    for job in jobs:
+        if singlish_input(job):
+            job["input_register"] = rng.choices(list(REGISTERS), weights=list(REGISTERS.values()))[0]
+
+
+def fit_speech_acts(jobs, coverage, seed):
+    """Swap a speech act that clashes with the assigned particle function for a compatible one."""
+    compatible = coverage.get("compatible_speech_acts", {})
+    rng = Random(f"{seed}:speech_act_fit")
+    for job in jobs:
+        feature = (job.get("features") or [{}])[0]
+        allowed = compatible.get(f"{feature.get('item')}:{feature.get('function')}")
+        if allowed and job.get("speech_act") is not None and job["speech_act"] not in allowed:
+            job["speech_act"] = rng.choice(allowed)
 

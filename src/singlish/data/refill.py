@@ -11,8 +11,9 @@ import yaml
 from singlish.data.authentic import apply_source_jobs
 from singlish.data.generate import digest, run_generation, source_screen
 from singlish.data.grid import allocate, build_jobs
-from singlish.data.kimi import KimiClient
+from singlish.data.kimi import ChatClient
 from singlish.data.prompt_builder import PromptBuilder
+from singlish.data.shards import candidate_files, read_candidates
 from singlish.utils.io import read_jsonl
 from singlish.utils.run import PROJECT_ROOT
 
@@ -159,15 +160,17 @@ class RefillGenerator:
                 style = (self.root / config['style_guide']).read_text()
                 builder = PromptBuilder(self.root / config['prompt_pools'], style, config['seed'])
                 run_id = self.round_id(round_index, 'kimi')
-                client = KimiClient(config)
+                client = ChatClient(config, 'distill')
+                author = ChatClient(config, 'author', stop=client.stop)
                 try:
-                    run_generation(SimpleNamespace(run_id=run_id), config, coverage, 'refill', jobs, client, builder)
+                    run_generation(SimpleNamespace(run_id=run_id), config, coverage, 'refill', jobs, client, builder, author)
                 finally:
                     client.close()
+                    author.close()
                 planned += len(jobs)
-                candidate_path = Path(config['output_root']) / run_id / 'kimi/candidates.jsonl'
-                candidate_paths.append(str(candidate_path))
-                records.extend(read_jsonl(candidate_path))
+                kimi_dir = Path(config['output_root']) / run_id / 'kimi'
+                candidate_paths.extend(str(path) for path in candidate_files(kimi_dir))
+                records.extend(read_candidates(kimi_dir))
         if budgets['replay']:
             from singlish.data.replay import generate_replay_refill
             config = yaml.safe_load((self.root / policy.get('replay_config', 'configs/data/gen_replay.yaml')).read_text())

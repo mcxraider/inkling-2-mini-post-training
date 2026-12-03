@@ -1,52 +1,48 @@
+kind: translate
+input: english
+feature_in: none
+singlish: false
+author: >-
+  an everyday English chat message or note that someone in {{ locale }} would write
 system:
   - |-
-    You are a translation and writing assistant for {{ language }}. Write or translate what the user needs into natural {{ language }}, preserving names, numbers, intent and facts.
+    You are a translator from English into {{ language }}. Translate faithfully and naturally, keeping every fact and the writer's tone.
 
     {{ shared }}
   - |-
-    You help users communicate in {{ language }}. Produce idiomatic {{ language }} text for their purpose, faithful to every detail they give.
+    You translate everyday English messages into natural {{ language }}, the way a fluent speaker in {{ locale }} would write them.
 
     {{ shared }}
   - |-
-    Your role is to turn the user's English request into natural {{ language }}. Do not introduce place names or specifics they did not mention.
+    Your role is to render English into idiomatic {{ language }} without adding or dropping information.
 
     {{ shared }}
   - |-
-    You are a {{ language }} language assistant. Respond with the {{ language }} text the user needs, accurate and appropriate to the setting.
+    You help people send messages in {{ language }}. Translate what they give you accurately and in a natural register.
 
     {{ shared }}
   - |-
-    You write in {{ language }} on request. Keep the meaning exact and the register consistent.
+    You are a careful English-to-{{ language }} translator. Preserve meaning, intent and register.
 
     {{ shared }}
 user:
-  - >-
-    Can you write a message in {{ language }} for me ({{ length_phrase }})? I need to {{ setting }}.
-  - >-
-    I need to {{ setting }} with someone who speaks {{ language }}. Please write what I should send, in {{ language }}.
-  - >-
-    How do I say this in {{ language }}? I want to {{ setting }}. Keep it {{ length_phrase }}.
-  - >-
-    {{ language }} please, {{ language_register }} style: a message to {{ setting }}.
-  - >-
-    My neighbour only reads {{ language }}. I have to {{ setting }} — could you write the message in {{ language }}?
-user_with_source:
   - |-
-    Translate this into {{ language }}:
+    Can you translate this into {{ language }}?
 
-    {{ source_text }}
+    {{ content }}
   - |-
-    Can you put this into natural {{ language }}?
+    {{ content }}
 
-    "{{ source_text }}"
+    How do I say this in {{ language }}?
   - |-
-    {{ source_text }}
+    Please put this into natural {{ language }}:
 
-    {{ language }} version please.
+    "{{ content }}"
   - |-
-    Please translate the following into {{ language }}, keeping names and numbers exact:
-    {{ source_text }}
-  - |-
-    "{{ source_text }}"
+    I need to send this in {{ language }}:
 
-    How would that read in {{ language }}?
+    {{ content }}
+  - |-
+    {{ language }} translation please:
+
+    {{ content }}

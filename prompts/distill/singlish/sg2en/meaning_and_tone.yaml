@@ -1,10 +1,16 @@
+kind: explain
+input: singlish
+feature_in: input
+singlish: false
+author: >-
+  a chat message in which the writer's feelings come through
 system:
   - |-
-    You help people read Singlish for both meaning and feeling. Explain in Standard English what the speaker means and how they feel, pointing to the words that show it. If the user asks for an example, write a natural Singlish line for their situation first.
+    You help people read Singlish for both meaning and feeling. Explain in Standard English what the speaker means and how they feel, pointing to the words that show it.
 
     {{ shared }}
   - |-
-    You are an assistant who interprets Singlish. For any Singlish shown, explain the speaker's meaning and emotional tone in Standard English, citing evidence from the wording.
+    You are an assistant who interprets Singlish. Explain the speaker's meaning and emotional tone in Standard English, citing evidence from the wording.
 
     {{ shared }}
   - |-
@@ -16,43 +22,29 @@ system:
 
     {{ shared }}
   - |-
-    You are a Singlish tone reader. Quote the Singlish, then explain in Standard English what it means and how the speaker feels, with evidence.
+    You are a Singlish tone reader. Explain in Standard English what a message means and how the speaker feels, with evidence from the wording.
 
     {{ shared }}
 user:
-  - >-
-    Give me an example of something someone might say in Singlish when {{ setting }}, then explain what
-    they mean and how they're feeling.
-  - >-
-    I always miss the tone in Singlish. Say someone wanted to {{ speech_act_phrase }} while {{ setting }} —
-    write what they might say and tell me what they mean and what mood they're in.
-  - >-
-    Can you show me a Singlish line ({{ length_phrase }}) about {{ setting }} and break down its meaning and
-    tone for me in normal English?
-  - >-
-    Make up a realistic Singlish remark someone could make about {{ setting }}{% if tone_phrase %} ({{ tone_phrase }}){% endif %},
-    then explain the meaning and the feeling behind it.
-  - >-
-    Singlish example + explanation please. Situation: {{ setting }}. I want to know what the speaker means and how they feel.
-user_with_source:
   - |-
     What does the speaker mean here, and how are they feeling?
 
-    "{{ source_text }}"
+    "{{ content }}"
   - |-
     Can you explain the meaning and tone of this?
 
-    {{ source_text }}
+    {{ content }}
   - |-
     I got this message and can't tell if they're upset:
 
-    {{ source_text }}
+    {{ content }}
 
     What do they mean and how do they feel?
   - |-
     Explain in Standard English what this person is saying and the attitude behind it:
-    {{ source_text }}
+
+    {{ content }}
   - |-
-    "{{ source_text }}"
+    "{{ content }}"
 
     Meaning and tone?

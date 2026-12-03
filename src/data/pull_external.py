@@ -438,12 +438,13 @@ def benchmark_prompts(root, required_splits):
     return [reference["text"] for reference in references], digest
 
 
-def collect(name, spec, seed, smoke, seen, screen=None, adjudicator=None):
+def collect(name, spec, seed, smoke, seen, screen=None, adjudicator=None, *, excluded_ids=()):
     targets = spec["quotas"]
     if smoke:
         each, extra = divmod(SMOKE_ROWS, len(targets))
         targets = {key: min(total, each + (i < extra)) for i, (key, total) in enumerate(targets.items())}
     accepted, occupied = [], set()
+    occupied_ids = set(excluded_ids)
     selected, rejected = Counter(), Counter()
     with closing(hub_rows(spec)) as rows:
         stream = islice(rows, SMOKE_SCAN_LIMIT) if smoke else shuffled_rows(rows, seed)
@@ -480,6 +481,8 @@ def collect(name, spec, seed, smoke, seen, screen=None, adjudicator=None):
                     **({"contamination_flags": flags} if flags else {}),
                     **fields,
                 }
+                if {record["id"], record["source_group_id"]}.intersection(occupied_ids):
+                    raise Reject("excluded_training_identity")
                 json_bytes(record)
             except Reject as exc:
                 rejected[str(exc)] += 1
@@ -488,6 +491,7 @@ def collect(name, spec, seed, smoke, seen, screen=None, adjudicator=None):
                 rejected["invalid_row"] += 1
                 continue
             accepted.append(record)
+            occupied_ids.update((record["id"], record["source_group_id"]))
             selected[stratum] += 1
             occupied.update(normalized)
             if selected == targets:
@@ -540,8 +544,8 @@ def failure(exc):
     return "FAIL", type(exc).__name__
 
 
-def run_sources(config, names, data_root, mode, benchmark_hash=None, screen=None, adjudicator=None):
-    failed, seen = False, set()
+def run_sources(config, names, data_root, mode, benchmark_hash=None, screen=None, adjudicator=None, *, initial_seen=(), excluded_ids=(), export_dir="external", on_publish=None):
+    failed, seen = False, set(initial_seen)
     smoke = mode == "smoke"
     for name in names:
         spec = config["sources"][name]
@@ -554,6 +558,7 @@ def run_sources(config, names, data_root, mode, benchmark_hash=None, screen=None
                 print(f"{name}: PASS (access)")
                 continue
             identity = {
+                **({"training_exclusion_sha256": config["training_exclusion_sha256"]} if "training_exclusion_sha256" in config else {}),
                 "release": config["release"],
                 "seed": config["seed"],
                 "source": spec,
@@ -562,7 +567,7 @@ def run_sources(config, names, data_root, mode, benchmark_hash=None, screen=None
                 "implementation_sha256": config["implementation_sha256"],
                 "adjudicator_identity": config.get("adjudicator_identity"),
             }
-            destination = data_root / "external" / name
+            destination = data_root / export_dir / name
             if config["release"] != "v1":
                 destination /= config["release"]
             if not smoke and destination.is_dir() and any(destination.iterdir()):
@@ -570,7 +575,7 @@ def run_sources(config, names, data_root, mode, benchmark_hash=None, screen=None
                 seen.update(normalize_prompt(prompt) for row in records for prompt in prompts_from(row))
                 print(f"{name}: PASS ({len(records)} rows reused)")
                 continue
-            rows, counts, rejected, occupied = collect(name, spec, config["seed"], smoke, seen, screen, adjudicator)
+            rows, counts, rejected, occupied = collect(name, spec, config["seed"], smoke, seen, screen, adjudicator, excluded_ids=excluded_ids)
             expected = min(SMOKE_ROWS, sum(spec["quotas"].values())) if smoke else sum(spec["quotas"].values())
             summary = f"{len(rows)}/{expected} rows, selected={dict(counts)}, rejected={dict(rejected)}"
             if len(rows) != expected:
@@ -590,6 +595,8 @@ def run_sources(config, names, data_root, mode, benchmark_hash=None, screen=None
                         raise PullError("temporary export failed round-trip validation")
             else:
                 publish(destination, rows, manifest)
+                if on_publish:
+                    on_publish()
             seen.update(occupied)
             print(f"{name}: PASS ({summary})", flush=True)
         except Exception as exc:
@@ -608,6 +615,7 @@ def main(argv=None):
     modes.add_argument("--smoke", action="store_true")
     parser.add_argument("--source", choices=TRANSFORMS)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--data-root", type=Path, default=ROOT / "data")
     args = parser.parse_args(argv)
     if args.source and not (args.smoke or args.check):
         parser.error("--source requires --smoke or --check")
@@ -620,7 +628,7 @@ def main(argv=None):
         file_checksum(ROOT / "uv.lock"),
     ]))
     names = (args.source,) if args.source else tuple(config["sources"])
-    data_root = ROOT / "data"
+    data_root = args.data_root
     if args.smoke:
         return int(not run_sources(config, names, data_root, "smoke"))
     access_ok = run_sources(config, names, data_root, "check")

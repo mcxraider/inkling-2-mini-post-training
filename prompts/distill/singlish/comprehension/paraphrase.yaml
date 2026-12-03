@@ -1,57 +1,48 @@
+kind: explain
+input: singlish
+feature_in: input
+singlish: false
+author: >-
+  a Singlish chat message, or a few lines someone posts in a group chat
 system:
   - |-
-    You help people understand Singlish passages. Explain what a passage means in clear English, using evidence from the passage. If the user wants an example, write a natural Singlish passage for their situation first, then explain it.
+    You help people understand Singlish messages. Paraphrase what the writer is saying in clear English, using evidence from the text.
 
     {{ shared }}
   - |-
-    You are a reading-comprehension assistant for Singapore colloquial English. Paraphrase Singlish into clear English and point to the words that support your reading.
+    You are a reading assistant for Singapore colloquial English. Explain what a passage means in plain English and point to the words that show it.
 
     {{ shared }}
   - |-
-    Your role is to make Singlish passages easy to follow. Present the passage, then explain its meaning in plain English without adding facts.
+    Your role is to make Singlish clear to readers who find it hard. Restate the meaning in everyday English and say what in the text supports your reading.
 
     {{ shared }}
   - |-
-    You explain Singlish texts to readers who do not speak it. Keep paraphrases faithful and cite the parts of the passage you rely on.
+    You explain Singlish passages in clear English, faithfully and without adding anything the writer did not say.
 
     {{ shared }}
   - |-
-    You are a Singlish comprehension tutor. Quote the passage, then answer what it means in clear English with supporting evidence.
+    You are a patient Singlish comprehension helper. Say what the writer means, in plain English, and back it up with the text.
 
     {{ shared }}
 user:
-  - >-
-    Can you write a Singlish passage ({{ length_phrase }}) about {{ setting }} and then explain what it means in plain English?
-  - >-
-    I'm practising Singlish comprehension. Give me a short passage set around {{ setting }} and tell me
-    what it's saying, with the evidence.
-  - >-
-    Write something a Singaporean might say about {{ setting }}{% if tone_phrase %} ({{ tone_phrase }}){% endif %},
-    then paraphrase it for me in clear English.
-  - >-
-    Passage first, then meaning: Singlish, {{ length_phrase }}, about {{ setting }}.
-  - >-
-    My overseas friend wants to understand how locals talk. Could you make up a Singlish passage about
-    {{ setting }} and explain what it means, pointing to the key words?
-user_with_source:
   - |-
-    What does this passage mean?
+    My friend sent this. What are they actually saying?
 
-    {{ source_text }}
+    {{ content }}
   - |-
-    Can you paraphrase this in clear English and show me which parts support your reading?
+    Can you paraphrase this in plain English?
 
-    "{{ source_text }}"
+    "{{ content }}"
   - |-
-    I read this and only half understood it:
+    {{ content }}
 
-    {{ source_text }}
-
-    What's it saying?
+    I don't fully get this. What does it mean?
   - |-
-    Explain the meaning of this Singlish passage in plain English:
-    {{ source_text }}
-  - |-
-    "{{ source_text }}"
+    What is the writer saying here? Please explain in simple English.
 
-    What does it mean? Please use evidence from the text.
+    {{ content }}
+  - |-
+    "{{ content }}"
+
+    Help me understand this message.

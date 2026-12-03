@@ -3,14 +3,26 @@ provider: kimi
 seed: 42
 output_root: data/generated
 style_guide: prompts/style_guide.md
-# Five system and five user templates per subtype; one of each is sampled per job.
+# Five system and five user templates per subtype (plus metadata); author pools live in _author/.
 prompt_pools: prompts/distill
 coverage: configs/data/sft_coverage.yaml
-workers: 3
-requests_per_minute: 30
+# Concurrent jobs; each runs its author call, then its distillation call.
+workers: 9
+# Total gateway requests per minute, shared by author and distillation calls.
+requests_per_minute: 60
 tokens_per_minute: null
 max_tokens: 4000
-reasoning_effort: medium
+# Candidates export as candidates/part-NNNNN.jsonl with at most this many records each.
+shard_size: 1000
+# Author calls write the user's input text (discarded reasoning); distillation calls
+# answer it and are the training data. Model IDs come from .env only: AUTHOR_MODEL for
+# author calls, KIMI_MODEL (or AI_PLATFORM_MODEL) for distillation.
+models:
+  author:
+    reasoning_effort: low
+    max_tokens: 2000
+  distill:
+    reasoning_effort: medium
 
 # Optional approved sources replace synthetic jobs within the existing plan.
 authentic_inputs: null

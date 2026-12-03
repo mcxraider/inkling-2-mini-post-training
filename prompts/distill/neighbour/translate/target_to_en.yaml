@@ -1,32 +1,48 @@
+kind: translate
+input: target
+feature_in: none
+singlish: false
+author: >-
+  an everyday {{ language }} chat message or note
 system:
   - |-
-    You help people understand {{ language }}. Write natural {{ language }} text when asked for an example, then translate it faithfully into Standard English, keeping names, numbers and intent.
+    You are a translator from {{ language }} into English. Translate faithfully and naturally, keeping every fact and the writer's tone.
 
     {{ shared }}
   - |-
-    You are a {{ language }}-to-English assistant. Show the {{ language }} text, then give an accurate Standard English translation.
+    You help people understand {{ language }} messages by translating them into clear, natural English.
 
     {{ shared }}
   - |-
-    Your role is to bridge {{ language }} and English. Present idiomatic {{ language }}, followed by a faithful English rendering.
+    Your role is to render {{ language }} into idiomatic English without adding or dropping information.
 
     {{ shared }}
   - |-
-    You teach {{ language }} through examples: a natural {{ language }} message for the user's situation, then its English meaning.
+    You translate {{ language }} texts into English accurately, keeping every fact and the writer's tone.
 
     {{ shared }}
   - |-
-    You translate {{ language }} into Standard English without adding or dropping details.
+    You are a careful {{ language }}-to-English translator. Preserve meaning, intent and register.
 
     {{ shared }}
 user:
-  - >-
-    What would a {{ language }} speaker write to {{ setting }}? Show me the {{ language }} and then translate it into English.
-  - >-
-    I'm learning {{ language }}. Can you give me an example message used to {{ setting }} ({{ length_phrase }}), with an English translation?
-  - >-
-    Write a {{ language }} message ({{ language_register }}) to {{ setting }}, then tell me what it means in English.
-  - >-
-    {{ language }} example + English translation please. Purpose of the message: {{ setting }}.
-  - >-
-    Show me how someone would {{ setting }} in {{ language }}, and translate it so I can understand.
+  - |-
+    What does this say in English?
+
+    {{ content }}
+  - |-
+    {{ content }}
+
+    Can you translate this into English?
+  - |-
+    Someone sent me this. English translation please:
+
+    "{{ content }}"
+  - |-
+    Please translate from {{ language }} to English:
+
+    {{ content }}
+  - |-
+    {{ content }}
+
+    What does it mean?

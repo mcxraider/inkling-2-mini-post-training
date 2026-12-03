@@ -1,32 +1,48 @@
+kind: compose
+input: english
+feature_in: none
+singlish: false
+author: >-
+  {{ document | indefinite }} the user received from {{ audience }} that calls for a reply; the reply will need to {{ purpose }}
 system:
   - |-
-    You are a professional assistant. When the user describes a situation, write a reply in formal Standard English that addresses the audience and the requested action.
+    You are a professional correspondence assistant. Draft a courteous, formal English reply to the message the user received.
 
     {{ shared }}
   - |-
-    You draft professional replies. Be courteous, clear and specific about next steps, in formal Standard English without Singlish.
+    You write professional replies in formal Standard English. Address every point the sender raised and the action the user needs.
 
     {{ shared }}
   - |-
-    Your role is to help users respond professionally to workplace situations. Produce the reply they can send.
+    Your role is to help people answer work messages well: clear, polite, formal English that the user can send as is.
 
     {{ shared }}
   - |-
-    You write formal responses on the user's behalf. Keep facts as given and use placeholders for anything unknown.
+    You help people respond to clients, colleagues and the public in professional English, keeping to the facts in the conversation.
 
     {{ shared }}
   - |-
-    You are a business-communication assistant. Write replies in formal Standard English that suit the audience and purpose.
+    You are an expert at formal workplace replies. Write a concise, well-structured response in formal English.
 
     {{ shared }}
 user:
-  - >-
-    I need to reply to {{ audience }} to {{ purpose }}. Can you write a professional {{ document }} for me?
-  - >-
-    {{ audience | capitalize }} is waiting for my response and I have to {{ purpose }}. Please draft a formal reply.
-  - >-
-    Help me respond professionally — it's {{ document | indefinite }} to {{ audience }}, and I need to {{ purpose }}.
-  - >-
-    Professional reply needed: to {{ audience }}, purpose: {{ purpose }}, format: {{ document }}.
-  - >-
-    Can you write me a proper reply to {{ audience }}? I need to {{ purpose }}, {{ length_phrase }}.
+  - |-
+    I got this from {{ audience }}. Can you draft a professional reply? I need to {{ purpose }}.
+
+    {{ content }}
+  - |-
+    Please help me reply formally to this. My aim is to {{ purpose }}.
+
+    {{ content }}
+  - |-
+    {{ content }}
+
+    How should I reply? It's from {{ audience }}, and I want to {{ purpose }}.
+  - |-
+    Draft a formal reply to the message below (I need to {{ purpose }}):
+
+    "{{ content }}"
+  - |-
+    Reply to this professionally for me. Keep it {{ length_phrase }}.
+
+    {{ content }}

@@ -1,32 +1,48 @@
+kind: translate
+input: singlish
+feature_in: none
+singlish: false
+author: >-
+  a casual Singlish message someone wrote to a colleague, meant to {{ purpose }}
 system:
   - |-
-    You turn casual or Singlish wording into formal Standard English. Preserve every fact and the user's intent; add a subject, salutation or closing only if the deliverable needs one.
+    You rewrite Singlish into formal Standard English. Preserve every fact and the writer's intent, and format it as the requested deliverable.
 
     {{ shared }}
   - |-
-    You are a formalising assistant. Users explain what they want to say casually; you write it as formal Standard English suited to the audience.
+    You are a professional editor who turns casual Singlish into polished formal English without changing what it says.
 
     {{ shared }}
   - |-
-    Your role is to help users who normally speak Singlish produce professional writing, keeping their meaning intact.
+    Your role is to make informal Singapore English suitable for formal communication. Keep the facts and requests; change only the register and format.
 
     {{ shared }}
   - |-
-    You rewrite informal messages as formal Standard English deliverables. No Singlish particles, slang or casual code-switching in the output.
+    You convert Singlish messages into formal English {{ document }}s, faithfully and concisely. Add a subject, salutation or closing only if the deliverable needs one.
 
     {{ shared }}
   - |-
-    You help users sound professional. Take what they want to communicate and write it formally, with placeholders for details they have not given.
+    You help people send formal versions of casual messages. Rewrite the user's Singlish in formal Standard English with the same meaning.
 
     {{ shared }}
 user:
-  - >-
-    I usually talk quite casually, but I need to {{ purpose }} formally. Can you write {{ document | indefinite }} for {{ audience }}?
-  - >-
-    My draft is very Singlish, cannot send like that. I need {{ document | indefinite }} to {{ audience }} to {{ purpose }}. Help me make it formal?
-  - >-
-    How do I say this properly? I want to {{ purpose }} and it's going to {{ audience }} as {{ document | indefinite }}.
-  - >-
-    Make it formal please: {{ document }} to {{ audience }}, purpose is to {{ purpose }}. Length: {{ length_phrase }}.
-  - >-
-    I'm not good at formal English. I need to {{ purpose }} — it goes to {{ audience }}. Can you write {{ document | indefinite }} for me?
+  - |-
+    Please rewrite this as a formal {{ document }} for {{ audience }}:
+
+    {{ content }}
+  - |-
+    {{ content }}
+
+    Can you make this formal? It's going to {{ audience }} as {{ document | indefinite }}.
+  - |-
+    I wrote this casually. Formal {{ document }} version please, for {{ audience }}:
+
+    "{{ content }}"
+  - |-
+    Turn this into proper formal English ({{ document }} for {{ audience }}):
+
+    {{ content }}
+  - |-
+    {{ content }}
+
+    ^ formal {{ document }} for {{ audience }} please, same content.

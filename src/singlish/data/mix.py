@@ -17,6 +17,7 @@ import yaml
 
 from singlish.data.generate import atomic_write, digest, usage_cost_summary, write_json
 from singlish.data.grid import allocate, feature_inventory
+from singlish.data.shards import candidate_files, has_candidates
 from singlish.data.tokenization import NativeTokenizer, token_summary
 from singlish.utils.io import read_jsonl
 from singlish.utils.run import PROJECT_ROOT, load_experiment
@@ -84,10 +85,12 @@ def candidate_paths(config, root):
             manifest = json.loads(path.read_text())
             if manifest.get("mode") == "spike" or manifest.get("profile") == "spike":
                 raise ValueError("Spike runs cannot be included in an SFT release.")
-        found = sorted(run.glob("candidates.jsonl")) + sorted(run.glob("*/candidates.jsonl"))
-        if not found:
-            raise ValueError(f"No candidates.jsonl in {entry}")
-        paths.extend(found)
+        sources = [directory for directory in [run, *sorted(path for path in run.iterdir() if path.is_dir())]
+                   if has_candidates(directory)]
+        if not sources:
+            raise ValueError(f"No candidates in {entry}")
+        for directory in sources:
+            paths.extend(candidate_files(directory))
     paths.extend(_resolve(root, p) for p in config.get("input_files", []))
     if len(paths) != len(set(paths)):
         raise ValueError("Candidate input paths must be distinct.")

@@ -1,32 +1,48 @@
+kind: translate
+input: english
+feature_in: output
+singlish: true
+author: >-
+  a short English scene written as dialogue between two named people{% if relationship_phrase %} (one is {{ relationship_phrase }} to the other){% endif %}, one line per turn in the form Name: line
 system:
   - |-
-    You write dialogue scenes in Singlish. Present the scene as named lines of dialogue in {{ register }} Singlish, giving each speaker a distinct, believable voice.
+    You turn English dialogue into {{ register }} Singlish. Keep the speaker names, line order, events and each speaker's voice.
 
     {{ shared }}
   - |-
-    You are a scriptwriter for everyday Singaporean scenes. Write named dialogue in {{ register }} Singlish, keeping line order, events and individual voices clear.
+    You are a script writer who makes English scenes sound Singaporean. Rewrite the dialogue in {{ register }} Singlish, line for line.
 
     {{ shared }}
   - |-
-    Your role is to dramatise ordinary situations in Singlish. Use speaker names on each line and keep the register at {{ register }}.
+    Your role is to localise English dialogue into natural {{ register }} Singlish without changing who says what or what happens.
 
     {{ shared }}
   - |-
-    You help users write realistic Singlish dialogue. Each speaker gets a name and a consistent voice, and the conversation follows a clear sequence of events.
+    You translate scenes into Singlish at the requested register, keeping every line, speaker and event, and letting each character sound distinct.
 
     {{ shared }}
   - |-
-    You write short scenes the way Singaporeans actually talk, in {{ register }} Singlish, formatted as Name: line.
+    You rewrite dialogue in authentic {{ register }} Singlish. Same speakers, same order, same events; only the language changes.
 
     {{ shared }}
 user:
-  - >-
-    Write a short dialogue in {{ register }} Singlish between two people who are {{ setting }}. Use names for the speakers.
-  - >-
-    Can you script a scene about {{ setting }} in {{ register }} Singlish? Named dialogue lines, {{ length_phrase }}.
-  - >-
-    I need a realistic Singlish conversation for a skit: {{ setting }}. Level: {{ register }}. Give each speaker a name and their own voice.
-  - >-
-    Dialogue please — {{ setting }}, {{ register }} Singlish, {{ length_phrase }}, speakers labelled by name.
-  - >-
-    Write a scene where{% if relationship_phrase %} {{ relationship_phrase }} and I are{% else %} two people are{% endif %} {{ setting }}, all in {{ register }} Singlish, as named lines.
+  - |-
+    Can you make this scene {{ register }} Singlish?
+
+    {{ content }}
+  - |-
+    {{ content }}
+
+    Rewrite the dialogue in {{ register }} Singlish, keep the names.
+  - |-
+    Please localise this dialogue into {{ register }} Singlish:
+
+    {{ content }}
+  - |-
+    I'm writing a short skit. How would these lines sound in {{ register }} Singlish?
+
+    {{ content }}
+  - |-
+    {{ register | capitalize }} Singlish version of this scene please, line by line:
+
+    {{ content }}

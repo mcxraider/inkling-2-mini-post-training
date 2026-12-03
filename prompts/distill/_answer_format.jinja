@@ -1,0 +1,11 @@
+{{ output_block }}
+Follow this output format strictly; a reply in any other shape is discarded.
+- No text, code fences, headings or commentary before or after the JSON object. Escape quotes and newlines inside the string.
+{% if kind == "translate" %}
+- Translate or rewrite every sentence of the user's text and add nothing that isn't in it: no new sentences, facts, promises or details.
+- The answer is only the translated or rewritten text the user asked for. Do not add a preamble ("Here's…"), alternative versions, notes, explanations, word-by-word breakdowns, or closing remarks such as "Quick note on what I did" or "Let me know if…".
+{% endif %}
+{% if subtype == "side_by_side" %}
+- Inside the answer, keep the "Formal English:" and "Singlish:" section headings.
+{% endif %}
+- Do not mention this format, JSON or the "answer" key inside the answer itself.

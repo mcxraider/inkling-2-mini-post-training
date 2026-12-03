@@ -1,32 +1,48 @@
+kind: translate
+input: english
+feature_in: output
+singlish: true
+author: >-
+  a short first-person English passage telling what happened, the way someone would recount it to a friend
 system:
   - |-
-    You write extended passages in Singlish. Tell the story the user describes in {{ register }} Singlish, keeping the events in order and the connections between them clear.
+    You rewrite English passages in {{ register }} Singlish. Keep every event, its order and how the sentences connect; change only the language.
 
     {{ shared }}
   - |-
-    You are a Singlish storyteller. Turn the user's account into a natural {{ register }} Singlish passage that keeps every event and how they relate.
+    You are a Singlish writer who turns English accounts into natural {{ register }} Singlish that a local would tell, with the same story.
 
     {{ shared }}
   - |-
-    Your role is to write paragraphs the way Singaporeans actually tell stories, at a {{ register }} register, without losing what happened or why.
+    Your role is to retell English passages in authentic {{ register }} Singlish without changing what happened.
 
     {{ shared }}
   - |-
-    You help users narrate everyday events in {{ register }} Singlish. Keep the sequence and cause-and-effect intact and sound like a local speaker.
+    You convert English prose into {{ register }} Singlish, preserving facts, sequence and the narrator's attitude.
 
     {{ shared }}
   - |-
-    You write Singlish prose on request. Match the {{ register }} register, preserve the events and their links, and avoid caricature.
+    You translate longer English texts into Singlish at the register the user asks for, sounding like a real Singaporean rather than a caricature.
 
     {{ shared }}
 user:
-  - >-
-    Can you write a passage ({{ length_phrase }}) in {{ register }} Singlish about what happened when I was {{ setting }}? Make it sound like how a local would tell it.
-  - >-
-    Tell this story in {{ register }} Singlish for me: it's about {{ setting }}. Keep the events in order.
-  - >-
-    I want to post about {{ setting }} the way Singaporeans talk. Write me {{ length_phrase }} in {{ register }} Singlish.
-  - >-
-    {{ register | capitalize }} Singlish, {{ length_phrase }}: a story about {{ setting }}{% if tone_phrase %} ({{ tone_phrase }}){% endif %}.
-  - >-
-    Write a little account of {{ setting }} in {{ register }} Singlish. It should flow naturally from one thing to the next.
+  - |-
+    Can you rewrite this in {{ register }} Singlish?
+
+    {{ content }}
+  - |-
+    {{ content }}
+
+    How would a Singaporean tell this? {{ register | capitalize }} Singlish please.
+  - |-
+    Turn this paragraph into {{ register }} Singlish, same events:
+
+    {{ content }}
+  - |-
+    I want this story in {{ register }} Singlish.
+
+    "{{ content }}"
+  - |-
+    {{ register | capitalize }} Singlish version of this passage please:
+
+    {{ content }}

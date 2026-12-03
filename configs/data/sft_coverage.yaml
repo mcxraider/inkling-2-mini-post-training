@@ -31,6 +31,63 @@ neighbour:
   Mandarin: 320
   Tamil: 320
   Indonesian: 256
+# Scenarios for neighbouring-language jobs, by domain. They must fit Malaysia, Singapore
+# and Indonesia alike; the author call localises the details.
+neighbour_settings:
+  household and family:
+  - sharing out chores for the weekend
+  - asking a relative to look after a child
+  - sorting out a broken appliance
+  - planning a parent's birthday dinner
+  - checking whether a parcel has arrived
+  food and eating out:
+  - ordering food for a group
+  - choosing a place for lunch
+  - asking someone to buy breakfast
+  - sharing a home recipe
+  - booking a table for a celebration
+  work:
+  - covering a colleague's shift
+  - asking for a day off
+  - following up on a late reply
+  - welcoming a new colleague
+  - preparing for a client visit
+  transport and travel:
+  - arranging a ride to the airport
+  - warning someone about a traffic jam
+  - planning a weekend trip
+  - asking for directions to a new place
+  - booking bus or train tickets for a holiday
+  shopping and money:
+  - splitting a bill among friends
+  - asking about a discount
+  - comparing two phones before buying
+  - paying back a small loan
+  - collecting an online order
+  health and appointments:
+  - booking a check-up at a clinic
+  - telling someone you feel unwell
+  - reminding a parent to take medicine
+  - visiting a friend in hospital
+  - asking about a pharmacy's opening hours
+  school and learning:
+  - asking a teacher about homework
+  - forming a study group before exams
+  - arranging tuition for a child
+  - borrowing notes after missing class
+  - preparing for a school event
+  social plans and festivals:
+  - inviting friends to a festive open house
+  - planning a reunion with old classmates
+  - wishing someone well for a festival
+  - cancelling plans at the last minute
+  - organising a surprise for a friend
+  neighbours and community:
+  - asking a neighbour to keep the noise down
+  - lending tools to a neighbour
+  - volunteering for a community clean-up
+  - reporting a broken lift or streetlight
+  - looking for a lost cat in the area
 domains:
   food and hawker centres: 864
   family and home: 864
@@ -102,6 +159,20 @@ speech_acts:
 - decline
 - remind
 - express an opinion
+# Particle functions that only fit some speech acts; jobs with a clashing act are
+# reassigned a compatible one. Functions not listed fit every speech act.
+compatible_speech_acts:
+  "leh:mild objection": [decline, express an opinion, ask for clarification]
+  "leh:seeking agreement": [express an opinion, request, offer]
+  "lor:resignation": [agree, inform, decline]
+  "lor:obvious consequence": [inform, express an opinion, remind]
+  "meh:doubt": [ask for clarification, express an opinion]
+  "meh:surprise": [ask for clarification, inform]
+  "what:asserting a fact already known": [inform, remind, express an opinion]
+  "what:correcting an assumption": [inform, express an opinion, decline]
+  "ah:seeking agreement": [request, offer, express an opinion]
+  "one:emphatic assertion": [express an opinion, inform]
+  "one:habitual characterisation": [express an opinion, inform]
 tones:
 - neutral
 - friendly

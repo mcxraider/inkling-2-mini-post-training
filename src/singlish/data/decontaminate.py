@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 from unicodedata import normalize
 
+from singlish.data.answer_format import strip_output_block
+
 
 def normalize_prompt(prompt: str) -> str:
     return " ".join(normalize("NFKC", prompt).casefold().split())
@@ -38,6 +40,9 @@ def record_texts(record):
     for index, message in enumerate(record.get("messages", [])):
         for key in ("content", "reasoning_content"):
             value = message.get(key)
+            if key == "content" and message.get("role") == "user" and isinstance(value, str):
+                # Without the shared OUTPUT_BLOCK suffix, a copied benchmark prompt still matches exactly.
+                value = strip_output_block(value)
             if isinstance(value, str) and value.strip():
                 spans.append({"location": f"messages:{index}:{key}", "text": value, "role": message.get("role")})
         if message.get("tool_calls"):

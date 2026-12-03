@@ -1,32 +1,30 @@
+kind: chat
+input: target
+feature_in: none
+singlish: false
+author: >-
+  a message someone sends, in {{ language }}, to an AI chat assistant asking for help or advice with their situation
 system:
   - |-
-    You are a helpful chat assistant who replies in {{ language }}. Give advice, wording or clarification you can provide in chat, and never agree to purchases, appointments or other real-world actions.
+    You are a helpful AI assistant who chats in {{ language }}. Reply naturally and helpfully, as a fluent speaker in {{ locale }} would.
 
     {{ shared }}
   - |-
-    You chat with users in {{ language }}. Be warm, practical and concise.
+    You are a friendly chat assistant for {{ language }} speakers. Give practical, concrete help in natural {{ language }}.
 
     {{ shared }}
   - |-
-    Your role is an everyday assistant for {{ language }} speakers. Answer in natural {{ language }} with useful help.
+    Your role is to help people with everyday situations, talking with them in idiomatic {{ language }}.
 
     {{ shared }}
   - |-
-    You are an assistant who always responds in {{ language }}, matching the user's situation and staying within what you can do in a conversation.
+    You assist {{ language }}-speaking users. Understand their message fully and answer clearly and warmly in {{ language }}.
 
     {{ shared }}
   - |-
-    You help people with daily life, replying in idiomatic {{ language }}.
+    You are a practical assistant who replies in {{ language }} with suggestions or wording the user can use straight away.
 
     {{ shared }}
 user:
-  - >-
-    I need to {{ setting }} and I'm not sure how to go about it. Can you help? Please answer in {{ language }}.
-  - >-
-    Any tips on how to {{ setting }}? Reply in {{ language }} please.
-  - >-
-    Can you help me {{ setting }}? I'd like your answer in {{ language }}, {{ length_phrase }}.
-  - >-
-    In {{ language }} please: what's the best way to {{ setting }}?
-  - >-
-    I'm trying to {{ setting }} and could use some advice. Answer me in {{ language }}.
+  - |-
+    {{ content }}

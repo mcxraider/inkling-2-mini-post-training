@@ -1,4 +1,4 @@
-"""Kimi gateway requests and shared limits for generation workers."""
+"""Gateway chat requests (Kimi distillation and author calls) with a shared gateway limit."""
 
 from collections import deque
 from datetime import datetime, timezone
@@ -74,8 +74,64 @@ def retry_after(value):
         return None
 
 
-class KimiClient:
-    def __init__(self, config):
+ROLES = {"author", "distill"}
+
+
+# Model IDs live only in the environment (.env), never in committed config.
+ROLE_MODEL_ENV = {"distill": ("AI_PLATFORM_MODEL", "KIMI_MODEL"), "author": ("AUTHOR_MODEL",)}
+
+
+def role_spec(config, role):
+    """Settings for one call role; legacy flat configs describe the distill role."""
+    if role not in ROLES:
+        raise ValueError(f"Unknown client role: {role}.")
+    models = config.get("models")
+    if models is None:
+        if role != "distill":
+            raise ValueError("Configure models.author to run author calls.")
+        return {"reasoning_effort": config.get("reasoning_effort", "medium")}
+    spec = models.get(role)
+    if not isinstance(spec, dict):
+        raise ValueError(f"Configure models.{role}.")
+    if "model" in spec:
+        raise ValueError(f"Set the {role} model ID in .env ({' or '.join(ROLE_MODEL_ENV[role])}), not in models.{role}.")
+    return spec
+
+
+def role_model(role):
+    """The model ID for a role, from the environment."""
+    names = ROLE_MODEL_ENV[role]
+    model = next((os.environ[name].strip() for name in names if os.environ.get(name, "").strip()), None)
+    if model is None:
+        raise ValueError(f"Set {' or '.join(names)} in .env to the {role} model ID.")
+    return model
+
+
+def gateway_limiter(config, stop=None):
+    """One limiter for every role: requests_per_minute is the total gateway budget."""
+    return RequestLimiter(config["requests_per_minute"], config.get("tokens_per_minute"), stop or Event())
+
+
+class ChatClient:
+    """One gateway model at one reasoning effort.
+
+    Both roles share the gateway credentials and, when given one, a gateway_limiter, so
+    request spacing and 429 back-off apply across roles. Each role reads its model ID from
+    its own environment variable (ROLE_MODEL_ENV), so one can never silently change the other.
+    """
+
+    def __init__(self, config, role="distill", stop=None, limiter=None):
+        spec = role_spec(config, role)
+        if limiter is not None:
+            overrides = [key for key in ("requests_per_minute", "tokens_per_minute") if key in spec]
+            if overrides:
+                raise ValueError(
+                    f"models.{role} sets {', '.join(overrides)}; the top-level value is the shared gateway limit."
+                )
+            stop = stop or limiter.stop
+            if stop is not limiter.stop:
+                raise ValueError("A shared limiter must use the client's stop event.")
+        self.role = role
         if os.environ.get("AI_PLATFORM_BASE_URL") or os.environ.get("AI_PLATFORM_API_KEY"):
             names = ("AI_PLATFORM_BASE_URL", "AI_PLATFORM_API_KEY")
         else:
@@ -90,12 +146,14 @@ class KimiClient:
             raise ValueError("Kimi base URL must be an HTTP(S) URL without credentials, a query, or a fragment.")
         base = base.rstrip("/")
         self.endpoint = f"{base}{'' if base.endswith('/v1') else '/v1'}/chat/completions"
-        configured_model = os.environ.get("AI_PLATFORM_MODEL") or os.environ.get("KIMI_MODEL")
-        self.model = configured_model or "kimi-k3"
-        self.max_tokens = config["max_tokens"]
-        self.reasoning_effort = config.get("reasoning_effort", "medium")
-        self.stop = Event()
-        self.limiter = RequestLimiter(config["requests_per_minute"], config.get("tokens_per_minute"), self.stop)
+        self.model = role_model(role)
+        self.max_tokens = spec.get("max_tokens", config["max_tokens"])
+        self.reasoning_effort = spec.get("reasoning_effort", "medium")
+        self.stop = stop or Event()
+        self.limiter = limiter or RequestLimiter(
+            spec.get("requests_per_minute", config["requests_per_minute"]),
+            spec.get("tokens_per_minute", config.get("tokens_per_minute")), self.stop,
+        )
         self.thread = local()
         self.sessions = []
         self.attempts = 0
@@ -169,3 +227,6 @@ class KimiClient:
             if self.stop.wait(backoff):
                 return None
         raise AssertionError("Unexpected retry state.")
+
+
+KimiClient = ChatClient

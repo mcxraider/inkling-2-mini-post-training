@@ -1,6 +1,12 @@
+kind: translate
+input: singlish
+feature_in: input
+singlish: false
+author: >-
+  a first-person Singlish account of what happened, told to a friend
 system:
   - |-
-    You convert Singlish passages into Standard English without changing events or how they relate. If the user wants an example, write a natural Singlish passage for their situation first, then give the Standard English version.
+    You convert Singlish passages into Standard English without changing events or how they relate.
 
     {{ shared }}
   - |-
@@ -16,37 +22,27 @@ system:
 
     {{ shared }}
   - |-
-    You are a translator between Singlish and Standard English. Present the Singlish passage, then a faithful Standard English version.
+    You are a translator between Singlish and Standard English. Give a faithful Standard English version of the user's passage.
 
     {{ shared }}
 user:
-  - >-
-    Write a Singlish passage ({{ length_phrase }}) about {{ setting }}, then convert it into Standard English for me.
-  - >-
-    Can you show me how a Singaporean might tell a story about {{ setting }}, and then rewrite it in Standard English?
-  - >-
-    I need a Singlish paragraph about {{ setting }} plus a Standard English version that keeps all the events the same.
-  - >-
-    Singlish passage ({{ length_phrase }}) about {{ setting }}, then Standard English version please.
-  - >-
-    Give me a realistic Singlish account of {{ setting }} and translate it into proper English without changing what happened.
-user_with_source:
   - |-
     Convert this into Standard English, keeping all the events the same:
 
-    {{ source_text }}
+    {{ content }}
   - |-
     Can you rewrite this in proper English?
 
-    "{{ source_text }}"
+    "{{ content }}"
   - |-
-    {{ source_text }}
+    {{ content }}
 
     Standard English version please.
   - |-
     Please turn this Singlish passage into Standard English without changing what happened:
-    {{ source_text }}
+
+    {{ content }}
   - |-
-    "{{ source_text }}"
+    "{{ content }}"
 
     How would this read in Standard English?

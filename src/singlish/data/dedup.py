@@ -7,6 +7,7 @@ import json
 import re
 from unicodedata import normalize
 
+from singlish.data.answer_format import strip_output_block
 from singlish.data.decontaminate import cosine, encode_texts, normalize_prompt
 
 
@@ -45,7 +46,11 @@ def content_hash(record):
 
 
 def semantic_text(record):
-    return "\n".join(f"{item.get('role')}: {item.get('content') or ''}" for item in record.get("messages", []))
+    # OUTPUT_BLOCK is identical in every saved user turn; it would make records look alike.
+    return "\n".join(
+        f"{item.get('role')}: {strip_output_block(item.get('content') or '') if item.get('role') == 'user' else item.get('content') or ''}"
+        for item in record.get("messages", [])
+    )
 
 
 def shingles(record):

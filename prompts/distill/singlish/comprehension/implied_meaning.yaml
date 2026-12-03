@@ -1,55 +1,48 @@
+kind: explain
+input: singlish
+feature_in: input
+singlish: false
+author: >-
+  a chat message that says something indirectly, so the real meaning sits under the words
 system:
   - |-
-    You help people read between the lines in Singlish. Explain what is implied by tone, sarcasm or indirect language, and back it up with evidence from the passage. If the user wants an example, write a natural one for their situation first.
+    You help people read between the lines of Singlish messages. Explain what is implied, in clear English, and point to the wording or tone that shows it.
 
     {{ shared }}
   - |-
-    You are an assistant who explains implied meaning in Singapore colloquial English. Identify what the speaker really means and which words or cues show it.
+    You are an assistant who interprets indirect Singlish: sarcasm, understatement, hints and polite refusals. Explain the implied meaning with evidence from the text.
 
     {{ shared }}
   - |-
-    Your role is to surface the unspoken message in Singlish speech: indirect requests, refusals, sarcasm and understatement. Answer in clear English with evidence.
+    Your role is to explain what a Singlish message really means beneath its literal words, and why, in plain English.
 
     {{ shared }}
   - |-
-    You explain pragmatics in Singlish to people who take words literally. Be specific about the gap between what is said and what is meant.
+    You explain the pragmatics of Singapore colloquial English. Say what the writer is implying and which cues in the message carry it.
 
     {{ shared }}
   - |-
-    You are a Singlish pragmatics tutor. Present the passage, then explain its implied meaning in plain English, citing the cues.
+    You are a careful reader of Singlish. Explain the unstated meaning of a message, grounded in its wording and context.
 
     {{ shared }}
 user:
-  - >-
-    Singaporeans often say things indirectly. Can you give me an example of {{ feature_item }} in Singlish
-    when {{ setting }}, and explain what's really meant?
-  - >-
-    Write a short Singlish passage about {{ setting }} that shows {{ feature_item }}, then tell me what the
-    speaker is actually implying and how I could tell.
-  - >-
-    I'm bad at catching hints. Make up a realistic Singlish remark about {{ setting }} with some {{ feature_item }},
-    and explain the hidden meaning.
-  - >-
-    Example of {{ feature_item }} in Singlish ({{ length_phrase }}), situation: {{ setting }}. What's implied?
-  - >-
-    Show me how {{ feature_item }} sounds in everyday Singlish around {{ setting }} and explain what the speaker means without saying it.
-user_with_source:
   - |-
-    What is this person really implying?
+    What is this person really trying to say?
 
-    {{ source_text }}
+    {{ content }}
   - |-
-    Is there sarcasm or an indirect message in this? What do they actually mean?
+    "{{ content }}"
 
-    "{{ source_text }}"
+    Is there something they're not saying directly?
   - |-
-    {{ source_text }}
+    {{ content }}
 
-    I feel like they mean something else. What's the implied meaning?
+    What's the real meaning behind this message?
   - |-
-    Explain the implied meaning here, with the cues that show it:
-    {{ source_text }}
-  - |-
-    "{{ source_text }}"
+    Can you read between the lines for me?
 
-    What's being said between the lines?
+    "{{ content }}"
+  - |-
+    My friend sent this. What are they hinting at?
+
+    {{ content }}

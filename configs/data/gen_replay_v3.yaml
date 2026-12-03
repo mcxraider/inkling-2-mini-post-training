@@ -1,0 +1,52 @@
+experiment: gen_replay
+provider: inkling_base
+model_env: INKLING_BASE_MODEL
+base_url_env: SGLANG_BASE_URL
+seed: 42
+external_root: data/external
+external_release: v3
+output_root: data/generated
+max_tool_steps: 20
+style_guide: prompts/style_guide.md
+prompts:
+  replay: prompts/generation/replay.jinja
+sources:
+  tulu3_mixture:
+    count: 700
+    mix: replay
+    task: chat
+    subtype: general
+  tulu3_if:
+    count: 250
+    mix: replay
+    task: chat
+    subtype: constrained
+  numinamath:
+    count: 475
+    mix: replay
+    task: math
+  xlam:
+    count: 375
+    mix: replay
+    task: tool
+    subtype: single_turn
+  hermes_fc:
+    count: 300
+    mix: replay
+    task: tool
+    subtype: multi_step
+  ultrachat:
+    count: 300
+    mix: replay
+    task: chat
+    subtype: multi_turn
+  wildguardmix:
+    count: 195
+    mix: safety
+    task: refusal
+  coconot:
+    count: 65
+    mix: safety
+    task: refusal
+    subtype: harmless
+backend: offline

@@ -1,0 +1,28 @@
+# Author call for Singlish input. The system prompt is singlish_system.txt, verbatim.
+user:
+  - |-
+    English: ({{ brief }}){% if situation %} {{ situation }}{% endif +%}
+    Singlish intensity: {{ intensity }}.
+    {% if feature_rule %}{{ feature_rule }}
+    {% endif %}Length: {{ length_guide }}.
+    Write only the Singlish, with no label, quotation marks or explanation.
+  - |-
+    Write this in Singlish: {{ brief }}.{% if situation %} {{ situation }}{% endif +%}
+    Make it {{ intensity }} Singlish{% if feature_rule %}. {{ feature_rule }}{% else %}.{% endif +%}
+
+    Length: {{ length_guide }}. Give me only the Singlish text itself.
+  - |-
+    {% if situation %}{{ situation }}
+    {% endif %}In {{ intensity }} Singlish, write {{ brief }}.
+    {% if feature_rule %}{{ feature_rule }}
+    {% endif %}Keep it to {{ length_guide }}. Output the Singlish only.
+  - |-
+    I need {{ brief }}. Write it as a real Singaporean would.{% if situation %} {{ situation }}{% endif +%}
+    Intensity: {{ intensity }}.{% if feature_rule %} {{ feature_rule }}{% endif +%}
+
+    Length: {{ length_guide }}. Reply with just the Singlish.
+  - |-
+    English brief: {{ brief }}.{% if situation %} {{ situation }}{% endif +%}
+    Turn it into natural {{ intensity }} Singlish ({{ length_guide }}).
+    {% if feature_rule %}{{ feature_rule }}
+    {% endif %}No label, no quotes, no explanation.

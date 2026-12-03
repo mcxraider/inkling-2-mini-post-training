@@ -33,7 +33,7 @@ generate-replay:
 	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/02_generate_sft.py --config configs/data/gen_replay.yaml $(ARGS)
 
 build-mix:
-	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/03_build_mix.py --config configs/data/mix_v1.yaml $(ARGS)
+	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/03_build_mix.py --config configs/data/mix_v3.yaml $(ARGS)
 
 train-sft-pilot:
 	$(RUN) python scripts/04_train_sft.py --config configs/train/sft_pilot.yaml $(ARGS)
@@ -55,3 +55,21 @@ judge-pairs:
 
 train-dpo:
 	$(RUN) python scripts/08_train_dpo.py --config configs/train/dpo_v1.yaml $(ARGS)
+
+# Offline replay: all inference settings live in configs/serve/vllm_replay.yaml.
+MODAL_REPLAY = $(RUN) --python 3.12 --group modal python -m modal run infra/modal/replay.py
+.PHONY: replay-check replay-upload-benchmarks replay-prepare replay-generate replay-all replay-fetch replay-release-lease
+replay-check:
+	$(RUN) --python 3.12 python -m singlish.data.replay_prepare $(ARGS)
+replay-upload-benchmarks:
+	$(MODAL_REPLAY) --stage upload-benchmarks $(ARGS)
+replay-prepare:
+	$(MODAL_REPLAY) --stage prepare $(ARGS)
+replay-generate:
+	$(MODAL_REPLAY) --stage generate $(ARGS)
+replay-all:
+	$(MODAL_REPLAY) --stage all $(ARGS)
+replay-fetch:
+	$(MODAL_REPLAY) --stage fetch $(ARGS)
+replay-release-lease:
+	$(MODAL_REPLAY) --stage release-lease $(ARGS)

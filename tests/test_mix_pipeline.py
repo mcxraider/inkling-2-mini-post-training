@@ -69,6 +69,14 @@ def test_profiles_reconcile_to_spec():
         assert sum(v for k, v in counts.items() if k.startswith("singlish/")) == sg
 
 
+def test_mix_v3_drops_singlish_safety_rewrite_quota_only():
+    old = yaml.safe_load((PROJECT_ROOT / "configs/data/mix_v1.yaml").read_text())
+    new = yaml.safe_load((PROJECT_ROOT / "configs/data/mix_v3.yaml").read_text())
+    assert new["quotas"] == {k: v for k, v in old["quotas"].items() if k != "safety/harmful_singlish"}
+    assert new["output_dir"] != old["output_dir"] and new["experiment"] == "mix_v3"
+    assert sum(profile_quotas(new, "main").values()) == 11950
+
+
 def test_grouped_selection_exact_counts_determinism_and_contrast_isolation():
     rows = [row(i) for i in range(24)]
     rows[0]["source_group_id"] = rows[1]["source_group_id"] = "shared"

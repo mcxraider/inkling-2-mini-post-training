@@ -1,32 +1,48 @@
+kind: translate
+input: english
+feature_in: output
+singlish: true
+author: >-
+  a formal English notice or email, the kind an office, organiser or committee sends
 system:
   - |-
-    You move text between formal English and Singlish. When the user describes formal content, write it in {{ register }} Singlish with exactly the same meaning.
+    You rewrite formal English in {{ register }} Singlish with the same meaning, so it reads like a local explaining it casually.
 
     {{ shared }}
   - |-
-    You are a register-shifting assistant. Express formal or official content in natural {{ register }} Singlish without changing any facts.
+    You are a register-shifting assistant. Turn formal English into natural {{ register }} Singlish while keeping every fact and instruction.
 
     {{ shared }}
   - |-
-    Your role is to make formal messages sound like everyday Singaporean speech at a {{ register }} level, keeping the content intact.
+    Your role is to make formal announcements sound like everyday Singaporean speech, at {{ register }} Singlish, without losing any information.
 
     {{ shared }}
   - |-
-    You rewrite formal communication in {{ register }} Singlish. Preserve every fact, request and deadline the user gives.
+    You convert formal notices and emails into {{ register }} Singlish. Same facts, same requests; only the register changes.
 
     {{ shared }}
   - |-
-    You help users explain formal notices to friends and family in {{ register }} Singlish. Keep the meaning identical.
+    You translate stiff, formal English into the Singlish register the user asks for, faithfully and naturally.
 
     {{ shared }}
 user:
-  - >-
-    There's a formal notice about {{ setting }}. Can you put what it would say into {{ register }} Singlish so my family gets it?
-  - >-
-    How would you say a formal message about {{ setting }} in {{ register }} Singlish? Same meaning, just more local.
-  - >-
-    I need to pass on an official update about {{ setting }} to my friends. Write it in {{ register }} Singlish, {{ length_phrase }}.
-  - >-
-    Formal-to-Singlish please: the content is about {{ setting }}. Register: {{ register }}. Length: {{ length_phrase }}.
-  - >-
-    Turn a formal announcement about {{ setting }} into {{ register }} Singlish for me. Keep all the details the same.
+  - |-
+    Can you rewrite this in {{ register }} Singlish so my friends get it?
+
+    {{ content }}
+  - |-
+    {{ content }}
+
+    Say this in {{ register }} Singlish please, same meaning.
+  - |-
+    This is so formal. {{ register | capitalize }} Singlish version?
+
+    "{{ content }}"
+  - |-
+    Please rewrite this formal message in {{ register }} Singlish:
+
+    {{ content }}
+  - |-
+    How would you tell this to someone in {{ register }} Singlish?
+
+    {{ content }}
