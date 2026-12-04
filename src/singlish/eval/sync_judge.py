@@ -1,4 +1,4 @@
-"""Normal Responses API execution, durable attempts, and linked Batch reservations."""
+"""Normal Responses API execution and durable attempts."""
 import asyncio
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -34,53 +34,6 @@ def member(row):
         "source_sha256": mb.sha256_bytes(row["source"].encode("utf-8")),
         "reference_sha256": mb.sha256_bytes(row["reference"].encode("utf-8")),
     }
-
-
-def load_sources(ctx, settings, batch_ids, frozen=None):
-    """Verify exact local mappings; never contact the provider or collect results."""
-    if len(batch_ids) != len(set(batch_ids)):
-        raise ValueError("Duplicate --reuse-batch-id.")
-    found = defaultdict(list)
-    for directory in sorted((ctx.run_dir / "judge").glob("*")):
-        if directory.is_dir():
-            for path, state, mapping in bj.states(directory):
-                if state.get("batch_id") in batch_ids:
-                    found[state["batch_id"]].append((directory, path, state, mapping))
-    jobs, skipped = mb.plan_judge_jobs(ctx, settings)
-    current = {logical_key(mb.judge_row_base(j, ctx.run_id, "", settings)):
-               member(mb.judge_row_base(j, ctx.run_id, "", settings)) for j in jobs + skipped}
-    contract = grading_contract(settings.identity())
-    sources, owned = [], set()
-    for batch_id in sorted(batch_ids):
-        matches = found[batch_id]
-        if len(matches) != 1:
-            raise ValueError(f"Expected exactly one local mapping for Batch {batch_id}; found {len(matches)}.")
-        directory, path, state, mapping = matches[0]
-        source_manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
-        if source_manifest.get("schema") != mb.GRADE_FORMAT or grading_contract(source_manifest["judge"]) != contract:
-            raise ValueError("Batch grading contract is incompatible with this normal judge.")
-        if frozen is None and bj.queue_rejected_without_execution(state):
-            raise ValueError("Cannot reuse a Batch rejected before execution; it reserves no candidates.")
-        members = []
-        for custom_id, item in sorted(mapping.items()):
-            row = item["row"]
-            key, identity = logical_key(row), member(row)
-            if key in owned:
-                raise ValueError("Batch sources contain overlapping candidates.")
-            if current.get(key) != identity:
-                raise ValueError("Batch mapping refers to a missing or changed candidate/source/reference.")
-            if item["identity"]["benchmark_sha256"] != ctx.data_manifests["external_eval"]["manifest_sha256"]:
-                raise ValueError("Batch mapping benchmark identity changed.")
-            if item["identity"]["candidate_sha256"] != identity["candidate_sha256"]:
-                raise ValueError("Batch candidate hash disagrees with mapping.")
-            owned.add(key)
-            members.append({**identity, "custom_id": custom_id})
-        sources.append({"batch_id": batch_id, "source_judge_id": directory.name,
-                        "submission_id": state["submission_id"], "checksums": state["checksums"],
-                        "grading_contract_hash": mb.canonical_hash(contract, 64), "members": members})
-    if frozen is not None and sources != frozen:
-        raise ValueError("Frozen Batch exclusions changed; use a fresh --judge-id after review.")
-    return sources, owned
 
 
 def linked_data(run_dir, sources, variant=None, model=None):
@@ -165,6 +118,12 @@ def combined_rows(run_dir, directory, rows, manifest):
 def combined_accounting(run_dir, directory, manifest, variant=None, model=None):
     normal = [r for r in normal_attempts(directory)
               if (variant is None or r["variant"] == variant) and (model is None or r["candidate_model"] == model)]
+    if not manifest.get("batch_sources"):
+        totals = mb.cost_totals(normal)
+        reserved = sum(r.get("reservation_usd", 0) for r in normal if r.get("cost_usd") is None)
+        return {**totals, "execution": "sync", "reserved_usd": reserved,
+                "by_execution": {"sync": totals},
+                "history_note": "Normal API attempts use Standard rates; unknown usage remains reserved."}
     batch, batch_reserved, pending = linked_data(run_dir, manifest.get("batch_sources", []), variant, model)
     normal_reserved = sum(r.get("reservation_usd", 0) for r in normal if r.get("cost_usd") is None)
     total = mb.cost_totals(normal + batch)
@@ -180,10 +139,9 @@ def combined_accounting(run_dir, directory, manifest, variant=None, model=None):
 
 
 class Journal:
-    def __init__(self, directory, settings, run_id, judge_id, sources, excluded):
+    def __init__(self, directory, settings, run_id, judge_id):
         self.directory, self.settings = directory, settings
         self.run_id, self.judge_id = run_id, judge_id
-        self.sources, self.excluded = sources, excluded
         path = directory / "inflight.json"
         self.inflight = json.loads(path.read_text()) if path.exists() else {}
         self.fatal = False
@@ -211,8 +169,6 @@ class Journal:
             with_writer.close()
 
     async def dispatch(self, engine, job):
-        if logical_key(mb.judge_row_base(job, self.run_id, self.judge_id, self.settings)) in self.excluded:
-            raise RuntimeError("Refusing normal dispatch of a Batch-reserved candidate.")
         max_attempts = min(6, max(1, int(engine.retry.get("max_attempts", 6))))
         started_at, started = mb.utc_now(), engine.clock()
         final = None
@@ -300,27 +256,13 @@ def run_sync_judge(args, cfg, settings, *, client=None, sleep=asyncio.sleep):
             raise RuntimeError("Judge settings changed; use a fresh --judge-id.")
         if manifest and any(manifest["judge"].get(n, getattr(settings, n)) != getattr(settings, n) for n in mb.JUDGE_COST_FIELDS):
             raise RuntimeError("Frozen judge prices changed; use a fresh --judge-id.")
-        supplied = getattr(args, "reuse_batch_id", None)
-        frozen = manifest.get("batch_sources", []) if manifest else None
-        ids = supplied if supplied is not None else [s["batch_id"] for s in frozen or []]
-        sources, excluded = load_sources(ctx, settings, ids, frozen)
-        if manifest is None and not ids:
-            for source_dir in (ctx.run_dir / "judge").glob("*"):
-                original = source_dir / "manifest.json"
-                if not original.exists():
-                    continue
-                source_manifest = json.loads(original.read_text())
-                if source_manifest.get("schema") != mb.GRADE_FORMAT or grading_contract(source_manifest["judge"]) != grading_contract(settings.identity()):
-                    continue
-                for _, state, mapping in bj.states(source_dir):
-                    if state.get("batch_id") and mapping and not bj.queue_rejected_without_execution(state):
-                        raise ValueError(f"This run has Batch-reserved candidates; pass --reuse-batch-id {state['batch_id']}.")
+        if manifest and manifest.get("batch_sources"):
+            raise ValueError("This historical judge links Batch results; use a fresh --judge-id for normal-only grading.")
         all_jobs, all_skips = mb.plan_judge_jobs(ctx, settings)
         jobs, skipped = mb.plan_judge_jobs(ctx, settings, args.models, args.limit)
-        normal = [j for j in jobs if (j.variant, j.sample_id, j.candidate_model) not in excluded]
-        eligible_counts = Counter(j.candidate_model for j in all_jobs if (j.variant, j.sample_id, j.candidate_model) not in excluded)
-        partition = {"total_candidates": len(all_jobs) + len(all_skips), "batch_reserved": len(excluded),
-                     "normal_candidates": sum(eligible_counts.values()), "normal_by_model": dict(eligible_counts)}
+        eligible_counts = Counter(j.candidate_model for j in all_jobs)
+        partition = {"total_candidates": len(all_jobs) + len(all_skips),
+                     "normal_candidates": len(all_jobs), "normal_by_model": dict(eligible_counts)}
         if manifest and manifest.get("selection") and manifest["selection"] != partition:
             raise ValueError("Frozen candidate partition changed.")
         existing = mb.latest_judgments(directory / "judgments.jsonl")
@@ -337,12 +279,12 @@ def run_sync_judge(args, cfg, settings, *, client=None, sleep=asyncio.sleep):
             for aid, row in json.loads(inflight_path.read_text()).items():
                 if aid not in known:
                     existing[mb.judgment_key(row)] = {**row, "status": "unknown_outcome"}
-        pending = [j for j in normal if mb.needs_judgment(existing.get(j.key), j, args.retry_failed)]
-        return manifest, sources, excluded, jobs, skipped, pending, partition
+        pending = [j for j in jobs if mb.needs_judgment(existing.get(j.key), j, args.retry_failed)]
+        return manifest, jobs, skipped, pending, partition
 
     if args.dry_run:
-        manifest, sources, excluded, jobs, skipped, pending, partition = inspect()
-        totals = combined_accounting(ctx.run_dir, directory, {"batch_sources": sources})
+        manifest, jobs, skipped, pending, partition = inspect()
+        totals = combined_accounting(ctx.run_dir, directory, {})
         observed = [r["cost_usd"] for r in normal_attempts(directory) if r.get("status") == "ok" and r.get("cost_usd") is not None]
         projected = (len(pending) * sum(observed) / len(observed)) if observed else sum(
             settings.cost((len(json.dumps(settings.request(j.user_text), ensure_ascii=False).encode("utf-8")) + 3) // 4, 0, 1000) for j in pending)
@@ -352,23 +294,21 @@ def run_sync_judge(args, cfg, settings, *, client=None, sleep=asyncio.sleep):
         print(json.dumps(result, indent=2))
         return result
     with bj.judge_lock(directory):
-        manifest, sources, excluded, jobs, skipped, pending, partition = inspect()
+        manifest, jobs, skipped, pending, partition = inspect()
         if manifest is None:
             manifest = {"run_id": ctx.run_id, "judge_id": judge_id, "judge_hash": settings.judge_hash,
                         "judge": {**settings.identity(), **{n: getattr(settings, n) for n in mb.JUDGE_COST_FIELDS}, "pricing_date": settings.pricing_date},
                         "schema": mb.GRADE_FORMAT, "created_at": mb.utc_now(),
                         "grading_contract_hash": mb.canonical_hash(grading_contract(settings.identity()), 64),
-                        "batch_sources": sources, "selection": partition, "invocations": []}
+                        "selection": partition, "invocations": []}
             mb.write_json(manifest_path, manifest)
-        journal = Journal(directory, settings, ctx.run_id, judge_id, sources, excluded)
+        journal = Journal(directory, settings, ctx.run_id, judge_id)
         journal.recover()
-        manifest, sources, excluded, jobs, skipped, pending, partition = inspect()
+        manifest, jobs, skipped, pending, partition = inspect()
         attempts = normal_attempts(directory)
         spent = defaultdict(float)
         for row in attempts:
             spent[row["candidate_model"]] += row["cost_usd"] if row.get("cost_usd") is not None else row.get("reservation_usd", 0)
-        batch_attempts, batch_reserved, _ = linked_data(ctx.run_dir, sources)
-        spent["batch_reserved_and_spent"] = sum(r.get("cost_usd") or 0 for r in batch_attempts) + batch_reserved
         budget = mb.Budget(cap, None, spent)
         writer = mb.JsonlWriter(directory / "judgments.jsonl")
         invocation = {**partition, "pending": len(pending), "started_at": mb.utc_now()}
@@ -378,7 +318,7 @@ def run_sync_judge(args, cfg, settings, *, client=None, sleep=asyncio.sleep):
         try:
             existing = mb.latest_judgments(directory / "judgments.jsonl")
             for job in skipped:
-                if (job.variant, job.sample_id, job.candidate_model) not in excluded and (existing.get(job.key) or {}).get("status") != "skipped_no_candidate":
+                if (existing.get(job.key) or {}).get("status") != "skipped_no_candidate":
                     writer.write({**mb.judge_row_base(job, ctx.run_id, judge_id, settings), "status": "skipped_no_candidate",
                                   "execution": "sync", "cost_usd": 0.0, "finished_at": mb.utc_now()})
             if pending:

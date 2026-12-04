@@ -375,43 +375,35 @@ Judge folders with missing or incompatible recorded schemas are skipped with a v
 
 The judge grades each usable Singlish candidate independently and blind against the rubric in `prompts/eval/singlish_judge_system.md`. It scores meaning fidelity, naturalness, register and fluency (1–5), plus an offensive-caricature flag. Source text and references come from the inference run's verified frozen benchmark; grading never regenerates candidate answers.
 
-**Normal API execution is the default.** Set `OPENAI_JUDGE_MODEL=gpt-6.1-sol` and `OPENAI_API_KEY` in `.env`. The judge uses the OpenAI Responses API with low reasoning, Standard processing, an 8,192-token allowance including reasoning, a warm-up request and eight concurrent workers. It omits temperature and sends the same system prompt, schema and stable cache key on every request. Completed grades are saved immediately; no upload, Batch job or completion window is involved.
+**All new grading uses the normal API.** Set `OPENAI_JUDGE_MODEL=gpt-6.1-sol` and `OPENAI_API_KEY` in `.env`. The judge uses the OpenAI Responses API with low reasoning, Standard processing, an 8,192-token allowance including reasoning, a warm-up request and eight concurrent workers. It omits temperature and sends the same system prompt, schema and stable cache key on every request. Completed grades are saved immediately; no upload, Batch job or completion window is involved.
 
-#### Continue this run without resending the 200 Batch candidates
-
-Run `bench-test-20261204-8192-v1` contains 600 Singlish candidates per model. Batch `batch_6b12c42657c881909e890f3324a4eed9` already owns 100 candidates per model. The rejected full Batch executed nothing and must not be selected as a reuse source.
+#### Grade a complete run through the normal API
 
 ```sh
-make bench-judge ARGS="--run-id bench-test-20261204-8192-v1 --execution sync --judge-id singlish-judge-v7-sync-low-8192 --reuse-batch-id batch_6b12c42657c881909e890f3324a4eed9 --budget-usd 80 --dry-run"
-# Expect: total 1200, Batch-reserved 200, normal candidates/pending 1000 (500 per model).
-# Execute only after reviewing the preview: repeat the command without --dry-run.
+make bench-judge ARGS="--run-id <new-inference-run-id> --dry-run"
+make bench-judge ARGS="--run-id <new-inference-run-id>"
+make bench-score ARGS="--run-id <new-inference-run-id>"
+make bench-report ARGS="--run-id <new-inference-run-id>"
 ```
 
-`--reuse-batch-id` verifies the exact request/mapping checksums and candidate identities, and freezes the exclusions in the new normal judge's manifest before dispatch. It does not contact OpenAI or collect Batch results. Exclusions persist automatically on resume, even if the flag is omitted. Changed or overlapping mappings and incompatible grading contracts fail before requests are sent. A fresh normal run with matching Batch reservations refuses to run if the reuse flag was omitted, preventing accidental resubmission.
+Without `--limit` or `--models`, the judge selects every usable SEAT answer in the inference run: 600 per model on the test split, or 1,200 for two models. New inference runs must explicitly select `--eval-split test`; the default remains dev. Budget caps, missing answers and provider failures can leave a visible shortfall. A dry run shows pending judgments and projected costs without making API calls.
 
-All 200 candidates remain reserved regardless of whether their Batch results are pending, failed or invalid. Neither resume nor `--retry-failed` sends them to the normal API. Repeating the normal execution command sends only unfinished eligible normal work. `--retry-failed` explicitly authorizes another attempt for invalid, refused, truncated or uncertain normal outcomes.
+Batch submission and candidate reservations are no longer supported. All new grades use the normal Responses API. The default judge ID is `singlish-judge-v8-sync-low-8192`; it does not inherit the historical 200-candidate reservation. Using this new ID on the existing test run grades all 1,200 candidates normally, including candidates previously graded by Batch, and incurs new API charges. Completed grades under the same new ID are reused on resume. `--retry-failed` explicitly retries invalid, refused, truncated or uncertain outcomes.
 
-**One combined report.** The normal judge links the original Batch source rather than copying or relabeling its results. Until collection, the 200 are reported as pending/reserved. After collection, offline scoring automatically merges valid results into one comparison, with up to 600 grades per model. The rejected full Batch's placeholder failures are excluded from the merged comparison. Source directories, execution modes, source judge IDs and Batch IDs remain available for audit.
+Historical Batch artifacts and combined reports remain readable offline. A historical judge ID that links Batch results cannot be resumed for new grading; use a fresh judge ID. Historical datasets, grades and run artifacts are preserved.
 
-Collect the existing Batch manually using its original saved configuration; this command does not submit another group:
+The report, figures and CSVs are under `outputs/multilingual_bench/<run>/scores/external-eval-v2-repeated-letter/`. Scoring and reporting make no model calls.
 
-```sh
-make bench-judge ARGS="--config outputs/benchmark_run_configs/bench-test-20261204-8192-v1-judge-low.yaml --run-id bench-test-20261204-8192-v1 --execution batch --batch-action collect --budget-usd 80"
-make bench-score ARGS="--run-id bench-test-20261204-8192-v1"
-make bench-report ARGS="--run-id bench-test-20261204-8192-v1"
-```
-
-The report, figures and CSVs are under `outputs/multilingual_bench/<run>/scores/external-eval-v2-repeated-letter/`. Scoring and reporting make no model calls. They preserve chrF++ and MMLU metrics and add judge means, confidence intervals, paired comparisons, distributions, evidence grounding, coverage and costs by execution method.
 
 #### Resume, errors and budget
 
 - A per-judge lock prevents concurrent normal executions. `attempts.jsonl` is an append-only durable ledger for individual API attempts; `judgments.jsonl` holds outcomes for the latest-grade view. `inflight.json` records dispatches before sending. Interrupted requests with uncertain acceptance are held until explicit `--retry-failed`; durable responses are recovered without re-sending.
 - Retryable definitive HTTP failures get at most six attempts. The client honors `Retry-After`, including shared cooldown for 429 responses, with exponential backoff and jitter otherwise. Authentication, model access or shared request-configuration failures stop further dispatch. Unknown usage stays reserved, not zero.
-- The $80 migration ceiling is shared across normal attempt costs, active/uncertain normal requests and the linked Batch's known spend or conservative outstanding reservation. Resume includes prior attempts. Budget shortfalls are visible and do not trigger extra calls.
-- Normal calls use Standard prices (per million tokens): $2 input, $0.10 cached input, $2.50 reported 30-minute cache writes, and $10 output including reasoning. Batch calls retain their own half-rate pricing. Unspecified writes are priced as ordinary input; usage and billing completeness remain explicit. Cache hits are not assumed by the initial estimate. A 1,000-call run averaging 3,500 uncached input and 1,000 output tokens is about $17 before retries and separately reported writes; the preview is an estimate, not a ceiling.
-- Changes to model, effort, output allowance, rubric, schema or context require a fresh judge ID. The transport-independent grading contract must match before Batch and normal results can be merged. Budget and cache-routing keys do not change the rubric.
+- The $80 judge budget covers normal attempt costs and active or uncertain normal requests. Resume includes prior attempts. Budget shortfalls are visible and do not trigger extra calls.
+- Normal calls use Standard prices (per million tokens): $2 input, $0.10 cached input, $2.50 reported 30-minute cache writes, and $10 output including reasoning. Historical Batch reports retain their recorded prices. Unspecified writes are priced as ordinary input; usage and billing completeness remain explicit. Cache hits are not assumed by the initial estimate. A 1,200-call run averaging 3,500 uncached input and 1,000 output tokens is about $20.40 before retries and separately reported writes; the preview is an estimate, not a ceiling.
+- Changes to model, effort, output allowance, rubric, schema or context require a fresh judge ID. Budget and cache-routing keys do not change the rubric.
 
-Existing Batch status and collection remain available using the original Batch configuration. No polling or follow-on submissions start automatically. The Batch queued-token limit covers all queued inputs for a model; a `token_limit_exceeded` rejection reporting zero executed requests can be collected without recording a model charge. Upload success alone does not establish completed grading. See the official [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses), [rate-limit guidance](https://developers.openai.com/api/docs/guides/rate-limits#error-mitigation) and [pricing](https://developers.openai.com/api/docs/pricing).
+See the official [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses), [rate-limit guidance](https://developers.openai.com/api/docs/guides/rate-limits#error-mitigation) and [pricing](https://developers.openai.com/api/docs/pricing).
 
 ## Results
 

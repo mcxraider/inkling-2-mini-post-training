@@ -60,7 +60,7 @@ pilot:
 # LLM-as-a-judge for SEAT en2sg candidates (make bench-judge ARGS="--run-id ...").
 # The model ID comes from .env (OPENAI_JUDGE_MODEL, e.g. gpt-6.1-sol); the key from OPENAI_API_KEY.
 # The system prompt, schema and prompt_cache_key are byte-identical on every call.
-# Batch scheduling does not guarantee cache hits. Editing the prompt, context or dimensions changes the judge hash: bump
+# Editing the prompt, context or dimensions changes the judge hash: bump
 # prompt_cache_key and use a fresh --judge-id.
 judge:
   model_env: OPENAI_JUDGE_MODEL
@@ -68,11 +68,11 @@ judge:
   base_url_env: OPENAI_JUDGE_BASE_URL  # optional; unset means api.openai.com
   execution: sync
   reasoning_effort: low
-  prompt_cache_key: singlish-judge-v7-sync-low-8192
+  prompt_cache_key: singlish-judge-v8-sync-low-8192
   max_output_tokens: 8192
   concurrency: 8
   budget_usd: 80
-  # Standard USD per million tokens; Batch applies 0.5x to all categories.
+  # Standard USD per million tokens.
   pricing_date: "2026-12-04"
   input_cost: 2.00
   cached_input_cost: 0.10

@@ -1688,8 +1688,8 @@ def validate_judge_config(cfg: dict) -> dict | None:
     raw = cfg.get("judge")
     if raw is None:
         return None
-    if raw.get("execution", "sync") not in {"sync", "batch"}:
-        raise ValueError("judge.execution must be sync or batch.")
+    if raw.get("execution", "sync") != "sync":
+        raise ValueError("Only normal API grading is supported; judge.execution must be sync.")
     if raw.get("reasoning_effort") not in {"low", "medium", "high", "xhigh", "max"}:
         raise ValueError("Unsupported judge.reasoning_effort.")
     for name in JUDGE_COST_FIELDS:
@@ -2170,14 +2170,6 @@ def project_judge_cost(pending: list[JudgeJob], history: Iterable[dict], setting
 
 def run_judge(args, cfg: dict, *, client=None, sleep=asyncio.sleep) -> dict:
     settings = judge_settings(cfg)
-    settings = replace(settings, execution=getattr(args, "execution", None) or settings.execution)
-    if settings.execution == "batch":
-        if getattr(args, "reuse_batch_id", None):
-            raise ValueError("--reuse-batch-id applies to normal API execution only.")
-        from singlish.eval.batch_judge import run_batch_judge
-        return run_batch_judge(args, cfg, settings, client=client)
-    if getattr(args, "batch_action", None):
-        raise ValueError("--batch-action requires Batch execution.")
     from singlish.eval.sync_judge import run_sync_judge
     return run_sync_judge(args, cfg, settings, client=client, sleep=sleep)
 
@@ -2913,10 +2905,6 @@ def build_parser() -> argparse.ArgumentParser:
     judge.add_argument("--retry-failed", action="store_true", help="Also re-run invalid and truncated judgments")
     judge.add_argument("--budget-usd", type=float, help="Override judge.budget_usd for this invocation")
     judge.add_argument("--concurrency", type=int)
-    judge.add_argument("--reuse-batch-id", action="append", help="Reserve exact Batch candidates and merge their collected grades; frozen on first normal run")
-    judge.add_argument("--execution", choices=("batch", "sync"), help="Override judge.execution; no automatic fallback")
-    judge.add_argument("--batch-action", choices=("submit", "status", "collect", "cancel"),
-                       help="Batch lifecycle action (default: submit); commands return without polling")
     for name in ("score", "report"):
         p = sub.add_parser(name, help="Score responses offline" if name == "score" else "Render figures and report.md")
         common(p)
