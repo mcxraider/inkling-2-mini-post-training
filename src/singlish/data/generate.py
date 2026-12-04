@@ -322,12 +322,18 @@ class SourceRegistry:
             return self.owners.setdefault(self.key(text), job_id) == job_id
 
 
+# Pools whose answer replies to the user. Translate and compose pools render a message,
+# which can legitimately be a question (a tag question, a clarification request).
+REPLY_KINDS = {"chat", "advise", "explain"}
+QUESTION = re.compile(r"[?？]")
+
+
 def clarify_only(text, source):
     """A reply that only asks a question back, when the user's own text asked none."""
     text = text.strip()
-    if not text.endswith("?") or (source and "?" in source):
+    if not text.endswith(("?", "？")) or (source and QUESTION.search(source)):
         return False
-    statements = re.sub(r"[^.!?\n]*\?", "", text)
+    statements = re.sub(r"[^.!?。！？\n]*[?？]", "", text)
     return len(statements.strip()) < 120
 
 
@@ -346,7 +352,7 @@ def check_answer(job, answer, meta, source=None):
             r"(?im)^\s*(?:\*\*)?singlish\s*:", content
         ):
             raise ValueError("Missing Formal English or Singlish section.")
-    if clarify_only(content, source):
+    if meta["kind"] in REPLY_KINDS and clarify_only(content, source):
         raise ValueError("Reply only asks a question back instead of answering.")
     feature = primary_feature(job)
     if feature is None or meta["feature_in"] == "none":

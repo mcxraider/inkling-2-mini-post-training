@@ -18,7 +18,7 @@ from singlish.data.grid import (
 )
 from singlish.data.kimi import ChatClient, gateway_limiter, retry_after
 from singlish.data.answer_format import ANSWER_FORMAT_VERSION, OUTPUT_BLOCK, strip_output_block
-from singlish.data.generate import answer_json, task_answer
+from singlish.data.generate import answer_json, clarify_only, task_answer
 from singlish.data.prompt_builder import PromptBuilder, primary_feature, required_token
 from singlish.data.shards import candidate_files
 from singlish.utils.run import PROJECT_ROOT
@@ -203,8 +203,29 @@ def test_output_features_and_clarify_only_replies_are_rejected():
     assert status == "rejected" and f'"{token}"' in reason
     status, _, candidate, _ = run_job(job, FakeClient(), BUILDER, "t", author=fake_author())
     assert status == "ok" and candidate["feature_realised"] == "pass"
-    status, _, _, reason = run_job(job, answer("Which day do you mean?"), BUILDER, "t", author=fake_author())
+    # Rewrites mirror the user's text, so a closing tag question is legitimate output.
+    tagged = FakeClient(lambda system, user: answer_body(answer_text(system, "Eh, if you reach first help me chope a seat") + " can?"))
+    status, _, candidate, reason = run_job(job, tagged, BUILDER, "t", author=fake_author())
+    assert status == "ok", reason
+    # Replying pools still reject a reply that only asks a question back.
+    reply_job = first("singlish_reply")
+    status, _, _, reason = run_job(reply_job, answer("Which day do you mean?"), BUILDER, "t", author=fake_author())
     assert status == "rejected" and "asks a question back" in reason
+
+
+def test_clarify_only_reads_full_width_question_marks():
+    assert not clarify_only("May I ask what today's homework is?", "请问今天的功课是什么？")
+    assert clarify_only("你是说哪一天？", "我们明天见面。")
+    assert not clarify_only("We meet at the station after work.", "我们明天见面。")
+
+
+def test_compose_pools_may_write_a_question():
+    job = first("side_by_side", where=lambda j: required_token(primary_feature(j)) is not None)
+    token = required_token(primary_feature(job))
+    text = f"Formal English: Could you clarify where at the station we should meet?\nSinglish: Eh {token}, where we meet ah?"
+    question = FakeClient(lambda system, user: answer_body(text))
+    status, _, _, reason = run_job(job, question, BUILDER, "t")
+    assert not (reason or "").startswith("Reply only asks"), reason
 
 
 def test_truncated_or_unreasoned_answers_are_rejected():
