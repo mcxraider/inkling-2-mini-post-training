@@ -19,7 +19,7 @@ from singlish.data.decontaminate import BenchmarkScreen, E5Encoder, load_benchma
 from singlish.utils.io import read_jsonl
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG = ROOT / "configs/data/external_v1.yaml"
+DEFAULT_CONFIG = ROOT / "configs/data/external_v4.yaml"
 SMOKE_ROWS = 10
 SMOKE_SCAN_LIMIT = 1000
 SCAN_BUFFER = 256

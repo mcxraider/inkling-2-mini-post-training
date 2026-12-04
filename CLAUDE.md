@@ -1,5 +1,7 @@
 # Repository instructions
 
+No writing of comments here in this repository for any of the code edits. docs are okay
+
 ## Scope and orientation
 
 This repository develops Singlish generation and comprehension through base-model evaluation, supervised fine-tuning (SFT), and direct preference optimization (DPO).
@@ -9,13 +11,13 @@ Read `README.md` for the workflow and the relevant YAML in `configs/` before cha
 ## Where changes belong
 
 - Put reusable logic in `src/singlish/`; keep the numbered `scripts/` as thin entry points. External-source ingestion lives in `src/data/pull_external.py`.
-- Keep experiment settings in `configs/`, prompt text in `prompts/`, and cloud entry points in `infra/modal/`. Offline replay (`make replay-check`, `replay-*`) is documented in `docs/modal_replay.md`; its inference settings live in `configs/serve/vllm_replay.yaml`.
+- Keep experiment settings in `configs/`, prompt text in `prompts/`, and cloud entry points in `infra/modal/`. Offline replay (`make replay-check`, `replay-*`) is documented in `docs/modal_replay.md`; its inference settings live in `configs/serve/vllm_replay.yaml`. Offline checkpoint eval (`make eval-ext-*`, `infra/modal/eval.py`) is documented in `docs/modal_eval.md`; its data settings live in `configs/eval/external_eval_v2.yaml` (v1 is kept for its existing release) and its inference settings in `configs/serve/vllm_eval.yaml`. The API benchmark (`make bench-*`, `src/singlish/eval/multilingual_bench.py`) is configured in `configs/eval/multilingual_bench.yaml`, with the SEAT judge in `src/singlish/eval/sync_judge.py` and `batch_judge.py` (`make bench-judge`); eval prompts and the judge rubric live in `prompts/eval/`.
 - Read `prompts/style_guide.md` before changing Singlish prompts, linguistic checks, or quality criteria. Read the relevant prompt pools and `src/singlish/data/prompt_builder.py` before changing distillation behavior.
-- Keep exploration in `notebooks/` and final write-ups in `reports/`. Store generated datasets under ignored `data/` and run artifacts under ignored `outputs/`.
+- Keep exploration in `notebooks/` and final write-ups in `reports/`. Store generated datasets under ignored `data/` and run artifacts under ignored `outputs/`. The only tracked data are generated candidate shards (`data/generated/**/candidates/part-*.jsonl` and `index.json`).
 
 ## Local commands and validation
 
-Use `uv` with the committed lockfile. Run commands with `uv run --locked --isolated` to avoid creating a repository-local `.venv`. The project supports Python 3.11+, while the external and pipeline dependency groups require Python 3.12.
+Use `uv` with the committed lockfile. Run commands with `uv run --locked --isolated` to avoid creating a repository-local `.venv`. The project supports Python 3.11+, while the external, pipeline, and bench dependency groups require Python 3.12.
 
 ```sh
 make test
@@ -36,8 +38,9 @@ Treat `--check` as configuration validation only: it does not establish source a
 ## Data and experiment invariants
 
 - Preserve previous run artifacts and immutable dataset releases. Use fresh run IDs or dataset versions when prompts, sources, generation logic, or accepted content change. Resume only with matching inputs and identities.
-- Preserve pinned source revisions, seeds, resolved configuration, provenance, counts, and checksums so runs remain reproducible. Publish completed selections atomically; quota shortfalls must remain visible. Generated candidates are sharded under `candidates/` with a checksummed `index.json`; verify shard checksums on read. New mixes use `configs/data/mix_v3.yaml`; keep earlier mix configs for their existing releases.
+- Preserve pinned source revisions, seeds, resolved configuration, provenance, counts, and checksums so runs remain reproducible. Publish completed selections atomically; quota shortfalls must remain visible. Generated candidates are sharded under `candidates/` with a checksummed `index.json`; verify shard checksums on read. New mixes use `configs/data/mix_v4.yaml` (pulls use `configs/data/external_v4.yaml`, replay uses `gen_replay_v4.yaml`); keep earlier mix configs for their existing releases.
 - Iterate on benchmark `dev` splits and reserve `test` splits for held-out evaluation. Screen training inputs against both splits in both benchmark families. Benchmark references must match `data/benchmarks/CHECKSUMS`, with paths relative to the benchmark root.
+- `data/benchmarks/external_eval_v2/{dev,test}/` (built by `make eval-ext-set`; the earlier `external_eval/` v1 set stays readable) is the single source of truth for both the API benchmark and the offline vLLM eval. It is built once locally and is immutable. Changing a sampling field or prompt template requires a new `eval_set_root` and `release`. Modal receives a byte-identical upload and never downloads or re-samples datasets.
 - Keep related source, contrast, and semantic groups in the same train/validation split. Requested features are planning metadata; observed feature realization determines coverage.
 - Validate chat/tool records through `src/singlish/data/schema.py` and preserve native tokenizer rendering, task reasoning, and assistant-only loss masking. Surface oversized examples rather than silently truncating them.
 - Train on the distillation response, retaining author output only as audit metadata. Exclude teacher briefs and verification references from training exports. Preserve tool fixtures as verification metadata; replay must not execute live tools.

@@ -33,7 +33,7 @@ generate-replay:
 	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/02_generate_sft.py --config configs/data/gen_replay.yaml $(ARGS)
 
 build-mix:
-	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/03_build_mix.py --config configs/data/mix_v3.yaml $(ARGS)
+	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/03_build_mix.py --config configs/data/mix_v4.yaml $(ARGS)
 
 train-sft-pilot:
 	$(RUN) python scripts/04_train_sft.py --config configs/train/sft_pilot.yaml $(ARGS)
@@ -56,6 +56,24 @@ judge-pairs:
 train-dpo:
 	$(RUN) python scripts/08_train_dpo.py --config configs/train/dpo_v1.yaml $(ARGS)
 
+# API benchmark (SEAT chrF++ + Global-MMLU zh/ms): settings live in configs/eval/multilingual_bench.yaml.
+BENCH = $(RUN) --python 3.12 --group bench python -m singlish.eval.multilingual_bench
+.PHONY: bench-check bench-prepare bench-pilot bench-infer bench-judge bench-score bench-report
+bench-check:
+	$(BENCH) check $(ARGS)
+bench-prepare:
+	$(BENCH) prepare $(ARGS)
+bench-pilot:
+	$(BENCH) pilot $(ARGS)
+bench-infer:
+	$(BENCH) infer $(ARGS)
+bench-judge:
+	$(BENCH) judge $(ARGS)
+bench-score:
+	$(BENCH) score $(ARGS)
+bench-report:
+	$(BENCH) report $(ARGS)
+
 # Offline replay: all inference settings live in configs/serve/vllm_replay.yaml.
 MODAL_REPLAY = $(RUN) --python 3.12 --group modal python -m modal run infra/modal/replay.py
 .PHONY: replay-check replay-upload-benchmarks replay-prepare replay-generate replay-all replay-fetch replay-release-lease
@@ -73,3 +91,31 @@ replay-fetch:
 	$(MODAL_REPLAY) --stage fetch $(ARGS)
 replay-release-lease:
 	$(MODAL_REPLAY) --stage release-lease $(ARGS)
+
+# Offline vLLM external eval (SEAT en->Singlish chrF++, Global-MMLU zh/ms accuracy).
+# Source of truth: data/benchmarks/external_eval_v2/ (eval-ext-set builds it; prepare/all upload it first).
+# Data: configs/eval/external_eval_v2.yaml; inference: configs/serve/vllm_eval.yaml (or INKLING_VLLM_CONFIG).
+MODAL_EVAL = $(RUN) --python 3.12 --group modal python -m modal run infra/modal/eval.py
+.PHONY: eval-ext-check eval-ext-set eval-ext-upload eval-ext-prepare eval-ext-generate eval-ext-all eval-ext-fetch eval-ext-score eval-ext-release-lease
+eval-ext-check:
+	$(RUN) --python 3.12 --group pipeline python -m singlish.data.eval_prepare $(ARGS)
+eval-ext-set:
+	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python -m singlish.data.eval_prepare --build-eval-set $(ARGS)
+eval-ext-upload:
+	$(MODAL_EVAL) --stage upload $(ARGS)
+eval-ext-prepare:
+	$(MODAL_EVAL) --stage prepare $(ARGS)
+eval-ext-generate:
+	$(MODAL_EVAL) --stage generate $(ARGS)
+eval-ext-all:
+	$(MODAL_EVAL) --stage all $(ARGS)
+eval-ext-fetch:
+	$(MODAL_EVAL) --stage fetch $(ARGS)
+eval-ext-score:
+	$(RUN) --python 3.12 --group pipeline python -m singlish.eval.metrics $(ARGS)
+eval-ext-release-lease:
+	$(MODAL_EVAL) --stage release-lease $(ARGS)
+
+.PHONY: eval-ext-screening
+eval-ext-screening:
+	$(RUN) --python 3.12 --group pipeline python -m singlish.data.eval_prepare --publish-screening $(ARGS)

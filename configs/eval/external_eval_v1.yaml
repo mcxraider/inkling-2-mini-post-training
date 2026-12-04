@@ -1,0 +1,36 @@
+# Offline vLLM eval: SEAT English->Singlish (chrF++) and Global-MMLU zh/ms (accuracy).
+# Prep: src/singlish/data/eval_prepare.py. Streaming: src/singlish/serve/offline_replay.py (unchanged).
+# Source of truth: data/benchmarks/external_eval/{singlish,mandarin,malay}/ (samples, rendered prompts,
+# manifests), built locally once (make eval-ext-set) and uploaded to Modal (make eval-ext-upload).
+# The set is immutable: changing a dataset field or prompt template needs a new eval_set_root and release.
+# The API benchmark (configs/eval/multilingual_bench.yaml) reads this same set, prompts and efforts.
+experiment: external_eval
+release: v1
+seed: 42
+# Relative to the data root (local `data/`, or the Modal artifact volume).
+eval_set_root: benchmarks/external_eval
+spike_per_dataset: 5
+
+datasets:
+  seat:
+    dataset_id: kumarsujit474/singlish-english-aligned-translation-seat
+    revision: 302667e3ecc97558996a07f386de166293f0f30f
+    filename: SEAT_Dataset.csv
+    direction: en2sg
+    n_samples: 600
+    # Stratified by English character-length quantile bins (SEAT has no category column).
+    length_bins: 5
+    prompt: prompts/eval/seat_en2sg.jinja
+    reasoning_effort: none
+  global_mmlu:
+    dataset_id: CohereLabs/Global-MMLU
+    revision: 0e619dbeb34206cd48705a1a0ea7fb21cae09993
+    split: test
+    file_pattern: "{code}/{split}-00000-of-00001.parquet"
+    languages:
+      zh: prompts/eval/global_mmlu_zh.jinja
+      ms: prompts/eval/global_mmlu_ms.jinja
+    n_samples: 250
+    # Proportional (largest-remainder) allocation over the aligned pool; same IDs in every language.
+    stratify_by: subject_category
+    reasoning_effort: low

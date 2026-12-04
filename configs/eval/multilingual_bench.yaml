@@ -1,0 +1,87 @@
+# API benchmark: SEAT English->Singlish (chrF++) and Global-MMLU zh/ms (accuracy).
+# Run: make bench-prepare (verify) | bench-pilot | bench-infer | bench-judge | bench-score | bench-report
+# Changing models, generation, or the eval set needs a fresh --run-id.
+experiment: multilingual_bench
+seed: 42
+output_root: outputs/multilingual_bench
+
+# Single source of truth: the published external eval set (make eval-ext-set), shared with the
+# offline vLLM checkpoint evals. Samples, frozen prompts and per-dataset reasoning effort
+# (SEAT none, Global-MMLU low) all come from it and are verified against its manifest.
+eval_set:
+  config: configs/eval/external_eval_v2.yaml
+  data_root: data
+  split: dev
+
+generation:
+  temperature: 0
+  max_tokens: 2048
+
+concurrency: 10
+timeout_s: 180
+progress_every: 50
+
+retry:
+  max_attempts: 6
+  base_delay_s: 2
+  max_delay_s: 60
+
+# Spend caps in USD. Reported router cost is authoritative; the price table is the fallback.
+budget:
+  total_usd: 25
+  per_model_usd:
+    inkling_2_mini: 5
+    kimi_k3: 20
+
+# Prices are USD per million tokens (HF router /v1/models listing, 2026-12-04).
+# A self-hosted checkpoint can be added with its own base_url/api_key_env and zero cost.
+models:
+  inkling_2_mini:
+    model_id: thinkingmachines/Inkling-2-Mini:deepinfra
+    base_url: https://router.huggingface.co/v1
+    api_key_env: HF_TOKEN
+    input_cost: 0.075
+    output_cost: 0.30
+    extra_body: {}
+  # Kimi runs through the SFT generator's gateway client (src/singlish/data/kimi.py). Its URL,
+  # key and model ID come from .env (KIMI_BASE_URL / KIMI_API_KEY / KIMI_MODEL; AI_PLATFORM_*
+  # take precedence), never from this file. That client owns retries and rate limiting and
+  # sends no temperature (provider default) with zero frequency/presence penalties.
+  # Costs are Kimi K3 list prices, used only as a budget estimate: the gateway reports no cost.
+  kimi_k3:
+    backend: kimi_gateway
+    requests_per_minute: 60
+    input_cost: 3.00
+    output_cost: 15.00
+
+pilot:
+  limit_per_variant: 20
+
+# LLM-as-a-judge for SEAT en2sg candidates (make bench-judge ARGS="--run-id ...").
+# The model ID comes from .env (OPENAI_JUDGE_MODEL, e.g. gpt-6.1-sol); the key from OPENAI_API_KEY.
+# The system prompt, schema and prompt_cache_key are byte-identical on every call.
+# Batch scheduling does not guarantee cache hits. Editing the prompt, context or dimensions changes the judge hash: bump
+# prompt_cache_key and use a fresh --judge-id.
+judge:
+  model_env: OPENAI_JUDGE_MODEL
+  api_key_env: OPENAI_API_KEY
+  base_url_env: OPENAI_JUDGE_BASE_URL  # optional; unset means api.openai.com
+  execution: sync
+  reasoning_effort: low
+  prompt_cache_key: singlish-judge-v7-sync-low-8192
+  max_output_tokens: 8192
+  concurrency: 8
+  budget_usd: 80
+  # Standard USD per million tokens; Batch applies 0.5x to all categories.
+  pricing_date: "2026-12-04"
+  input_cost: 2.00
+  cached_input_cost: 0.10
+  cache_write_cost: 2.50
+  output_cost: 10.00
+  variants: [en2sg]
+  context: Informal everyday conversation between Singaporean friends.
+  dimensions: [meaning_fidelity, naturalness, register, fluency, offensive_caricature]
+  prompts:
+    system: prompts/eval/singlish_judge_system.md
+    user: prompts/eval/singlish_judge_user.jinja
+

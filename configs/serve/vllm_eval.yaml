@@ -1,0 +1,47 @@
+# Offline vLLM settings for the external eval (configs/eval/external_eval_v1.yaml).
+# Point model.name_or_path at the checkpoint under test; keep one file per checkpoint
+# (select with INKLING_VLLM_CONFIG) so base and fine-tuned runs share the same eval set.
+model:
+  source: huggingface
+  name_or_path: thinkingmachines/Inkling-2-Mini
+  revision: null
+  tokenizer_name_or_path: null
+  tokenizer_revision: null
+  volume_name: null
+execution:
+  num_workers: 2
+  gpu_type: H100
+  cpu: 16
+  memory_mib: 65536
+engine:
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.93
+  max_model_len: 8192
+  max_num_seqs: 256
+  max_num_batched_tokens: 16384
+  enable_prefix_caching: true
+  enable_chunked_prefill: true
+  enforce_eager: false
+  disable_log_stats: false
+  # Fine-tuned checkpoints may lack DSpark support; speculation does not change greedy outputs.
+  speculative_config: null
+sampling:
+  # Deterministic decoding.
+  temperature: 0
+  top_p: 1
+  # Low-effort reasoning on Global-MMLU needs headroom; truncated outputs are scored as wrong.
+  max_tokens: 4096
+  n: 1
+  logprobs: null
+  prompt_logprobs: null
+parsing:
+  reasoning_parser: inkling
+  tool_parser: inkling
+runtime:
+  seed: 42
+  startup_timeout_seconds: 1200
+  container_startup_timeout_seconds: 1200
+  job_timeout_seconds: 21600
+  checkpoint_every_requests: 10
+  checkpoint_every_seconds: 60
+image: vllm/vllm-openai@sha256:4d062f862c8e905f99e5a0927d2833d042982e39e0ae2287b50e2500d0532cca

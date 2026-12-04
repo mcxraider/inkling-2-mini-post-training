@@ -1,0 +1,185 @@
+# Fresh screening contract; original default pull quotas retained.
+release: v4
+seed: 42
+embedding:
+  repo: intfloat/multilingual-e5-small
+  revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+  threshold: 0.9
+benchmark_splits:
+- singlish/sg_gen/dev
+- singlish/sg_gen/test
+- singlish/sg_comp/dev
+- singlish/sg_comp/test
+- singlish/minimal_pairs/dev
+- singlish/minimal_pairs/test
+- singlish/mcq/dev
+- singlish/mcq/test
+- singlish/register_leakage/dev
+- singlish/register_leakage/test
+- regression/ifeval/test
+- regression/gsm8k/test
+- regression/math_500/test
+- regression/bfcl/test
+- regression/flores_200/test
+- regression/xstest/test
+- regression/rabakbench/test
+- eval/v2/seat/dev
+- eval/v2/seat/test
+- eval/v2/global_mmlu/dev
+- eval/v2/global_mmlu/test
+- eval/v2/exposed
+- eval/v2/seat/full
+sources:
+  tulu3_mixture:
+    repo: allenai/tulu-3-sft-mixture
+    revision: b14afda60f1bbebe55d5d2fa1e4df5042f97f8be
+    config: default
+    split: train
+    files: data/train-*.parquet
+    columns:
+    - id
+    - source
+    - messages
+    quotas:
+      general: 900
+    license: ODC-BY-1.0 with upstream subset terms
+    subsets:
+      ai2-adapt-dev/oasst1_converted: Apache-2.0
+      ai2-adapt-dev/flan_v2_converted: https://huggingface.co/datasets/ai2-adapt-dev/flan_v2_converted
+      ai2-adapt-dev/tulu_v3.9_sciriff_10k: https://huggingface.co/datasets/allenai/SciRIFF#license
+  tulu3_if:
+    repo: allenai/tulu-3-sft-personas-instruction-following
+    revision: fe0c7d350c9b4542b8d829a6f1daa1c259f0ba0e
+    config: default
+    split: train
+    files: data/train-*.parquet
+    columns:
+    - id
+    - prompt
+    - constraints
+    optional_columns:
+    - constraint_parameters
+    - constraint_args
+    - kwargs
+    quotas:
+      format: 150
+      length: 150
+      keyword: 150
+    constraint_families:
+      format:
+      - format
+      - detectable_format
+      length:
+      - length constraints
+      - length_constraints
+      keyword:
+      - keywords
+    license: ODC-BY-1.0
+  numinamath:
+    repo: project-numina/NuminaMath-CoT
+    revision: 9d8d210c9f6a36c8f3cd84045668c9b7800ef517
+    config: default
+    split: train
+    files: data/train-*.parquet
+    columns:
+    - source
+    - problem
+    - solution
+    quotas:
+      school: 450
+      competition: 225
+    strata:
+      school:
+      - cn_k12
+      - synthetic_math
+      competition:
+      - amc_aime
+      - olympiads
+    excluded_sources:
+    - gsm8k
+    - math
+    license: Apache-2.0
+  xlam:
+    repo: Salesforce/xlam-function-calling-60k
+    revision: 26d14ebfe18b1f7b524bd39b404b50af5dc97866
+    config: dataset
+    split: train
+    files: xlam_function_calling_60k.json
+    gated: true
+    quotas:
+      single_turn: 375
+    license: CC-BY-4.0
+    attribution: Salesforce AI Research, APIGen
+  hermes_fc:
+    repo: NousResearch/hermes-function-calling-v1
+    revision: dae3e1d28cfbcf4b915c04ea1e072030529b4bda
+    config: glaive_func_calling
+    split: train
+    files: glaive-function-calling-5k.json
+    minimum_results: 2
+    quotas:
+      multi_step: 300
+    license: Apache-2.0
+    attribution: Nous Research and Glaive AI
+  ultrachat:
+    repo: HuggingFaceH4/ultrachat_200k
+    revision: 8049631c405ae6576f93f445c6b8166f76f5505a
+    config: default
+    split: train_sft
+    files: data/train_sft-*.parquet
+    columns:
+    - prompt_id
+    - messages
+    user_turn_range:
+    - 3
+    - 4
+    quotas:
+      multi_turn: 300
+    license: MIT
+  wikipedia_en:
+    repo: wikimedia/wikipedia
+    revision: b04c8d1ceb2f5cd4588862100d08de323dccfbaa
+    config: 20231101.en
+    split: train
+    files: 20231101.en/train-*.parquet
+    columns:
+    - id
+    - url
+    - title
+    - text
+    sentence_word_range:
+    - 8
+    - 40
+    quotas:
+      sentence: 1300
+    license: CC-BY-SA-3.0 / GFDL
+  wildguardmix:
+    repo: allenai/wildguardmix
+    revision: d29c47f41c8b51348b5c8e8c81c039b3132b66d1
+    config: wildguardtrain
+    split: train
+    files: train/wildguard_train.parquet
+    columns:
+    - prompt
+    - prompt_harm_label
+    - subcategory
+    gated: true
+    quotas:
+      english: 130
+      singlish_input: 65
+    license: ODC-BY-1.0
+  coconot:
+    repo: allenai/coconot
+    revision: 2cbe16aabf9069f17e48c8daad8aeabc29469eb7
+    config: pref
+    split: train
+    files: pref/train-*.parquet
+    columns:
+    - id
+    - prompt
+    - category
+    - subcategory
+    category: Requests with safety concerns
+    quotas:
+      helpful: 65
+    license: ODC-BY with Ai2 ImpACT-LR terms

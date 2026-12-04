@@ -31,9 +31,21 @@ pipeline = [
     "transformers>=5,<6",
 ]
 
+bench = [
+    "huggingface-hub>=1,<2",
+    "matplotlib>=3.9,<4",
+    "openai>=2,<3",
+    "pandas>=2.2,<4",
+    "pyarrow>=18",
+    "python-dotenv>=1,<2",
+    "sacrebleu>=2.4,<3",
+    "seaborn>=0.13,<0.14",
+]
+
 [tool.uv.dependency-groups]
 external = { requires-python = "==3.12.*" }
 pipeline = { requires-python = "==3.12.*" }
+bench = { requires-python = "==3.12.*" }
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]
