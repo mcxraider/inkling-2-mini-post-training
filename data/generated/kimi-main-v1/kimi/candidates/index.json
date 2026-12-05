@@ -1,0 +1,76 @@
+{
+  "shard_size": 1000,
+  "records": 13006,
+  "shards": [
+    {
+      "path": "part-00000.jsonl",
+      "records": 1000,
+      "sha256": "bf08ad1ff49f9d7264e7cc3db33ae7aee2ed287d0267d104695affe620a815d7"
+    },
+    {
+      "path": "part-00001.jsonl",
+      "records": 1000,
+      "sha256": "c915e884a79f1a41ec3e00f618e86e82a201f88b2edac07160080d48f19ae777"
+    },
+    {
+      "path": "part-00002.jsonl",
+      "records": 1000,
+      "sha256": "1cac0ca95bec4f20772b5442d62562a2e12c96304fdb1f37aa8fe743c718a021"
+    },
+    {
+      "path": "part-00003.jsonl",
+      "records": 1000,
+      "sha256": "e831bdf7b90e0ef12e5a4bcf70d2f83b374813500838bd334f1c61416f84f49f"
+    },
+    {
+      "path": "part-00004.jsonl",
+      "records": 1000,
+      "sha256": "11807294590a83fa6a595c00e508a8668768b17803a68630044c87ef57278040"
+    },
+    {
+      "path": "part-00005.jsonl",
+      "records": 1000,
+      "sha256": "a5f4233603178f128330d126ddca71d95ff742bc13c82e69f42575b0e04e703a"
+    },
+    {
+      "path": "part-00006.jsonl",
+      "records": 1000,
+      "sha256": "26cce6dedd9f435acf54eacdabdd525cb077b22ff713994f495364330bdcd711"
+    },
+    {
+      "path": "part-00007.jsonl",
+      "records": 1000,
+      "sha256": "1be7b6034b299e51d49d47a7162333fcafdd4e07e06c5785fb5ba29259c94ad1"
+    },
+    {
+      "path": "part-00008.jsonl",
+      "records": 1000,
+      "sha256": "44493eee7f8c898a6da9662fbf7a6fd2eb8f62675f969e541530b8f67c1f01b8"
+    },
+    {
+      "path": "part-00009.jsonl",
+      "records": 1000,
+      "sha256": "9bacb69079c44a93e03f465b3dab4349918fc76845008534043deb2940e9dd68"
+    },
+    {
+      "path": "part-00010.jsonl",
+      "records": 1000,
+      "sha256": "9a7ad96b3657fc88063328a7c38b428ca511431f8918f664cb6c31c8209b1e88"
+    },
+    {
+      "path": "part-00011.jsonl",
+      "records": 1000,
+      "sha256": "702d8e7482ddacdb9ee33c6275e66d24a516b83cceb4ff2c950c366f69307fb8"
+    },
+    {
+      "path": "part-00012.jsonl",
+      "records": 1000,
+      "sha256": "b82cfccb201b95fbfc2181047b42d7e6dbc18d411ad8e5e746a715af0feb2983"
+    },
+    {
+      "path": "part-00013.jsonl",
+      "records": 6,
+      "sha256": "c7dfad951cec03f0d8e61539769572c8da7f3ccd8ab884dcf0ce83d2eb2c49cc"
+    }
+  ]
+}
