@@ -1,0 +1,55 @@
+{
+  "status": "editorial_review_complete_not_published_eval_release",
+  "records": 600,
+  "counts": {
+    "kept": 398,
+    "human_resolved": 73,
+    "prior_confident_fix": 110,
+    "replacement": 19
+  },
+  "unresolved": 0,
+  "source_dataset": "kumarsujit474/singlish-english-aligned-translation-seat",
+  "source_revision": "302667e3ecc97558996a07f386de166293f0f30f",
+  "source_sha256": "8720ef732f880c3e2af0c64f72c9f1a96140f9a667cab499d7338e265f1bb96b",
+  "original_samples_sha256": "e9e1442cd5b44a603e177a3cd14797a4aa7d8a1907dde37dc8a9cd226955cb80",
+  "human_labels_sha256": "153dca0f007933535892579406be1a4c6db9fcf817d5809aec244a4fe2889e6f",
+  "line8_clarification": {
+    "line": 8,
+    "question": "Should the final pair include we gg already?",
+    "user_answer": "Include “we gg already” in both English and Singlish",
+    "source_text": "If Sunday cannot trampoline park then we gg already",
+    "reference": "If Sunday cannot trampoline park then we gg already"
+  },
+  "files": {
+    "samples.corrected.jsonl": "2b582d608e847ce1d756bed39c3354ba14f504ba62998e25726a115cabc739b4",
+    "prompts.corrected.jsonl": "d9cce0210f76b57f85c8679ffe3d8de1d2972ee6ebf5562718b144a740f725cd",
+    "review.applied.jsonl": "322de1cc20af94746169c2bc517f48c1f04b821a815e940a7a46ed54bf813152",
+    "human_labels.applied.jsonl": "39c8f9533f20cc1d2bfeb08b5c2431ae2c08dbd49f1ee991829e126e42e0320d",
+    "replacements.final.jsonl": "0b4f9d26fdcf44745be65d47e40698974bc1f9a24db2ce616b124e00d872421b",
+    "replacements.final.grades.jsonl": "ae0b128a6d6fb0c70a1db0a9685d484d22fce7b4bc81b43965698183026a2745"
+  },
+  "replacement_selection": "Purposive editorial selection of unused clear source pairs; same frozen length bin as each deleted row. This is not a new random sample.",
+  "length_bin_edges": [
+    19,
+    27,
+    40,
+    59
+  ],
+  "original_length_bins": {
+    "0": 108,
+    "1": 124,
+    "2": 124,
+    "3": 121,
+    "4": 123
+  },
+  "final_length_bins": {
+    "0": 101,
+    "1": 118,
+    "2": 124,
+    "3": 130,
+    "4": 127
+  },
+  "grading_scope": "73 human-resolved pairs and 19 replacements; 110 prior confident fixes and 398 keep decisions carried forward, not newly numerically graded. All 19 initial replacements reviewed independently by three subagents; final variants reviewed by parent plus subagent. Scores are editorial judgments, not live provider judge results.",
+  "published_original_unchanged": true,
+  "new_exact_or_casefold_source_duplicates": 0
+}

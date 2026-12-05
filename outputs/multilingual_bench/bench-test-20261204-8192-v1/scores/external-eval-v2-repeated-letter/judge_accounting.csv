@@ -1,0 +1,11 @@
+judge_id,variant,model,scope,execution,attempts,estimated_spend_usd,unknown_billing_attempts,unrecorded_retry_attempts,estimate_complete,reserved_usd,standard_equivalent_usd,standard_estimate_complete
+singlish-judge-v7-sync-low-8192,,,cumulative_attempts,combined,1200,3.41711425,0,0,True,0.0,3.7352375,True
+singlish-judge-v7-sync-low-8192,,,cumulative_attempts_by_execution,sync,1000,3.098991,0,0,True,,3.098991,True
+singlish-judge-v7-sync-low-8192,,,cumulative_attempts_by_execution,batch,200,0.31812325,0,0,True,,0.6362465,True
+singlish-judge-v7-sync-low-8192,en2sg,inkling_2_mini,cumulative_attempts,combined,600,1.762236,0,0,True,0.0,1.927361,True
+singlish-judge-v7-sync-low-8192,en2sg,inkling_2_mini,cumulative_attempts_by_execution,sync,500,1.597111,0,0,True,,1.597111,True
+singlish-judge-v7-sync-low-8192,en2sg,inkling_2_mini,cumulative_attempts_by_execution,batch,100,0.165125,0,0,True,,0.33025,True
+singlish-judge-v7-sync-low-8192,en2sg,kimi_k3,cumulative_attempts,combined,600,1.65487825,0,0,True,0.0,1.8078765,True
+singlish-judge-v7-sync-low-8192,en2sg,kimi_k3,cumulative_attempts_by_execution,sync,500,1.50188,0,0,True,,1.50188,True
+singlish-judge-v7-sync-low-8192,en2sg,kimi_k3,cumulative_attempts_by_execution,batch,100,0.15299825,0,0,True,,0.3059965,True
+singlish-judge-v7-sync-low-8192,en2sg,,latest_current_judgments,,1200,3.41711425,0,0,True,,3.7352375,True

@@ -1,0 +1,176 @@
+[
+  {
+    "at": "2026-12-04T04:59:37.565636+00:00",
+    "action": "clarify_only-accept",
+    "job_ids": [
+      "kimi-pilot-01-pilot-00334",
+      "kimi-pilot-01-pilot-00356",
+      "kimi-pilot-01-pilot-00653",
+      "kimi-pilot-01-pilot-00882",
+      "kimi-pilot-01-pilot-01114",
+      "kimi-pilot-01-pilot-01195",
+      "kimi-pilot-01-pilot-01258",
+      "kimi-pilot-01-pilot-01340",
+      "kimi-pilot-01-pilot-01407",
+      "kimi-pilot-01-pilot-01437",
+      "kimi-pilot-01-pilot-01531",
+      "kimi-pilot-01-pilot-01788",
+      "kimi-pilot-01-pilot-01924",
+      "kimi-pilot-01-pilot-02091",
+      "kimi-pilot-01-pilot-02097"
+    ],
+    "results": {
+      "kimi-pilot-01-pilot-00334": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-00356": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-00653": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-00882": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-01114": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-01195": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-01258": {
+        "status": "rejected",
+        "reason": "Reply does not use the requested feature \"can or not\"."
+      },
+      "kimi-pilot-01-pilot-01340": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-01407": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-01437": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-01531": {
+        "status": "rejected",
+        "reason": "Reply does not use the requested feature \"got or not\"."
+      },
+      "kimi-pilot-01-pilot-01788": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-01924": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-02091": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-02097": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    "appended_to": "part-00002.jsonl",
+    "api_attempts": 0,
+    "note": "Rejected by clarify_only, which then applied to translate/compose pools and missed full-width ？. Re-judged with the fixed check; manifest quality_signature predates this code.",
+    "generate_py_sha256": "d40c2c996c4bc17ec446818fe3985c6465a2786c28ccb3b479252df16eab3cf0",
+    "git_head": "5b504c6a9780e8174dd809defc995d06cef770cf"
+  },
+  {
+    "at": "2026-12-04T05:01:45.367510+00:00",
+    "action": "clarify_only-retry",
+    "job_ids": [
+      "kimi-pilot-01-pilot-00021",
+      "kimi-pilot-01-pilot-00069",
+      "kimi-pilot-01-pilot-00634",
+      "kimi-pilot-01-pilot-00776",
+      "kimi-pilot-01-pilot-01224",
+      "kimi-pilot-01-pilot-01258",
+      "kimi-pilot-01-pilot-01428",
+      "kimi-pilot-01-pilot-01531",
+      "kimi-pilot-01-pilot-01574",
+      "kimi-pilot-01-pilot-01578"
+    ],
+    "results": {
+      "kimi-pilot-01-pilot-00021": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-00069": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-00634": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-00776": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-01224": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-01258": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-01428": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-01531": {
+        "status": "rejected",
+        "reason": "Reply does not use the requested feature \"got or not\"."
+      },
+      "kimi-pilot-01-pilot-01574": {
+        "status": "ok",
+        "reason": null
+      },
+      "kimi-pilot-01-pilot-01578": {
+        "status": "ok",
+        "reason": null
+      }
+    },
+    "appended_to": "part-00002.jsonl",
+    "api_attempts": 10,
+    "note": "Rejected by clarify_only, which then applied to translate/compose pools and missed full-width ？. Re-judged with the fixed check; manifest quality_signature predates this code.",
+    "generate_py_sha256": "d40c2c996c4bc17ec446818fe3985c6465a2786c28ccb3b479252df16eab3cf0",
+    "git_head": "5b504c6a9780e8174dd809defc995d06cef770cf"
+  },
+  {
+    "at": "2026-12-04T05:20:08.099794+00:00",
+    "action": "manual-review-removal",
+    "job_ids": [
+      "kimi-pilot-01-pilot-00021",
+      "kimi-pilot-01-pilot-00069",
+      "kimi-pilot-01-pilot-00634",
+      "kimi-pilot-01-pilot-00776",
+      "kimi-pilot-01-pilot-01258",
+      "kimi-pilot-01-pilot-01578"
+    ],
+    "reasons": {
+      "kimi-pilot-01-pilot-00021": "tag 'is it?' turns a promise into doubt",
+      "kimi-pilot-01-pilot-00069": "'can or not?' bolted onto reported speech",
+      "kimi-pilot-01-pilot-00634": "'is it?' misused; changes a plan into doubt",
+      "kimi-pilot-01-pilot-00776": "'can or not?' asks permission for a refusal",
+      "kimi-pilot-01-pilot-01258": "'can update me can or not' doubles 'can' (ungrammatical)",
+      "kimi-pilot-01-pilot-01578": "'is it?' misused; changes an offer into doubt"
+    },
+    "removed_from": "part-00002.jsonl",
+    "api_attempts": 0,
+    "git_head": "5b504c6a9780e8174dd809defc995d06cef770cf"
+  }
+]

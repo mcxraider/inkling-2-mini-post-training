@@ -1,0 +1,8 @@
+judge_id,variant,model,scope,execution,attempts,estimated_spend_usd,unknown_billing_attempts,unrecorded_retry_attempts,estimate_complete,reserved_usd,standard_equivalent_usd,standard_estimate_complete
+singlish-sft-holdout-v1-sync-low-8192,,,cumulative_attempts,sync,259,1.0497135,0,0,True,0,1.0497135,True
+singlish-sft-holdout-v1-sync-low-8192,,,cumulative_attempts_by_execution,sync,259,1.0497135,0,0,True,,1.0497135,True
+singlish-sft-holdout-v1-sync-low-8192,en2sg,inkling_2_mini,cumulative_attempts,sync,128,0.535751,0,0,True,0,0.535751,True
+singlish-sft-holdout-v1-sync-low-8192,en2sg,inkling_2_mini,cumulative_attempts_by_execution,sync,128,0.535751,0,0,True,,0.535751,True
+singlish-sft-holdout-v1-sync-low-8192,en2sg,kimi_k3,cumulative_attempts,sync,131,0.5139625,0,0,True,0,0.5139625,True
+singlish-sft-holdout-v1-sync-low-8192,en2sg,kimi_k3,cumulative_attempts_by_execution,sync,131,0.5139625,0,0,True,,0.5139625,True
+singlish-sft-holdout-v1-sync-low-8192,en2sg,,latest_current_judgments,,259,1.0497135,0,0,True,,1.0497135,True

@@ -1,0 +1,50 @@
+{
+  "count": 600,
+  "dataset": "seat_en2sg",
+  "dataset_id": "kumarsujit474/singlish-english-aligned-translation-seat",
+  "files": {
+    "prompts": {
+      "path": "prompts.jsonl",
+      "sha256": "6c4a60fea4db0ba8b35e27cc972f91220cabeb0d0a27adcff3f3352298fee8a6"
+    },
+    "samples": {
+      "path": "samples.jsonl",
+      "sha256": "919ac7a01caabd7dd0bf02cac53dd1162a3cbac5ca69409865bc3d00476c3ed3"
+    }
+  },
+  "folder": "singlish",
+  "language": "singlish",
+  "prompt_template": "prompts/eval/seat_en2sg.jinja",
+  "prompt_template_sha256": "de5080c36ce1e476810f987c02398f852634f203841ee6d7dcf8fe61f9d06aec",
+  "release": "v2",
+  "revision": "302667e3ecc97558996a07f386de166293f0f30f",
+  "sampling": {
+    "duplicate_english_dropped": 8,
+    "length_bin_edges": [
+      19,
+      27,
+      40,
+      59
+    ],
+    "pool": 977,
+    "pool_by_bin": {
+      "0": 174,
+      "1": 201,
+      "2": 203,
+      "3": 198,
+      "4": 201
+    },
+    "rows": 1603,
+    "selected_by_bin": {
+      "0": 107,
+      "1": 123,
+      "2": 125,
+      "3": 122,
+      "4": 123
+    }
+  },
+  "seed": 42,
+  "source_language": "en",
+  "source_sha256": "8720ef732f880c3e2af0c64f72c9f1a96140f9a667cab499d7338e265f1bb96b",
+  "split": "train"
+}

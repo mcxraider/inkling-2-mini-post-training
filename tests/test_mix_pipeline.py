@@ -51,8 +51,6 @@ def fixture_judge(tmp_path, calls):
         if "taxonomy" in payload:
             return {"phenomena": [TAG], "particle_functions": [], "observed_register": "light",
                     "observed_length": "short", "reason": "Fixture feature evidence."}
-        if "a" in payload:
-            return {"verdict": "distinct", "reason": "Different source and target."}
         if "match" in payload:
             return {"verdict": "clear", "reason": "Unrelated reference."}
         return {"verdict": "accept", "scores": {key: 4.5 for key in ("semantic", "naturalness", "linguistic", "pragmatics", "instruction")},
@@ -227,3 +225,108 @@ def test_repeat_audit_disagreement_removes_suspicious_candidate(tmp_path):
     assert report["status"] == "complete"
     assert report["judge_stability"] == {"sampled": 1, "agreements": 0}
     assert report["quality_accepted"] == 21
+
+
+def test_embedding_settings_and_vectors_are_audited_and_invalidate_resume(tmp_path):
+    from singlish.data.similarity import SimilarityDiagnostics
+    config = fixture_config(tmp_path, [row(i) for i in range(22)])
+    config["embedding"] = {"provider": "openai", "contamination_threshold": .90}
+    class Encoder:
+        identity = {"provider": "openai", "model": "text-embedding-3-small", "dimensions": 1536}
+
+        def encode(self, texts):
+            return [[float(i == j) for j in range(len(texts))] for i in range(len(texts))]
+
+        def report(self):
+            return {"identity": self.identity, "vectors": {"fixture-key": {"checksum": "fixture-checksum", "model": "text-embedding-3-small"}},
+                    "usage": {"requests": 1}, "requests": [], "returned_models": ["text-embedding-3-small"]}
+    encoder = Encoder()
+    screen = BenchmarkScreen(["Unrelated frozen reference."])
+    screen.diagnostics = SimilarityDiagnostics()
+    judge = fixture_judge(tmp_path, [])
+    result = build_dataset(config, root=tmp_path, run_id="embedded", judge=judge, screen=screen, tokenizer=Tokenizer(), encoder=encoder)
+    assert result["status"] == "complete"
+    audit = tmp_path / "filtered/embedded"
+    report = json.loads((audit / "embeddings.json").read_text())
+    assert report["vectors"]["fixture-key"]["checksum"] == "fixture-checksum"
+    manifest = json.loads((tmp_path / "processed/v2/manifest.json").read_text())
+    assert manifest["identity"]["embedding"] == encoder.identity
+    assert manifest["embedding"]["vectors_sha256"]
+    assert json.loads((audit / "similarity.json").read_text())["contamination"]["threshold"] == .90
+    config["deduplication"] = {"fuzzy_threshold": .93}
+    with pytest.raises(ValueError, match="new --run-id"):
+        build_dataset(config, root=tmp_path, run_id="embedded", judge=judge, screen=screen, tokenizer=Tokenizer(), encoder=encoder)
+    judge.close()
+
+
+def test_exact_fuzzy_build_audits_without_semantic_calls(tmp_path):
+    rows = [row(i) for i in range(22)]
+    text = " ".join(f"word{i}" for i in range(180))
+    rows[0]["messages"][0]["content"] = text
+    rows[20]["messages"] = deepcopy(rows[0]["messages"])
+    rows[20]["messages"][-1]["content"] += "."
+    rows[21]["messages"] = deepcopy(rows[0]["messages"])
+    rows[21]["source_group_id"] = rows[2]["source_group_id"]
+    rows[21]["split_group_hint"] = "train"
+    config = fixture_config(tmp_path, rows)
+    calls = []
+    judge = fixture_judge(tmp_path, calls)
+    class ForbiddenEncoder:
+        identity = {"fixture": "must-not-encode-for-dedup"}
+
+        def encode(self, texts):
+            pytest.fail("Deduplication attempted semantic retrieval")
+    report = build_dataset(config, root=tmp_path, run_id="lexical", judge=judge,
+                           screen=BenchmarkScreen(["Unrelated frozen reference."]), tokenizer=Tokenizer(),
+                           encoder=ForbiddenEncoder())
+    assert report["status"] == "complete"
+    assert not any("a" in call for call in calls)
+    audit = tmp_path / "filtered/lexical"
+    logs = [json.loads(line) for line in (audit / "deduplication.jsonl").read_text().splitlines()]
+    assert [item["stage"] for item in logs] == ["exact", "fuzzy"]
+    assert all(item["score"] >= .91 and item["left_record"] and item["right_record"] for item in logs)
+    assert all(item["run_id"] == "lexical" and item["round"] == 0 for item in logs)
+    exports = [json.loads(line) for split in ("train", "val")
+               for line in (tmp_path / f"processed/v2/{split}.jsonl").read_text().splitlines()]
+    assert {item["split"] for item in exports if item["id"] in {"candidate-0", "candidate-2"}} == {"train"}
+    assert (audit / "deduplication-round-0.jsonl").read_bytes() == (audit / "deduplication.jsonl").read_bytes()
+    judge.close()
+
+
+def test_refill_preserves_round_audit_history(tmp_path):
+    rows = [row(i) for i in range(16)]
+    rows[0]["messages"][0]["content"] = " ".join(f"word{i}" for i in range(180))
+    config = fixture_config(tmp_path, rows)
+    def refill(request):
+        fresh = [row(i) for i in range(16, 20)]
+        fresh[-1]["messages"] = deepcopy(rows[0]["messages"])
+        fresh[-1]["messages"][-1]["content"] += "."
+        return fresh
+    judge = fixture_judge(tmp_path, [])
+    report = build_dataset(config, root=tmp_path, run_id="refill-audits", judge=judge,
+                           screen=BenchmarkScreen(["Unrelated frozen reference."]), tokenizer=Tokenizer(), refill=refill)
+    assert report["status"] == "incomplete" and report["retained"] == 0
+    audit = tmp_path / "filtered/refill-audits"
+    assert (audit / "deduplication-round-0.jsonl").read_text() == ""
+    logs = [json.loads(line) for line in (audit / "deduplication-round-1.jsonl").read_text().splitlines()]
+    assert len(logs) == 1 and logs[0]["stage"] == "fuzzy" and logs[0]["round"] == 1
+    assert logs[0]["removed_id"] == "candidate-19"
+    assert (audit / "deduplication.jsonl").read_bytes() == (audit / "deduplication-round-1.jsonl").read_bytes()
+    judge.close()
+
+
+@pytest.mark.parametrize("target", ["positions", "inventory"])
+def test_released_mix_checks_datatrove_artifacts(tmp_path, target):
+    config = fixture_config(tmp_path, [row(i) for i in range(22)])
+    judge = fixture_judge(tmp_path, [])
+    screen = BenchmarkScreen(["Unrelated frozen reference."])
+    kwargs = {"root": tmp_path, "run_id": "artifacts", "judge": judge, "screen": screen, "tokenizer": Tokenizer()}
+    assert build_dataset(config, **kwargs)["status"] == "complete"
+    manifest = json.loads((tmp_path / "processed/v2/manifest.json").read_text())
+    assert manifest["identity"]["deduplication"]["datatrove"] == "0.10.1"
+    assert manifest["deduplication_artifacts_sha256"]
+    directory = tmp_path / "filtered/artifacts"
+    path = directory / ("deduplication-artifacts.json" if target == "inventory" else "intermediate/early-exact/positions.jsonl")
+    path.write_text("{}\n")
+    with pytest.raises(ValueError, match="[Aa]rtifact.*checksum mismatch"):
+        build_dataset(config, **kwargs)

@@ -1,0 +1,8 @@
+{
+  "max_per_request_bound": 5384,
+  "measured_at": "2026-12-04T13:44:06+00:00",
+  "org_queue_limit": 1350000,
+  "static_input_tokens": 3297,
+  "wave_requests": 200,
+  "wave_samples": 100
+}

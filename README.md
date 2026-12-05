@@ -12,7 +12,7 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 ├── .env.example               # Kimi, GPT-6.1 Sol judge, W&B, and HF settings. Never commit .env.
 │
 ├── configs/                   # One YAML file per experiment
-│   ├── data/   gen_sft.yaml, gen_replay.yaml, gen_replay_v4.yaml, mix_v4.yaml
+│   ├── data/   gen_sft.yaml, gen_replay.yaml, gen_replay_v4.yaml, mix_v6.yaml
 │   ├── train/  sft_pilot.yaml, sft_v1.yaml, dpo_v1.yaml
 │   ├── eval/   fast.yaml, full.yaml, external_eval_v2.yaml, multilingual_bench.yaml
 │   └── serve/  sglang.yaml, vllm_replay.yaml, vllm_eval.yaml
@@ -226,6 +226,66 @@ replace synthetic jobs within existing plans. Authentic JSONL requires
 submission; authentic wording is preserved. Missing authentic data is reported
 against the provisional 20% target. Do not submit private or unapproved material.
 
+## Export generated SFT shards
+
+Use the export command after the selected Kimi generation runs have finished. It
+copies their raw candidate shards into a single flat directory for convenient
+transfer or inspection. It does not filter, deduplicate, screen for benchmark
+contamination, or produce a training dataset; use the normal mix pipeline for
+those steps.
+
+```sh
+make export-generated ARGS="--output data/generated/combined-v1 --exclude kimi-distill-spike-02"
+```
+
+### Select the input runs
+
+By default, the command looks under `data/generated` for immediate child
+folders containing `kimi/candidates/index.json`. It includes every such run,
+including pilot or spike runs, so review the folders first. Pass `--exclude`
+with a run folder name for each run to omit:
+
+```sh
+make export-generated ARGS="--output data/generated/combined-v2 --exclude kimi-distill-spike-02 --exclude kimi-pilot-01"
+```
+
+Use `--root PATH` to discover runs under a different generated-data root. The
+output default remains `data/generated/combined` even when `--root` changes;
+pass `--output PATH` explicitly if needed. Run folders without a Kimi candidate
+index, including legacy single-file exports and replay-only runs, are not
+included. An existing combined export is not treated as a source run. The
+command fails if it finds no eligible runs.
+
+### Output and integrity
+
+Runs are processed in sorted folder-name order, and shards follow the order in
+each source index. Their contents are copied byte-for-byte, without joining or
+repacking records, and named consecutively from `part-00000.jsonl`. For example,
+if `main` has two shards and `pilot` has one, the output contains:
+
+```text
+combined-v1/
+├── part-00000.jsonl  # main shard 0
+├── part-00001.jsonl  # main shard 1
+├── part-00002.jsonl  # pilot shard 0
+└── index.json
+```
+
+The export index records the total record count, each output shard's count and
+SHA-256 checksum, its source run and original path, and the SHA-256 checksum of
+each source index. Counts are taken from the source indexes. Before publishing,
+the command checks indexed source shards against their checksums, verifies each
+copy, and checks that each source index has not changed during its export. A
+missing or changed shard causes an error. Wait for generation to finish before
+exporting: an index alone does not establish that a run is complete.
+
+The export is staged in a temporary directory next to the destination and
+published only after the checks succeed. It refuses an existing destination,
+including the default `data/generated/combined`, to preserve previous exports.
+Choose a fresh output path for every new export. Neither the source runs nor
+existing exports are modified. The flat export is a convenience artifact; the
+mix configuration continues to reference the original generation runs.
+
 ## Generate replay and safety candidates
 
 Prepare checksummed external `v2` exports and an unmodified base-model endpoint
@@ -248,21 +308,80 @@ runs to resume without repeating successful calls.
 
 ## Judge, refill, and release the SFT mix
 
-Configure `generation_runs` in `configs/data/mix_v4.yaml` with run directories,
+`make build-mix` uses `configs/data/mix_v6.yaml`, combining the immutable
+`kimi-pilot-01` and `kimi-main-v1` candidate shards into one screening pool.
+Add replay/safety runs to `generation_runs` before attempting the complete release,
 or use `input_files` for versioned candidate JSONL. The default output is a new
-`data/processed/sft_v4` release. `mix_v4` retains `mix_v3` quotas and adds required screening references. `mix_v3` matches `mix_v1` without the
+`data/processed/sft_v6` release. `mix_v6` retains `mix_v5` quotas and screening
+references, uses OpenAI embeddings only for benchmark contamination screening,
+and replaces semantic deduplication with exact and fuzzy deduplication. Earlier
+mix configs remain available for their existing releases; new builds use the
+current exact/fuzzy implementation. `mix_v4` retains
+`mix_v3` quotas and adds required screening references. `mix_v3` matches `mix_v1` without the
 `safety/harmful_singlish` quota; `mix_v1.yaml` is kept for its existing releases. Supply frozen checksummed benchmarks, the actual
 judge endpoint/model, and the pinned native tokenizer before a real build.
 
 ```sh
 make build-mix ARGS=--check
-make build-mix ARGS="--run-id dataset-main-v3"
-make build-mix ARGS="--profile pilot --run-id dataset-pilot-v3"
+make build-mix ARGS="--run-id dataset-main-v6"
+make build-mix ARGS="--profile pilot --run-id dataset-pilot-v6"
 ```
+
+### OpenAI embeddings for the SFT mix
+
+`mix_v6` uses `text-embedding-3-small` at 1,536 dimensions through the official
+`https://api.openai.com/v1/embeddings` endpoint and the existing `OPENAI_API_KEY`
+variable in `.env`. Judge and Kimi gateway URL settings do not redirect embedding
+requests. Benchmark spans and candidate text are sent to this endpoint during a
+real build. `--check` validates settings and candidate checksums locally; it does
+not require credentials, instantiate a tokenizer, download models, or call APIs.
+
+Cosine similarity strictly greater than 0.90 flags benchmark contamination.
+The judge resolves contamination flags; unresolved contamination remains excluded.
+There is no embedding-based duplicate retrieval, semantic duplicate judging, or
+semantic duplicate removal. Quality judging and contamination screening remain.
+Source, contrast, and duplicate-linked groups stay together in the train/validation
+split; explicitly supplied historical grouping metadata is still honored.
+
+The encoder preserves existing text extraction and adds no E5 query prefix.
+It tokenizes with `cl100k_base`, treating special-looking strings as ordinary text.
+Inputs over 8,000 tokens are split without truncation; chunk vectors are pooled
+with token-count weights and normalized. Pooling can dilute localized overlap;
+this implementation does not perform chunk-to-chunk retrieval. Sequential requests
+contain at most 128 inputs and 100,000 tokens, with default limits of 60 requests
+and 100,000 tokens per minute. Settings are in the `embedding` section. Timeouts,
+connection failures, HTTP 429 and HTTP 5xx retry up to five attempts, honoring
+`Retry-After`; permanent errors and exhausted retries abort screening.
+
+A persistent SQLite cache under ignored `data/filtered/embedding_cache/` stores
+checksummed vectors by exact token content, model, endpoint, dimensions and
+chunking policy. Completed batches survive interruptions and are reused across
+contamination screening and refill rounds. Preserve this cache with run artifacts:
+the API model name is not an immutable model revision. Corrupt vectors fail closed;
+there is no automatic E5 fallback. A shared cache should be retained for matching
+runs; cold re-embedding can yield different vectors if the hosted model changes.
+
+Each successful build writes `embeddings.json` with used vector keys/checksums,
+requested/returned model identities and invocation usage. The release manifest
+records the embedding identity, vector-inventory checksum and usage summary.
+`embedding-invocation-*.json` files preserve usage and completed vector identities
+on success or failure. Usage includes reported tokens, requests, retries,
+cache hits/misses and chunk counts; failed requests with unavailable usage are
+explicitly counted as unknown, so these totals are not an invoice.
+`similarity.json` samples up to 20 nearest comparisons per threshold (up to ten
+on each side, including equality on the lower side), with IDs and cosine scores.
+These diagnostics do not tune thresholds or create an approval gate.
+
+Use fresh dataset run IDs and output releases after changing embedding settings.
+Mix configs through v4 retain E5, as do existing upstream ingestion and replay
+preparation configs. For example, select a previous config explicitly with
+`make build-mix ARGS="--config configs/data/mix_v4.yaml --run-id dataset-legacy-new"`.
+Routine validation uses mocked transport; neither a live embedding smoke test nor
+a complete paid data build is part of implementation validation.
 
 The builder performs schema/native rendering checks, contamination screening,
 task verification, contextual diagnostics, GPT judging, observed feature
-annotation, semantic deduplication, coverage-aware selection, and grouped splitting.
+annotation, exact then fuzzy deduplication, coverage-aware selection, and grouped splitting.
 Particle density, chrF overlap, length ratio, and language-confidence thresholds
 produce warnings. Objective failures, critical errors, and unresolved uncertainty
 prevent acceptance. A small independent repeat sample checks judge stability.
@@ -273,10 +392,10 @@ remain provisional. There is no 100-label calibration requirement or manual
 approval gate. Your later corrected copies must use a new dataset run/version;
 changed content cannot reuse an old acceptance decision.
 
-The `mix_v3`/`mix_v4` main release contains 11,950 records with a 5% grouped validation
+The `mix_v3`/`mix_v4`/`mix_v5`/`mix_v6` main release contains 11,950 records with a 5% grouped validation
 split. The pilot contains 1,992 records with 1,200 Singlish and 792 retention
 examples. Related source,
-contrast, and semantic groups stay in one split. Exact quota shortfalls prevent a
+contrast, and duplicate-linked groups stay in one split. Exact quota shortfalls prevent a
 complete release; provisional linguistic or authentic-source gaps are reported.
 Manglish records require explicit speaker-validation metadata before acceptance.
 
@@ -294,6 +413,126 @@ containing input/config/prompt/model identities, counts, token lengths, and
 checksums. Existing releases are immutable. Training exports omit teacher briefs
 and verification references. Native rendering must preserve task reasoning and
 assistant-only loss; examples are never silently truncated.
+
+### Exact and fuzzy deduplication
+
+The builder runs exact then fuzzy deduplication after quality approval, with an
+additional early exact pass to avoid redundant quality calls. The standalone
+pipeline reads the single source folder configured in `configs/data/dedup.yaml`:
+`data/generated/combined/`, with 17 immediate JSONL shards expected.
+
+```sh
+make dedup-all
+make dedup-all ARGS=--check
+```
+
+The pipeline validates and reads shards in filename order, preserving row order
+within each shard. It assembles `pre-dedup-candidates.jsonl`, then reads that exact
+file for exact → fuzzy deduplication. Shards remain untouched. Missing/empty
+folders, unexpected shard counts, malformed records, empty shards, and repeated
+record IDs fail with actionable errors. Generated pre/post files and audit
+filenames are excluded from discovery; nested directories are not scanned.
+
+The default output is `data/processed/post-dedup/`:
+
+```text
+pre-dedup-candidates.jsonl
+post-dedup-candidates.jsonl
+survivors.jsonl
+decisions.jsonl
+groups.jsonl
+manifest.json
+intermediate/
+```
+
+`post-dedup-candidates.jsonl` is the canonical final dataset; `survivors.jsonl`
+is a byte-identical compatibility copy. The manifest records the ordered shard
+inventory, per-shard counts/checksums, merged input count/checksum, final counts,
+settings, and output checksums. If the folder contains an `index.json`, its
+shard inventory, counts, and checksums are verified as well. The complete
+directory is published atomically.
+Use a fresh output directory after changing inputs or settings; identical reruns
+verify checksums and reuse completed output.
+
+Override the folder or output explicitly, or run either stage independently:
+
+```sh
+make dedup-all ARGS="--input-folder /absolute/path/combined --output-dir /absolute/path/new-run"
+make dedup-exact ARGS="--output-dir data/processed/exact-new"
+make dedup-fuzzy ARGS="--input data/processed/exact-new --output-dir data/processed/fuzzy-new"
+```
+
+The config's `expected_shards` must match the source folder. Legacy repeatable
+`--input` file arguments and previous stage directories remain supported, and
+cannot be combined with `--input-folder`. Explicit `--input` overrides the
+configured source folder. Stage-directory chaining verifies checksums and carries
+forward audits/grouping links, including historical four-file outputs. Indexed
+candidate shards are checksum-verified before reading. `--check` writes nothing
+and does not run deduplication. The standalone commands require no credentials,
+embeddings, judges, benchmarks, or native tokenizer. Dataset-builder input
+selection remains configured separately in the mix config.
+
+Both entry points use pinned DataTrove 0.10.1 through the `dedup` dependency
+group (also included by `pipeline`). Make targets install the required libraries
+through the committed lockfile. No model or tokenizer assets are downloaded.
+
+Exact matching runs DataTrove's `ExactDedupSignature`, `ExactFindDedups`, and
+`ExactDedupFilter` stages on canonical conversation/tool content. Canonical
+string equality verifies removals and restores distinct content if a 64-bit
+hash collision occurs. SHA-256 content hashes remain in the audit. Exact
+matching preserves case, code whitespace, reasoning, and tool arguments.
+
+Fuzzy matching uses DataTrove's `MinhashDedupSignature` with **five-word
+shingles, 14 bands of eight hashes (112 values), seed 42, and 64-bit hashes**.
+The corresponding configuration keys are `n_grams`, `num_buckets`,
+`hashes_per_bucket`, and `seed`. A local Unicode word tokenizer includes letters,
+numbers, combining marks, and underscores; text is NFKC-normalized and casefolded.
+Numbers and diacritics are preserved. Word-based matching has limited recall
+for languages written without word separators. Texts with fewer than five
+words after role labelling receive exact deduplication only.
+
+Only role-labelled user and assistant text contributes to similarity, with the
+shared user output-format block removed. System text and reasoning are excluded
+from the score. Every pair within each matching band is retrieved, including
+nonadjacent members; pairs are removed only when actual shingle Jaccard
+similarity is **at least 0.91**, configured by `fuzzy_threshold`. LSH retrieval
+is approximate and can miss qualifying pairs.
+
+Automatic fuzzy removal requires matching system instructions, message
+structure, tool definitions, calls, arguments, and results. Different reasoning
+does not prevent fuzzy removal; the retained record keeps its full reasoning.
+Protected contrast variants remain. Representatives inherit `contrast_group_ids`
+from removed records, so protection survives independent stage chaining.
+Survivors are preferred by quality score, observed-feature rarity, then ID.
+Every removal directly matches a retained representative. DataTrove's default
+connected-component clustering/filtering is deliberately replaced by this
+verified policy. This lexical policy does not adjudicate subtle meaning changes.
+
+The `intermediate/` directory retains exact signatures, native discovery files,
+verified survivor positions, fuzzy signatures, complete candidate pairs, settings,
+and mappings from ranked stage positions to original IDs and record checksums.
+Its files are checksummed in the release manifest and verified on reuse and
+stage chaining. Mix builds retain equivalent artifacts under the run's audit
+directory, with an inventory in `deduplication-artifacts.json`. These artifacts
+are audit metadata and never enter training exports.
+
+Each standalone output contains the pre/post datasets, `survivors.jsonl`,
+`decisions.jsonl`, `groups.jsonl`, and a checksummed `manifest.json`. Each decision stores both full
+records as `left_record` and `right_record`, the stage/method, numeric score,
+threshold, reason, action, and retained/removed IDs. Exact scores are `1.0` with
+the matching hash; fuzzy scores are actual Jaccard values. Protected matches
+have action `retain` and explain the protection. Run and round identify the
+origin of every decision. For example:
+
+```sh
+jq 'select(.action == "remove") | {method, score, reason, kept_id, removed_id, left_record, right_record}' data/processed/post-dedup/decisions.jsonl
+```
+
+Dataset builds write the same decision format in `deduplication.jsonl`, retain
+round history in `deduplication-round-N.jsonl`, and save grouping links in
+`deduplication-groups.jsonl`. Audits remain outside training exports and may
+contain full training reasoning and provenance; keep them in ignored artifact
+directories. Historical artifacts are not rewritten.
 
 ## Pipeline
 
@@ -405,6 +644,76 @@ The report, figures and CSVs are under `outputs/multilingual_bench/<run>/scores/
 
 See the official [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses), [rate-limit guidance](https://developers.openai.com/api/docs/guides/rate-limits#error-mitigation) and [pricing](https://developers.openai.com/api/docs/pricing).
 
+### SFT translation holdout supplement
+
+The API benchmark can add the English→Singlish portion of the prepared SFT test
+split without rerunning SEAT, Mandarin or Malay. This is a separate suite named
+**SFT translation holdout**, using synthetic distillation answers as references.
+Kimi generated these targets, so its reference-based scores are not independent
+human assessments. Scores are never pooled with SEAT.
+
+`configs/eval/sft_holdout_v1.yaml` identifies the completed SFT preparation release,
+the test/train exports, and the frozen SEAT dev/test sets. Preparation verifies
+checksums, assignment order, provenance IDs and source/contrast/duplicate group
+boundaries. Only test assignments labeled `singlish/en2sg/rewrite` are eligible.
+The English source comes from `source_generation.text`; the recorded user-template
+index and register must reproduce the cleaned SFT user message exactly. The final
+assistant `content` becomes the reference, preserving Unicode and paragraph
+boundaries. Reasoning, teacher systems, author briefs and feature requirements
+never enter evaluation prompts. The original register remains audit metadata;
+the unchanged SEAT prompt asks for generic natural colloquial Singlish.
+
+Sources matching normalized training translation sources, frozen SEAT dev/test
+sources, or an earlier accepted supplement source are excluded with an audit.
+This checks exact normalized overlap, not semantic contamination. The current
+release has 760 test rows, 132 eligible rewrites and one training-source overlap,
+leaving **131 examples / 262 inference calls for two models**.
+
+```sh
+make bench-sft-prepare
+make bench-prepare ARGS="--config configs/eval/multilingual_bench_sft_holdout_v1.yaml"
+make bench-infer ARGS="--config configs/eval/multilingual_bench_sft_holdout_v1.yaml --run-id bench-sft-holdout-v1 --tasks seat --variants en2sg --dry-run"
+make bench-infer ARGS="--config configs/eval/multilingual_bench_sft_holdout_v1.yaml --run-id bench-sft-holdout-v1 --tasks seat --variants en2sg"
+make bench-judge ARGS="--config configs/eval/multilingual_bench_sft_holdout_v1.yaml --run-id bench-sft-holdout-v1 --dry-run"
+make bench-judge ARGS="--config configs/eval/multilingual_bench_sft_holdout_v1.yaml --run-id bench-sft-holdout-v1"
+make bench-score ARGS="--run-id bench-sft-holdout-v1"
+make bench-report ARGS="--run-id bench-sft-holdout-v1"
+make bench-combine ARGS="--base-run bench-test-20261204-8192-v1 --supplement-run bench-sft-holdout-v1 --report-id bench-test-plus-sft-holdout-v1"
+```
+
+The frozen supplement lives at `data/benchmarks/sft_holdout_v1/test/`, with
+`samples.jsonl`, `prompts.jsonl`, `provenance.jsonl` and `exclusions.jsonl` under
+`singlish/`. The completion manifest records inputs, checksums, counts and the
+SEAT test length-bin edges. Preparation stages the release and publishes its
+manifest last, then atomically registers its samples in benchmark `CHECKSUMS`
+for future ingestion screening. Identical reruns verify and reuse the release;
+changed inputs or prompts require a new config, release and output directory.
+Existing SFT train/test files are never modified.
+
+The dedicated benchmark config uses `eval_set.kind: sft_holdout`, exposes only
+`seat/en2sg`, and reuses the translation inference/scoring/judging implementation.
+The default source kind remains `external_eval`. Model and generation contracts
+are checked against the recorded baseline, including the 8,192-token generation
+allowance and `none` reasoning effort. Before inference, the current gateway
+identity must match. Before judging, the model, endpoint, rubric, schema, context,
+reasoning and output allowance must match the baseline's
+`singlish-judge-v7-sync-low-8192` grading contract. Mismatches fail before calls.
+The supplement gets its own run and judge IDs; do not use `--reuse-from` across
+datasets. The existing resume, failure and budget controls apply.
+
+`bench-combine` is offline and needs no provider credentials. It verifies both
+frozen datasets, candidate/judgment binding, matching grading contracts and
+current scores before publishing
+`outputs/multilingual_bench/combined/<report-id>/`. The report includes the
+existing SEAT/Mandarin/Malay results and separate holdout results, with coverage,
+failures, confidence intervals and cost accounting. `comparison.csv` carries
+suite and source-run columns; `per_sample.jsonl` concatenates scored records with
+`suite` and `source_run_id`; `summary.json` preserves each source summary. The
+manifest records source and derived-file checksums. Historical and supplement
+spend stay separate. Neither source run is rewritten. Reuse a report ID only for
+identical inputs; changed results need a fresh report ID. Modal evaluation is
+not extended by this API-only supplement.
+
 ## Results
 
 | Model | Singlish generation | Comprehension | Minimal pairs |
@@ -431,3 +740,62 @@ as the API benchmark. Build that set once with `make eval-ext-set`, run with
 (`src/singlish/eval/metrics.py`; never calls a model). Data settings are in
 `configs/eval/external_eval_v2.yaml` and inference settings in `configs/serve/vllm_eval.yaml`
 (override with `INKLING_VLLM_CONFIG`). Full workflow: [docs/modal_eval.md](docs/modal_eval.md).
+
+## Prepare the deduplicated Inkling SFT split
+
+```sh
+make prepare-sft
+```
+
+`configs/data/prepare_sft.yaml` prepares the completed dedup export at
+`data/processed/post-dedup/post-dedup-candidates.jsonl`. It verifies the dedup
+manifest and group checksums, removes teacher system prompts and the known
+trailing user JSON-format instruction, and exports conversational JSONL. Each
+training row contains only `messages`: a user turn and an assistant turn with
+plain-text `content` and, when nonempty, separate `reasoning_content`. Valid
+legacy `{"answer": "..."}` responses are unwrapped; malformed apparent wrappers,
+empty answers, invalid conversations, and unrecognized prompt suffixes block
+publication and produce a timestamped errors file beside the processed release.
+
+Reasoning sanitization removes entire sentences mentioning JSON or answer-wrapper
+keys, values, or strings. Standalone lines are segmented separately using English
+sentence spans. Other sentences and the final answer remain unchanged, including
+Unicode and paragraph boundaries. A sentence combining formatting instructions
+with useful reasoning is removed in full. If all reasoning is removed, the
+assistant retains its final answer and omits `reasoning_content`. This is a
+rule-based cleanup, not a semantic quality review; inspect its audit before
+training, especially quoted uses of `"answer"` and mixed-purpose sentences.
+
+The official `thinkingmachines/Inkling-2-Mini` tokenizer is pinned to a full Hub
+commit in the config. The command downloads tokenizer assets only, validates
+native rendering at low reasoning effort, and reports full sequence lengths
+above 4,096 tokens without truncating or excluding them. The final JSONL does
+not contain rendered text, model special tokens, token IDs, labels, or effort
+metadata. The future trainer must apply this same native template with
+`reasoning_effort="low"`; its default effort may differ. TRL integration and
+assistant-only loss masking still need separate verification.
+
+Answer length is measured using native tokens in final assistant `content`,
+excluding reasoning and template tokens. Nearest-rank 1/3 and 2/3 quantiles define
+short, medium, and long; equal token lengths stay together. Seed 42 selects a
+95/5 split, with `ceil(0.05 * N)` test rows and proportional bin allocation using
+largest-remainder rounding. Related source, contrast, and duplicate groups stay
+in one split; infeasible grouped allocations fail rather than leak groups.
+The source candidate's requested `length` metadata is not used for stratification.
+
+Outputs are ignored data artifacts:
+
+- `data/processed/inkling2-mini-sft-v1/cleaned.jsonl`: converted examples before splitting.
+- `reasoning_audit.jsonl` in that directory: original/sanitized reasoning and removed sentence spans and rules.
+- `assignments.jsonl`: IDs, original candidate provenance, length bins, token counts, and split assignments in cleaned-row order. Filtering its rows by split gives the corresponding train/test file order.
+- `warnings.jsonl` and `rendered_samples.jsonl`: empty-reasoning/long-sequence warnings and six native renderings.
+- `manifest.json`: completion marker, resolved config, source/tokenizer identities, counts, sanitization totals, and output checksums.
+- `data/SFT/train/inkling2-mini-sft-v1.jsonl` and `data/SFT/test/inkling2-mini-sft-v1.jsonl`: messages-only files for the future trainer.
+
+The command stages and checks all outputs before publication and publishes the
+completion manifest last. Treat a release as complete only when its processed
+manifest exists and all checksums match. Existing release destinations are
+refused. For changed inputs or preprocessing, copy the config, choose fresh
+processed/train/test paths, and use `make prepare-sft ARGS="--config path/to/config.yaml"`.
+This preparation does not run the mix pipeline's quality judging or additional
+benchmark screening, and it does not start training or make generation calls.

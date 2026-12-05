@@ -1,0 +1,24 @@
+{
+  "label": "kimi-main-v1",
+  "total": 13300,
+  "resolved": 13300,
+  "remaining": 0,
+  "status": {
+    "ok": 13006,
+    "rejected": 294
+  },
+  "this_invocation": {
+    "ok": 13006,
+    "rejected": 294
+  },
+  "active_jobs": 0,
+  "elapsed_seconds": 26750,
+  "jobs_per_minute": 29.83,
+  "eta_seconds": 0,
+  "api_calls_this_invocation": {
+    "attempts": 26594,
+    "retries": 4,
+    "rate_limits": 0
+  },
+  "updated_at": "2026-12-04T23:29:09.938982+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "label": "kimi-pilot-01",
+  "total": 2217,
+  "resolved": 2217,
+  "remaining": 0,
+  "status": {
+    "ok": 2159,
+    "rejected": 58
+  },
+  "this_invocation": {
+    "ok": 8
+  },
+  "active_jobs": 0,
+  "elapsed_seconds": 20,
+  "jobs_per_minute": 23.46,
+  "eta_seconds": 0,
+  "api_calls_this_invocation": {
+    "attempts": 8,
+    "retries": 0,
+    "rate_limits": 0
+  },
+  "updated_at": "2026-12-03T14:15:26.018547+00:00"
+}

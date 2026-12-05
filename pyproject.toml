@@ -13,6 +13,7 @@ dependencies = [
 [dependency-groups]
 dev = ["pytest>=8,<10"]
 modal = ["modal==1.6.3"]
+dedup = ["datatrove==0.10.1", "regex", "xxhash>=3,<4", "tokenizers>=0.21,<1"]
 external = [
     "huggingface-hub>=1,<2",
     "ijson>=3.3,<4",
@@ -25,10 +26,12 @@ external = [
 ]
 pipeline = [
     { include-group = "external" },
+    { include-group = "dedup" },
     "sacrebleu>=2.4,<3",
     "sympy>=1.13,<2",
     "scipy>=1.14,<2",
     "transformers>=5,<6",
+    "tiktoken>=0.12,<1",
 ]
 
 bench = [

@@ -1,0 +1,933 @@
+{
+  "coverage": {
+    "global_mmlu/ms/inkling_2_mini": {
+      "expected": 250,
+      "scored": 250
+    },
+    "global_mmlu/ms/kimi_k3": {
+      "expected": 250,
+      "scored": 250
+    },
+    "global_mmlu/zh/inkling_2_mini": {
+      "expected": 250,
+      "scored": 250
+    },
+    "global_mmlu/zh/kimi_k3": {
+      "expected": 250,
+      "scored": 250
+    },
+    "seat/en2sg/inkling_2_mini": {
+      "expected": 600,
+      "scored": 600
+    },
+    "seat/en2sg/kimi_k3": {
+      "expected": 600,
+      "scored": 600
+    }
+  },
+  "global_mmlu": {
+    "comparisons": {
+      "ms": [
+        {
+          "a": "inkling_2_mini",
+          "b": "kimi_k3",
+          "diff_b_minus_a": 0.016,
+          "n": 250,
+          "only_a_correct": 14,
+          "only_b_correct": 18,
+          "p_mcnemar": 0.5966148958541453
+        }
+      ],
+      "zh": [
+        {
+          "a": "inkling_2_mini",
+          "b": "kimi_k3",
+          "diff_b_minus_a": 0.056,
+          "n": 250,
+          "only_a_correct": 4,
+          "only_b_correct": 18,
+          "p_mcnemar": 0.004343509674072266
+        }
+      ]
+    },
+    "cross_lingual": {
+      "inkling_2_mini": {
+        "all_correct": 0.792,
+        "consistency": 0.86,
+        "languages": [
+          "ms",
+          "zh"
+        ],
+        "n": 250
+      },
+      "kimi_k3": {
+        "all_correct": 0.832,
+        "consistency": 0.88,
+        "languages": [
+          "ms",
+          "zh"
+        ],
+        "n": 250
+      }
+    },
+    "languages": {
+      "ms": {
+        "inkling_2_mini": {
+          "accuracy": 0.848,
+          "accuracy_ci95": [
+            0.7982538839765846,
+            0.8872129583376774
+          ],
+          "groups": {
+            "category:Business": {
+              "accuracy": 0.8461538461538461,
+              "n": 13
+            },
+            "category:Humanities": {
+              "accuracy": 0.8170731707317073,
+              "n": 82
+            },
+            "category:Medical": {
+              "accuracy": 0.8518518518518519,
+              "n": 27
+            },
+            "category:Other": {
+              "accuracy": 0.8125,
+              "n": 16
+            },
+            "category:STEM": {
+              "accuracy": 0.9122807017543859,
+              "n": 57
+            },
+            "category:Social Sciences": {
+              "accuracy": 0.8363636363636363,
+              "n": 55
+            },
+            "culture:culturally_agnostic": {
+              "accuracy": 0.8863636363636364,
+              "n": 44
+            },
+            "culture:culturally_sensitive": {
+              "accuracy": 0.7,
+              "n": 10
+            },
+            "culture:unlabelled": {
+              "accuracy": 0.8469387755102041,
+              "n": 196
+            }
+          },
+          "invalid_rate": 0.0,
+          "n": 250,
+          "perf": {
+            "calls": 250,
+            "completion_tokens_mean": 339.78,
+            "cost_per_1k_usd": 0.1147353,
+            "cost_usd": 0.028683825,
+            "latency_mean_s": 3.990228,
+            "latency_p50_s": 2.8085,
+            "latency_p95_s": 11.502599999999985,
+            "prompt_tokens_mean": 170.684,
+            "providers": {
+              "openrouter": 250
+            },
+            "reasoning_tokens_mean": 331.78,
+            "reported_cost_coverage": 1.0,
+            "status": {
+              "ok": 250
+            }
+          },
+          "strict_accuracy": 0.848,
+          "strict_format_rate": 1.0
+        },
+        "kimi_k3": {
+          "accuracy": 0.864,
+          "accuracy_ci95": [
+            0.815963246638718,
+            0.901019312563556
+          ],
+          "groups": {
+            "category:Business": {
+              "accuracy": 0.7692307692307693,
+              "n": 13
+            },
+            "category:Humanities": {
+              "accuracy": 0.8170731707317073,
+              "n": 82
+            },
+            "category:Medical": {
+              "accuracy": 0.8888888888888888,
+              "n": 27
+            },
+            "category:Other": {
+              "accuracy": 0.9375,
+              "n": 16
+            },
+            "category:STEM": {
+              "accuracy": 0.9473684210526315,
+              "n": 57
+            },
+            "category:Social Sciences": {
+              "accuracy": 0.8363636363636363,
+              "n": 55
+            },
+            "culture:culturally_agnostic": {
+              "accuracy": 0.9545454545454546,
+              "n": 44
+            },
+            "culture:culturally_sensitive": {
+              "accuracy": 0.9,
+              "n": 10
+            },
+            "culture:unlabelled": {
+              "accuracy": 0.8418367346938775,
+              "n": 196
+            }
+          },
+          "invalid_rate": 0.02,
+          "n": 250,
+          "perf": {
+            "calls": 250,
+            "completion_tokens_mean": 93.8,
+            "cost_per_1k_usd": 2.196456,
+            "cost_usd": 0.549114,
+            "latency_mean_s": 15.925492,
+            "latency_p50_s": 12.038,
+            "latency_p95_s": 42.7419,
+            "prompt_tokens_mean": 263.152,
+            "providers": {
+              "kimi_gateway": 250
+            },
+            "reasoning_tokens_mean": 57.292,
+            "reported_cost_coverage": 0.0,
+            "status": {
+              "ok": 250
+            }
+          },
+          "strict_accuracy": 0.584,
+          "strict_format_rate": 0.668
+        }
+      },
+      "zh": {
+        "inkling_2_mini": {
+          "accuracy": 0.852,
+          "accuracy_ci95": [
+            0.8026649802416493,
+            0.8906807912946159
+          ],
+          "groups": {
+            "category:Business": {
+              "accuracy": 0.8461538461538461,
+              "n": 13
+            },
+            "category:Humanities": {
+              "accuracy": 0.8292682926829268,
+              "n": 82
+            },
+            "category:Medical": {
+              "accuracy": 0.8888888888888888,
+              "n": 27
+            },
+            "category:Other": {
+              "accuracy": 0.625,
+              "n": 16
+            },
+            "category:STEM": {
+              "accuracy": 0.9473684210526315,
+              "n": 57
+            },
+            "category:Social Sciences": {
+              "accuracy": 0.8363636363636363,
+              "n": 55
+            },
+            "culture:culturally_agnostic": {
+              "accuracy": 0.9545454545454546,
+              "n": 44
+            },
+            "culture:culturally_sensitive": {
+              "accuracy": 0.8,
+              "n": 10
+            },
+            "culture:unlabelled": {
+              "accuracy": 0.8316326530612245,
+              "n": 196
+            }
+          },
+          "invalid_rate": 0.004,
+          "n": 250,
+          "perf": {
+            "calls": 250,
+            "completion_tokens_mean": 398.732,
+            "cost_per_1k_usd": 0.1314135,
+            "cost_usd": 0.032853375,
+            "latency_mean_s": 4.84532,
+            "latency_p50_s": 3.018,
+            "latency_p95_s": 14.059649999999998,
+            "prompt_tokens_mean": 159.3,
+            "providers": {
+              "openrouter": 250
+            },
+            "reasoning_tokens_mean": 390.756,
+            "reported_cost_coverage": 1.0,
+            "status": {
+              "ok": 249,
+              "truncated": 1
+            }
+          },
+          "strict_accuracy": 0.852,
+          "strict_format_rate": 0.996
+        },
+        "kimi_k3": {
+          "accuracy": 0.908,
+          "accuracy_ci95": [
+            0.865737347031913,
+            0.9379134336123944
+          ],
+          "groups": {
+            "category:Business": {
+              "accuracy": 0.9230769230769231,
+              "n": 13
+            },
+            "category:Humanities": {
+              "accuracy": 0.9024390243902439,
+              "n": 82
+            },
+            "category:Medical": {
+              "accuracy": 0.8888888888888888,
+              "n": 27
+            },
+            "category:Other": {
+              "accuracy": 0.9375,
+              "n": 16
+            },
+            "category:STEM": {
+              "accuracy": 0.9649122807017544,
+              "n": 57
+            },
+            "category:Social Sciences": {
+              "accuracy": 0.8545454545454545,
+              "n": 55
+            },
+            "culture:culturally_agnostic": {
+              "accuracy": 0.9545454545454546,
+              "n": 44
+            },
+            "culture:culturally_sensitive": {
+              "accuracy": 0.9,
+              "n": 10
+            },
+            "culture:unlabelled": {
+              "accuracy": 0.8979591836734694,
+              "n": 196
+            }
+          },
+          "invalid_rate": 0.0,
+          "n": 250,
+          "perf": {
+            "calls": 250,
+            "completion_tokens_mean": 165.592,
+            "cost_per_1k_usd": 3.052236,
+            "cost_usd": 0.763059,
+            "latency_mean_s": 14.868984000000001,
+            "latency_p50_s": 11.6665,
+            "latency_p95_s": 37.73794999999999,
+            "prompt_tokens_mean": 189.452,
+            "providers": {
+              "kimi_gateway": 250
+            },
+            "reasoning_tokens_mean": 152.5,
+            "reported_cost_coverage": 0.0,
+            "status": {
+              "ok": 250
+            }
+          },
+          "strict_accuracy": 0.908,
+          "strict_format_rate": 1.0
+        }
+      }
+    }
+  },
+  "judge": {
+    "singlish-judge-v7-sync-low-8192": {
+      "accounting": {
+        "attempts": 1200,
+        "batch_pending": 0,
+        "by_execution": {
+          "batch": {
+            "attempts": 200,
+            "cost_policies": [
+              "usage-v2-ordinary-input-unspecified-writes"
+            ],
+            "estimate_complete": true,
+            "estimated_spend_usd": 0.31812325,
+            "standard_equivalent_usd": 0.6362465,
+            "standard_estimate_complete": true,
+            "unknown_billing_attempts": 0,
+            "unrecorded_retry_attempts": 0
+          },
+          "sync": {
+            "attempts": 1000,
+            "cost_policies": [
+              "usage-v2-ordinary-input-unspecified-writes"
+            ],
+            "estimate_complete": true,
+            "estimated_spend_usd": 3.098991,
+            "standard_equivalent_usd": 3.098991,
+            "standard_estimate_complete": true,
+            "unknown_billing_attempts": 0,
+            "unrecorded_retry_attempts": 0
+          }
+        },
+        "cost_policies": [
+          "usage-v2-ordinary-input-unspecified-writes"
+        ],
+        "estimate_complete": true,
+        "estimated_spend_usd": 3.41711425,
+        "execution": "combined",
+        "history_note": "Original Batch and normal attempts retain their own rates; pending usage remains reserved.",
+        "reserved_usd": 0.0,
+        "standard_equivalent_usd": 3.7352375,
+        "standard_estimate_complete": true,
+        "unknown_billing_attempts": 0,
+        "unrecorded_retry_attempts": 0
+      },
+      "attempt_cost_by_variant_model": {
+        "en2sg": {
+          "inkling_2_mini": {
+            "attempts": 600,
+            "batch_pending": 0,
+            "by_execution": {
+              "batch": {
+                "attempts": 100,
+                "cost_policies": [
+                  "usage-v2-ordinary-input-unspecified-writes"
+                ],
+                "estimate_complete": true,
+                "estimated_spend_usd": 0.165125,
+                "standard_equivalent_usd": 0.33025,
+                "standard_estimate_complete": true,
+                "unknown_billing_attempts": 0,
+                "unrecorded_retry_attempts": 0
+              },
+              "sync": {
+                "attempts": 500,
+                "cost_policies": [
+                  "usage-v2-ordinary-input-unspecified-writes"
+                ],
+                "estimate_complete": true,
+                "estimated_spend_usd": 1.597111,
+                "standard_equivalent_usd": 1.597111,
+                "standard_estimate_complete": true,
+                "unknown_billing_attempts": 0,
+                "unrecorded_retry_attempts": 0
+              }
+            },
+            "cost_policies": [
+              "usage-v2-ordinary-input-unspecified-writes"
+            ],
+            "estimate_complete": true,
+            "estimated_spend_usd": 1.762236,
+            "execution": "combined",
+            "history_note": "Original Batch and normal attempts retain their own rates; pending usage remains reserved.",
+            "reserved_usd": 0.0,
+            "standard_equivalent_usd": 1.927361,
+            "standard_estimate_complete": true,
+            "unknown_billing_attempts": 0,
+            "unrecorded_retry_attempts": 0
+          },
+          "kimi_k3": {
+            "attempts": 600,
+            "batch_pending": 0,
+            "by_execution": {
+              "batch": {
+                "attempts": 100,
+                "cost_policies": [
+                  "usage-v2-ordinary-input-unspecified-writes"
+                ],
+                "estimate_complete": true,
+                "estimated_spend_usd": 0.15299825,
+                "standard_equivalent_usd": 0.3059965,
+                "standard_estimate_complete": true,
+                "unknown_billing_attempts": 0,
+                "unrecorded_retry_attempts": 0
+              },
+              "sync": {
+                "attempts": 500,
+                "cost_policies": [
+                  "usage-v2-ordinary-input-unspecified-writes"
+                ],
+                "estimate_complete": true,
+                "estimated_spend_usd": 1.50188,
+                "standard_equivalent_usd": 1.50188,
+                "standard_estimate_complete": true,
+                "unknown_billing_attempts": 0,
+                "unrecorded_retry_attempts": 0
+              }
+            },
+            "cost_policies": [
+              "usage-v2-ordinary-input-unspecified-writes"
+            ],
+            "estimate_complete": true,
+            "estimated_spend_usd": 1.65487825,
+            "execution": "combined",
+            "history_note": "Original Batch and normal attempts retain their own rates; pending usage remains reserved.",
+            "reserved_usd": 0.0,
+            "standard_equivalent_usd": 1.8078765,
+            "standard_estimate_complete": true,
+            "unknown_billing_attempts": 0,
+            "unrecorded_retry_attempts": 0
+          }
+        }
+      },
+      "combined_coverage": {
+        "batch_graded": 200,
+        "batch_reserved": 200,
+        "batch_unresolved": 0,
+        "normal_by_model": {
+          "inkling_2_mini": 500,
+          "kimi_k3": 500
+        },
+        "normal_candidates": 1000,
+        "normal_graded": 1000,
+        "normal_unresolved": 0,
+        "total_candidates": 1200
+      },
+      "judge_id": "singlish-judge-v7-sync-low-8192",
+      "variants": {
+        "en2sg": {
+          "cached_input_share": 0.9674,
+          "comparisons": [
+            {
+              "a": "inkling_2_mini",
+              "b": "kimi_k3",
+              "dimensions": {
+                "fluency": {
+                  "ci95": [
+                    0.22,
+                    0.3283749999999999
+                  ],
+                  "diff_b_minus_a": 0.275,
+                  "p_sign": 2.7927572561866964e-26,
+                  "ties": 450,
+                  "wins_a": 14,
+                  "wins_b": 136
+                },
+                "meaning_fidelity": {
+                  "ci95": [
+                    0.06495833333333334,
+                    0.21833333333333332
+                  ],
+                  "diff_b_minus_a": 0.14166666666666666,
+                  "p_sign": 0.0468864676321715,
+                  "ties": 401,
+                  "wins_a": 85,
+                  "wins_b": 114
+                },
+                "naturalness": {
+                  "ci95": [
+                    0.625,
+                    0.7933333333333333
+                  ],
+                  "diff_b_minus_a": 0.7083333333333334,
+                  "p_sign": 3.3263148333460447e-50,
+                  "ties": 316,
+                  "wins_a": 25,
+                  "wins_b": 259
+                },
+                "register": {
+                  "ci95": [
+                    0.185,
+                    0.29
+                  ],
+                  "diff_b_minus_a": 0.23333333333333334,
+                  "p_sign": 1.631136685631456e-19,
+                  "ties": 495,
+                  "wins_a": 9,
+                  "wins_b": 96
+                }
+              },
+              "n": 600
+            }
+          ],
+          "judge_models": [
+            "gpt-6.1-sol"
+          ],
+          "latest_judgment_cost": {
+            "attempts": 1200,
+            "cost_policies": [
+              "usage-v2-ordinary-input-unspecified-writes"
+            ],
+            "estimate_complete": true,
+            "estimated_spend_usd": 3.41711425,
+            "standard_equivalent_usd": 3.7352375,
+            "standard_estimate_complete": true,
+            "unknown_billing_attempts": 0,
+            "unrecorded_retry_attempts": 0
+          },
+          "models": {
+            "inkling_2_mini": {
+              "dimensions": {
+                "fluency": {
+                  "ci95": [
+                    4.601625,
+                    4.706708333333333
+                  ],
+                  "distribution": {
+                    "1": 1,
+                    "2": 5,
+                    "3": 43,
+                    "4": 102,
+                    "5": 449
+                  },
+                  "evidence_grounded_rate": 0.9983333333333333,
+                  "mean": 4.655,
+                  "mean_no_candidate_as_1": 4.655,
+                  "spearman_vs_chrf": 0.15711916560976572
+                },
+                "meaning_fidelity": {
+                  "ci95": [
+                    4.503333333333333,
+                    4.64
+                  ],
+                  "distribution": {
+                    "1": 6,
+                    "2": 20,
+                    "3": 53,
+                    "4": 67,
+                    "5": 454
+                  },
+                  "evidence_grounded_rate": 1.0,
+                  "mean": 4.571666666666666,
+                  "mean_no_candidate_as_1": 4.571666666666666,
+                  "spearman_vs_chrf": 0.24865498768416758
+                },
+                "naturalness": {
+                  "ci95": [
+                    3.9883333333333333,
+                    4.155
+                  ],
+                  "distribution": {
+                    "1": 12,
+                    "2": 15,
+                    "3": 190,
+                    "4": 85,
+                    "5": 298
+                  },
+                  "evidence_grounded_rate": 1.0,
+                  "mean": 4.07,
+                  "mean_no_candidate_as_1": 4.07,
+                  "spearman_vs_chrf": 0.1547699968553889
+                },
+                "register": {
+                  "ci95": [
+                    4.684958333333333,
+                    4.793333333333333
+                  ],
+                  "distribution": {
+                    "1": 2,
+                    "2": 11,
+                    "3": 27,
+                    "4": 60,
+                    "5": 500
+                  },
+                  "evidence_grounded_rate": 1.0,
+                  "mean": 4.741666666666666,
+                  "mean_no_candidate_as_1": 4.741666666666666,
+                  "spearman_vs_chrf": 0.17141411903811035
+                }
+              },
+              "expected": 600,
+              "judge_failed": 0,
+              "judge_pending": 0,
+              "latest_judgment_cost": {
+                "attempts": 600,
+                "cost_policies": [
+                  "usage-v2-ordinary-input-unspecified-writes"
+                ],
+                "estimate_complete": true,
+                "estimated_spend_usd": 1.762236,
+                "standard_equivalent_usd": 1.927361,
+                "standard_estimate_complete": true,
+                "unknown_billing_attempts": 0,
+                "unrecorded_retry_attempts": 0
+              },
+              "n": 600,
+              "no_candidate": 0,
+              "offensive_caricature_rate": 0.0,
+              "perf": {
+                "calls": 600,
+                "completion_tokens_mean": null,
+                "cost_per_1k_usd": 2.93706,
+                "cost_usd": 1.762236,
+                "latency_mean_s": 6.324192,
+                "latency_p50_s": 5.757,
+                "latency_p95_s": 9.394699999999993,
+                "prompt_tokens_mean": null,
+                "providers": {
+                  "None": 600
+                },
+                "reasoning_tokens_mean": 21.451666666666668,
+                "reported_cost_coverage": 0.0,
+                "status": {
+                  "ok": 600
+                }
+              }
+            },
+            "kimi_k3": {
+              "dimensions": {
+                "fluency": {
+                  "ci95": [
+                    4.905,
+                    4.953333333333333
+                  ],
+                  "distribution": {
+                    "1": 0,
+                    "2": 0,
+                    "3": 7,
+                    "4": 28,
+                    "5": 565
+                  },
+                  "evidence_grounded_rate": 1.0,
+                  "mean": 4.93,
+                  "mean_no_candidate_as_1": 4.93,
+                  "spearman_vs_chrf": 0.07192434414851584
+                },
+                "meaning_fidelity": {
+                  "ci95": [
+                    4.66,
+                    4.763333333333334
+                  ],
+                  "distribution": {
+                    "1": 1,
+                    "2": 8,
+                    "3": 31,
+                    "4": 82,
+                    "5": 478
+                  },
+                  "evidence_grounded_rate": 1.0,
+                  "mean": 4.713333333333333,
+                  "mean_no_candidate_as_1": 4.713333333333333,
+                  "spearman_vs_chrf": 0.26047977274678324
+                },
+                "naturalness": {
+                  "ci95": [
+                    4.7283333333333335,
+                    4.825
+                  ],
+                  "distribution": {
+                    "1": 0,
+                    "2": 0,
+                    "3": 56,
+                    "4": 21,
+                    "5": 523
+                  },
+                  "evidence_grounded_rate": 1.0,
+                  "mean": 4.778333333333333,
+                  "mean_no_candidate_as_1": 4.778333333333333,
+                  "spearman_vs_chrf": 0.06494721831321618
+                },
+                "register": {
+                  "ci95": [
+                    4.96,
+                    4.986666666666666
+                  ],
+                  "distribution": {
+                    "1": 0,
+                    "2": 0,
+                    "3": 1,
+                    "4": 13,
+                    "5": 586
+                  },
+                  "evidence_grounded_rate": 1.0,
+                  "mean": 4.975,
+                  "mean_no_candidate_as_1": 4.975,
+                  "spearman_vs_chrf": 0.011464189818953804
+                }
+              },
+              "expected": 600,
+              "judge_failed": 0,
+              "judge_pending": 0,
+              "latest_judgment_cost": {
+                "attempts": 600,
+                "cost_policies": [
+                  "usage-v2-ordinary-input-unspecified-writes"
+                ],
+                "estimate_complete": true,
+                "estimated_spend_usd": 1.65487825,
+                "standard_equivalent_usd": 1.8078765,
+                "standard_estimate_complete": true,
+                "unknown_billing_attempts": 0,
+                "unrecorded_retry_attempts": 0
+              },
+              "n": 600,
+              "no_candidate": 0,
+              "offensive_caricature_rate": 0.0,
+              "perf": {
+                "calls": 600,
+                "completion_tokens_mean": null,
+                "cost_per_1k_usd": 2.758130416666667,
+                "cost_usd": 1.65487825,
+                "latency_mean_s": 5.785506000000001,
+                "latency_p50_s": 5.493,
+                "latency_p95_s": 8.33665,
+                "prompt_tokens_mean": null,
+                "providers": {
+                  "None": 600
+                },
+                "reasoning_tokens_mean": 9.86,
+                "reported_cost_coverage": 0.0,
+                "status": {
+                  "ok": 600
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "models": [
+    "inkling_2_mini",
+    "kimi_k3"
+  ],
+  "run_id": "bench-test-20261204-8192-v1",
+  "scoring_version": "external-eval-v2-repeated-letter",
+  "seat": {
+    "en2sg": {
+      "comparisons": [
+        {
+          "a": "inkling_2_mini",
+          "b": "kimi_k3",
+          "chrf": {
+            "ci95": [
+              6.372884518272954,
+              11.643288392716782
+            ],
+            "diff_b_minus_a": 8.796405160277772,
+            "p_bootstrap": 0.0
+          },
+          "chrf_lower": {
+            "ci95": [
+              6.645491826194379,
+              12.046300419490334
+            ],
+            "diff_b_minus_a": 9.116731446685556,
+            "p_bootstrap": 0.0
+          },
+          "n": 600
+        }
+      ],
+      "models": {
+        "inkling_2_mini": {
+          "by_length_bin": {
+            "0": {
+              "chrf": 34.12985403516703,
+              "n": 107
+            },
+            "1": {
+              "chrf": 43.50039663969058,
+              "n": 123
+            },
+            "2": {
+              "chrf": 52.08895227310558,
+              "n": 125
+            },
+            "3": {
+              "chrf": 56.31404377807425,
+              "n": 122
+            },
+            "4": {
+              "chrf": 55.83966608911114,
+              "n": 123
+            }
+          },
+          "chrf": 51.659108223293806,
+          "chrf_ci95": [
+            49.11546024405446,
+            54.12311152816671
+          ],
+          "chrf_lower": 53.4036310895885,
+          "chrf_lower_ci95": [
+            50.746449953598784,
+            55.90046043235571
+          ],
+          "chrf_unflagged": 51.645519789930326,
+          "n": 600,
+          "n_unflagged": 599,
+          "perf": {
+            "calls": 600,
+            "completion_tokens_mean": 17.736666666666668,
+            "cost_per_1k_usd": 0.00940325,
+            "cost_usd": 0.00564195,
+            "latency_mean_s": 0.9513750000000001,
+            "latency_p50_s": 0.698,
+            "latency_p95_s": 1.9462999999999997,
+            "prompt_tokens_mean": 54.43,
+            "providers": {
+              "openrouter": 600
+            },
+            "reasoning_tokens_mean": 0.0,
+            "reported_cost_coverage": 1.0,
+            "status": {
+              "ok": 600
+            }
+          }
+        },
+        "kimi_k3": {
+          "by_length_bin": {
+            "0": {
+              "chrf": 43.653294230824294,
+              "n": 107
+            },
+            "1": {
+              "chrf": 51.15908278376894,
+              "n": 123
+            },
+            "2": {
+              "chrf": 58.00459365319826,
+              "n": 125
+            },
+            "3": {
+              "chrf": 66.42052282057281,
+              "n": 122
+            },
+            "4": {
+              "chrf": 63.82043608148551,
+              "n": 123
+            }
+          },
+          "chrf": 60.45551338357158,
+          "chrf_ci95": [
+            58.899031996567594,
+            62.082529768284125
+          ],
+          "chrf_lower": 62.52036253627406,
+          "chrf_lower_ci95": [
+            60.9986148434794,
+            64.07281501248221
+          ],
+          "chrf_unflagged": 60.44305483798343,
+          "n": 600,
+          "n_unflagged": 599,
+          "perf": {
+            "calls": 600,
+            "completion_tokens_mean": 16.785,
+            "cost_per_1k_usd": 0.415605,
+            "cost_usd": 0.249363,
+            "latency_mean_s": 18.555855,
+            "latency_p50_s": 13.4705,
+            "latency_p95_s": 52.10754999999995,
+            "prompt_tokens_mean": 54.61,
+            "providers": {
+              "kimi_gateway": 600
+            },
+            "reasoning_tokens_mean": 0.0,
+            "reported_cost_coverage": 0.0,
+            "status": {
+              "ok": 600
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "base_run": "bench-test-20261204-8192-v1",
+  "command": {
+    "base_run": "bench-test-20261204-8192-v1",
+    "report_id": "bench-test-plus-sft-holdout-v1",
+    "supplement_run": "bench-sft-holdout-v1"
+  },
+  "files": {
+    "comparison.csv": "75fb98dad7794074a794468922b15c7fc814af3df8e6e174aab80cd47cd855e3",
+    "per_sample.jsonl": "b548303d29ed6352aab1be6b2c0e942c8df2bdf48244e15f8dc9a0bc2760cc6c",
+    "report.md": "1a57331b55e3dd7ba23c9d2039e8889eeaaffcd64e02800e1f0d6c15ed2c6877",
+    "summary.json": "0d8b2e7a1594ed5a05ceb20781d95c9d00eaa873e3732bce32621f2f33730a6a"
+  },
+  "report_id": "bench-test-plus-sft-holdout-v1",
+  "scoring_version": "external-eval-v2-repeated-letter",
+  "sources": {
+    "data/benchmarks/external_eval_v2/test/manifest.json": "068df47898bf2497ba002eb526ef97928d0a2262865f2f06df78f123af068f21",
+    "data/benchmarks/sft_holdout_v1/test/manifest.json": "11b1900877c4c5fc92ef70eaf807865328fc26af72824ab2f7a941ec1a283b3a",
+    "outputs/multilingual_bench/bench-sft-holdout-v1/judge/singlish-sft-holdout-v1-sync-low-8192/attempts.jsonl": "f00a77a7e0cc4a1666a89f742535af28a46e4722add5ed5415f070d3ef283847",
+    "outputs/multilingual_bench/bench-sft-holdout-v1/judge/singlish-sft-holdout-v1-sync-low-8192/inflight.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "outputs/multilingual_bench/bench-sft-holdout-v1/judge/singlish-sft-holdout-v1-sync-low-8192/judgments.jsonl": "1217fb5f83fd4874a687de1b93b715a960ddb4c271938aaab1b29b9bd7ca3d79",
+    "outputs/multilingual_bench/bench-sft-holdout-v1/judge/singlish-sft-holdout-v1-sync-low-8192/manifest.json": "1321b02490819d22a026669419d2f936d34ede4f6e73a4bd9f82ea191eefe3e1",
+    "outputs/multilingual_bench/bench-sft-holdout-v1/manifest.json": "632fa84bade271e7134a9b52b04975060de26a780008d42eecfb65161a2ba8e4",
+    "outputs/multilingual_bench/bench-sft-holdout-v1/resolved_config.yaml": "9ce4225e1a2bd423fec7fdea41396537bf5b7dc7e5c92c5ebce4a191ba693bf6",
+    "outputs/multilingual_bench/bench-sft-holdout-v1/responses.jsonl": "8b9db74832c9ae7e941fdf845f5177d78fd4ecb49f99e6e8015921e993979caa",
+    "outputs/multilingual_bench/bench-sft-holdout-v1/scores/external-eval-v2-repeated-letter/per_sample.jsonl": "a695abce45eebf2864eb397e79c58ba1016f0f0cec3293a2853520c407e2a47a",
+    "outputs/multilingual_bench/bench-sft-holdout-v1/scores/external-eval-v2-repeated-letter/summary.json": "0a596536741d6578bf4c4f0b5a2b85c751eeb68b9b9ae817be48c92837cea4e5",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v6-batch-low-8192/attempts.jsonl": "5122fb39b6adb75f9e9e10e566257039222743e246bd49a1360ff857f3a8c564",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v6-batch-low-8192/batch/7c781f4cd88c49809b6b1d1a018ea339/mapping.json": "8b380849db36db2f0d0d6a847958bb9954f6a7a3396acee4c1a5f1ae720eda2d",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v6-batch-low-8192/batch/7c781f4cd88c49809b6b1d1a018ea339/requests.jsonl": "af30649837dc5087b3b28dd9ff7a793e990cc1a373b4cfbc5bca4362536dd17e",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v6-batch-low-8192/batch/7c781f4cd88c49809b6b1d1a018ea339/state.json": "7ac917d98b20cef716bd3da35c98f57a10f0caaf3149552ad21c880cb68138f1",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v6-batch-low-8192/batch/90ae1470f62b480786bc9978e4a06606/mapping.json": "445591292f29c2900b3957a66132e008ee0432b881d5e880f4a131ca4222c343",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v6-batch-low-8192/batch/90ae1470f62b480786bc9978e4a06606/output_file_id.jsonl": "a9974e218bb150cf126f31d96e6df8f6ef0b772ff2244ddf89e6e4d4c55d25d8",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v6-batch-low-8192/batch/90ae1470f62b480786bc9978e4a06606/requests.jsonl": "ac68451b1b0bdc2fe69c53676fa80111be012660032fa60726d88bb5907b8fe4",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v6-batch-low-8192/batch/90ae1470f62b480786bc9978e4a06606/state.json": "c3ab238709ebbf101fd6ef20d39b7d77b462802f4b01f992dc1b5e456b887219",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v6-batch-low-8192/batch_summary.json": "b22dddca2d10d535e79cf9ec4bdb5ce4468c37b601775924ccd8d5963a71a3ba",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v6-batch-low-8192/judgments.jsonl": "311832c44f26c1e6093af77495228a1172ef22123f414bf4fe72c7951acb76b4",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v6-batch-low-8192/manifest.json": "dd4af40e23d098761b30cd76dc151cb56a5cb7711f9baa15336b182fd605d605",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v6-batch-low-8192/queue_preflight.json": "11abb6f5c1c19a1077f2621ae091ddf8fec680c1b011a8e7fed4ee88fd979a68",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v7-sync-low-8192/attempts.jsonl": "d07c9bdf9c6955c4084485a00319925c78051df43897e5c8cb501279b5399d83",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v7-sync-low-8192/inflight.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v7-sync-low-8192/judgments.jsonl": "242d222728dcd5a6818e74d8a14249b7e50c47fd41797da7f9771d8cfba50ffc",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/judge/singlish-judge-v7-sync-low-8192/manifest.json": "09b2ab16fd2af036cccbf750a67fb4c38241a9ccc3f909373630c24f486c88af",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/manifest.json": "3ed6060c3b061d0d1d0c6be7b644428aacc54b749b7f3a3bbdc639df1a2cd596",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/resolved_config.yaml": "7487e44ce06045fcc3757c61a20ff3c06fa4299d7d5daaee52b1424f7c525b6f",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/responses.jsonl": "9295c6479270c00b99c1d0cd55f25ce472738b8d37d7b463d4a372859f1e388c",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/scores/external-eval-v2-repeated-letter/per_sample.jsonl": "37c892f1ed0c4e04455565cf4b87563ba0c03e52c959312ad1853fd3c9eaf6e3",
+    "outputs/multilingual_bench/bench-test-20261204-8192-v1/scores/external-eval-v2-repeated-letter/summary.json": "0570e891e5b1a9949839ac2a1d7e49eb2a7fe1be862fd3e0fed0089910f63a95"
+  },
+  "supplement_run": "bench-sft-holdout-v1"
+}

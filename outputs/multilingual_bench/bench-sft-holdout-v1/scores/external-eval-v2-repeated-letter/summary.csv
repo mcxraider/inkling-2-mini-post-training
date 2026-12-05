@@ -1,0 +1,15 @@
+task,variant,model,metric,value,ci95_low,ci95_high,n,cost_scope,cost_estimate_complete,cost_usd,cost_per_1k_usd,latency_p50_s
+seat,en2sg,inkling_2_mini,chrf,38.5178,25.6834,64.1247,131,inference,True,0.010586,0.080806,0.592
+seat,en2sg,inkling_2_mini,chrf_lower,38.8748,25.9186,64.7943,131,inference,True,0.010586,0.080806,0.592
+seat,en2sg,inkling_2_mini,chrf_unflagged,38.5178,,,131,inference,True,0.010586,0.080806,0.592
+seat,en2sg,kimi_k3,chrf,68.4441,65.8576,70.7536,131,inference,True,0.129762,0.99055,6.373
+seat,en2sg,kimi_k3,chrf_lower,69.088,66.5719,71.388,131,inference,True,0.129762,0.99055,6.373
+seat,en2sg,kimi_k3,chrf_unflagged,68.4441,,,131,inference,True,0.129762,0.99055,6.373
+seat_judge,en2sg,inkling_2_mini,meaning_fidelity,4.7734,4.6719,4.8594,128,latest_current_judgments,True,0.535751,4.185555,5.992
+seat_judge,en2sg,inkling_2_mini,naturalness,3.9219,3.7578,4.0781,128,latest_current_judgments,True,0.535751,4.185555,5.992
+seat_judge,en2sg,inkling_2_mini,register,4.4688,4.3281,4.6016,128,latest_current_judgments,True,0.535751,4.185555,5.992
+seat_judge,en2sg,inkling_2_mini,fluency,4.6797,4.5701,4.7814,128,latest_current_judgments,True,0.535751,4.185555,5.992
+seat_judge,en2sg,kimi_k3,meaning_fidelity,4.7481,4.6563,4.8397,131,latest_current_judgments,True,0.5139625,3.923378,5.856
+seat_judge,en2sg,kimi_k3,naturalness,4.6336,4.5191,4.7481,131,latest_current_judgments,True,0.5139625,3.923378,5.856
+seat_judge,en2sg,kimi_k3,register,4.8855,4.8244,4.9389,131,latest_current_judgments,True,0.5139625,3.923378,5.856
+seat_judge,en2sg,kimi_k3,fluency,4.9389,4.8929,4.9771,131,latest_current_judgments,True,0.5139625,3.923378,5.856

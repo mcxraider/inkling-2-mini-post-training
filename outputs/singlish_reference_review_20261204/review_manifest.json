@@ -1,0 +1,15 @@
+{
+  "status": "editorial_draft_pending_human_labels",
+  "original_path": "data/benchmarks/external_eval/singlish/samples.jsonl",
+  "original_sha256": "e9e1442cd5b44a603e177a3cd14797a4aa7d8a1907dde37dc8a9cd226955cb80",
+  "draft_sha256": "1ec0f8d1e11ae90f7a42923dfca15141c5490e281c5cbb2c31d029b4c320ac12",
+  "records": 600,
+  "counts": {
+    "keep": 398,
+    "uncertain": 92,
+    "fix": 110
+  },
+  "uncertain_rows_unchanged_in_draft": true,
+  "review_method": "Three subagents, disjoint consecutive batches of 200; parent reviewed all decisions and consolidated corrections.",
+  "not_a_published_eval_release": true
+}

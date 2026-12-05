@@ -1,0 +1,10 @@
+experiment: dedup_generated_combined
+input_folder: data/generated/combined
+expected_shards: 17
+output_dir: data/processed/post-dedup
+deduplication:
+  fuzzy_threshold: 0.91
+  n_grams: 5
+  num_buckets: 14
+  hashes_per_bucket: 8
+  seed: 42

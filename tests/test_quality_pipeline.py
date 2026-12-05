@@ -25,9 +25,6 @@ class Judge:
     def contamination(self, record, match):
         return {"verdict": "clear", "reason": "Different task."}
 
-    def duplicate(self, a, b):
-        return {"verdict": "distinct", "reason": "Different stance."}
-
 
 def test_quality_weights_critical_errors_uncertainty_and_score_validation():
     row = example()
@@ -126,15 +123,13 @@ def test_shared_benchmarks_load_answers_and_validate_checksums(tmp_path):
 def test_duplicate_records_compare_targets_and_protect_contrasts():
     a, b = example("a"), example("b")
     assert content_hash(a) == content_hash(b)
-    kept, log, groups = deduplicate([a, b], Judge())
+    kept, log, groups = deduplicate([a, b])
     assert len(kept) == 1 and log[0]["reason"] == "exact_duplicate"
     b["messages"][-1]["content"] = "Can meh?"
     assert content_hash(a) != content_hash(b)
-    class Encoder:
-        def encode(self, texts):
-            return [[1., 0.] for _ in texts]
+    a["messages"][0]["content"] = b["messages"][0]["content"] = " ".join(f"word{i}" for i in range(150))
     a["contrast_group_id"] = b["contrast_group_id"] = "contrast"
-    kept, log, groups = deduplicate([a, b], Judge(), Encoder())
+    kept, log, groups = deduplicate([a, b])
     assert len(kept) == 2 and log[-1]["reason"] == "protected_contrast"
 
 
@@ -275,10 +270,10 @@ def test_benchmark_vectors_are_cached_as_a_matrix():
 
 def test_output_block_does_not_make_records_look_alike():
     from singlish.data.answer_format import OUTPUT_BLOCK
-    from singlish.data.dedup import semantic_text, shingles
+    from singlish.data.dedup import lexical_text, shingles
     plain = {"messages": [{"role": "user", "content": "Translate this pls."}, {"role": "assistant", "content": "Ok."}]}
     with_block = {"messages": [{"role": "user", "content": "Translate this pls.\n\n" + OUTPUT_BLOCK}, {"role": "assistant", "content": "Ok."}]}
-    assert semantic_text(plain) == semantic_text(with_block)
+    assert lexical_text(plain) == lexical_text(with_block)
     assert shingles(plain) == shingles(with_block)
 
 

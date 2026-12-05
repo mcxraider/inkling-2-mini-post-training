@@ -1,0 +1,245 @@
+{
+  "benchmark": {
+    "config": "configs/eval/external_eval_v2.yaml",
+    "counts": {
+      "gmmlu_ms": 250,
+      "gmmlu_zh": 250,
+      "seat_en2sg": 600
+    },
+    "eval_split": "test",
+    "files": {
+      "exposure": {
+        "path": "exposure.json",
+        "sha256": "e4963c934c2e2023db1a8249bc9e80fdb7ed82df8947ec5b1040c690f9b7b021"
+      },
+      "gmmlu_ms:manifest": {
+        "path": "malay/manifest.json",
+        "sha256": "fe6fb1b0d343e1dc870611c08d3dec991f84944b8f67735a52d7fde657026b95"
+      },
+      "gmmlu_ms:prompts": {
+        "path": "malay/prompts.jsonl",
+        "sha256": "70af6c147caab19d439aab1a3968b3ebe4ccfb71c72c35bc423c0875cc449429"
+      },
+      "gmmlu_ms:samples": {
+        "path": "malay/samples.jsonl",
+        "sha256": "0b87ddab9e83661ee0a0369fe792b9b217292b6724169d0a0504af840bbfa943"
+      },
+      "gmmlu_zh:manifest": {
+        "path": "mandarin/manifest.json",
+        "sha256": "ee1b3701166cbf958bee7d6af311edddf942e5eed582d7599c50f2103f511079"
+      },
+      "gmmlu_zh:prompts": {
+        "path": "mandarin/prompts.jsonl",
+        "sha256": "9481e5bde024e05eb4c5ea13ae8df39a326654ad6c8f342c2ecb534d0fd4f0bd"
+      },
+      "gmmlu_zh:samples": {
+        "path": "mandarin/samples.jsonl",
+        "sha256": "7bd11253ab32323dced0e4dc0428d1e2975b77f13e9795965cf3bc17ad42c400"
+      },
+      "seat_en2sg:manifest": {
+        "path": "singlish/manifest.json",
+        "sha256": "7fe0505c2a6de672d26f1ea3b35f9d0061c165d91140ccf724622864dc923fc2"
+      },
+      "seat_en2sg:prompts": {
+        "path": "singlish/prompts.jsonl",
+        "sha256": "6c4a60fea4db0ba8b35e27cc972f91220cabeb0d0a27adcff3f3352298fee8a6"
+      },
+      "seat_en2sg:samples": {
+        "path": "singlish/samples.jsonl",
+        "sha256": "919ac7a01caabd7dd0bf02cac53dd1162a3cbac5ca69409865bc3d00476c3ed3"
+      }
+    },
+    "manifest_sha256": "068df47898bf2497ba002eb526ef97928d0a2262865f2f06df78f123af068f21",
+    "path": "data/benchmarks/external_eval_v2/test",
+    "reasoning_effort": {
+      "global_mmlu": "low",
+      "seat": "none"
+    },
+    "release": "v2"
+  },
+  "created_at": "2026-12-04T13:36:37+00:00",
+  "judge": {
+    "base_url": null,
+    "context": "Informal everyday conversation between Singaporean friends.",
+    "dimensions": [
+      "meaning_fidelity",
+      "naturalness",
+      "register",
+      "fluency",
+      "offensive_caricature"
+    ],
+    "execution": "batch",
+    "max_output_tokens": 8192,
+    "model_id": "gpt-6.1-sol",
+    "pricing_date": "2026-12-04",
+    "prompt_cache_key": "singlish-judge-v6-batch-low-8192",
+    "reasoning_effort": "low",
+    "request_contract_version": 1,
+    "schema_sha256": "13e1f8b4236dd9af3f277ffa53d65b5ed20bbaf9e5446e8eafecad2da1de6140",
+    "standard_rates": {
+      "cache_write_cost": 2.5,
+      "cached_input_cost": 0.1,
+      "input_cost": 2.0,
+      "output_cost": 10.0
+    },
+    "system_sha256": "184d561305814051c2f187633d682c85143e1f6d15db9089213b9b00bf5ee56d",
+    "user_template_sha256": "045022a23e3dd7f1b3e93e901ca693bc65271faea7e8aae002c05f76f5289ed6"
+  },
+  "judge_hash": "b5f5457a48417cc7",
+  "judge_id": "singlish-judge-v6-batch-low-8192",
+  "pricing": {
+    "basis": "Standard rates x 0.5 for Batch",
+    "date": "2026-12-04",
+    "long_context_threshold": 272000,
+    "long_input_multiplier": 2,
+    "long_output_multiplier": 1.5,
+    "standard_rates": {
+      "cache_write_cost": 2.5,
+      "cached_input_cost": 0.1,
+      "input_cost": 2.0,
+      "output_cost": 10.0
+    }
+  },
+  "run_id": "bench-test-20261204-8192-v1",
+  "schema": {
+    "name": "singlish_grade",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "fluency": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "score": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "reasoning",
+            "score"
+          ],
+          "type": "object"
+        },
+        "meaning_fidelity": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "score": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "reasoning",
+            "score"
+          ],
+          "type": "object"
+        },
+        "naturalness": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "score": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "reasoning",
+            "score"
+          ],
+          "type": "object"
+        },
+        "offensive_caricature": {
+          "type": "boolean"
+        },
+        "register": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "score": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "reasoning",
+            "score"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "meaning_fidelity",
+        "naturalness",
+        "register",
+        "fluency",
+        "offensive_caricature"
+      ],
+      "type": "object"
+    },
+    "strict": true,
+    "type": "json_schema"
+  }
+}

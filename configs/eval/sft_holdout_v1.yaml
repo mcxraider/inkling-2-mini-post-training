@@ -1,0 +1,15 @@
+release: sft_holdout_v1
+seed: 42
+processed_dir: data/processed/inkling2-mini-sft-v1
+train_input: data/SFT/train/inkling2-mini-sft-v1.jsonl
+test_input: data/SFT/test/inkling2-mini-sft-v1.jsonl
+data_root: data
+eval_set_root: data/benchmarks/sft_holdout_v1/test
+seat_config: configs/eval/external_eval_v2.yaml
+selection:
+  mix: singlish
+  task: en2sg
+  subtype: rewrite
+prompt: prompts/eval/seat_en2sg.jinja
+user_pool: prompts/distill/singlish/en2sg/rewrite.yaml
+reasoning_effort: none

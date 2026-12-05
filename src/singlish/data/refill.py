@@ -59,7 +59,6 @@ def plan_kimi_refill(coverage, request, seed=42):
         available = [job for job in candidates if job['id'] not in used]
         if not available:
             # More jobs than seeded templates: reuse the context with a new request ID;
-            # downstream semantic deduplication still decides whether content is novel.
             available = candidates
         if not available:
             return None

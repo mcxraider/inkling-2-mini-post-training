@@ -10,7 +10,7 @@ REGRESSION_BENCHMARKS = ifeval gsm8k math_500 bfcl flores_200 xstest rabakbench
 BENCHMARK_DIRS = $(addprefix data/benchmarks/singlish/,$(SINGLISH_BENCHMARKS)) \
 	$(addprefix data/benchmarks/regression/,$(REGRESSION_BENCHMARKS))
 
-.PHONY: init-data pull-external test screen-baseline generate generate-replay build-mix train-sft train-sft-pilot eval-fast eval-full sample-for-dpo judge-pairs train-dpo
+.PHONY: init-data pull-external test screen-baseline generate export-generated generate-replay build-mix train-sft train-sft-pilot eval-fast eval-full sample-for-dpo judge-pairs train-dpo
 
 pull-external:
 	$(RUN) --python 3.12 --group external $(if $(wildcard .env),--env-file .env) python src/data/pull_external.py $(ARGS)
@@ -29,11 +29,14 @@ screen-baseline:
 generate:
 	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/02_generate_sft.py --config configs/data/gen_sft.yaml $(ARGS)
 
+export-generated:
+	$(RUN) python scripts/export_generated.py $(ARGS)
+
 generate-replay:
 	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/02_generate_sft.py --config configs/data/gen_replay.yaml $(ARGS)
 
 build-mix:
-	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/03_build_mix.py --config configs/data/mix_v4.yaml $(ARGS)
+	$(RUN) --python 3.12 --group pipeline $(if $(wildcard .env),--env-file .env) python scripts/03_build_mix.py --config configs/data/mix_v6.yaml $(ARGS)
 
 train-sft-pilot:
 	$(RUN) python scripts/04_train_sft.py --config configs/train/sft_pilot.yaml $(ARGS)
@@ -73,6 +76,12 @@ bench-score:
 	$(BENCH) score $(ARGS)
 bench-report:
 	$(BENCH) report $(ARGS)
+
+.PHONY: bench-sft-prepare bench-combine
+bench-sft-prepare:
+	$(RUN) --python 3.12 --group pipeline python scripts/prepare_sft_holdout.py $(ARGS)
+bench-combine:
+	$(BENCH) combine $(ARGS)
 
 # Offline replay: all inference settings live in configs/serve/vllm_replay.yaml.
 MODAL_REPLAY = $(RUN) --python 3.12 --group modal python -m modal run infra/modal/replay.py
@@ -119,3 +128,12 @@ eval-ext-release-lease:
 .PHONY: eval-ext-screening
 eval-ext-screening:
 	$(RUN) --python 3.12 --group pipeline python -m singlish.data.eval_prepare --publish-screening $(ARGS)
+
+.PHONY: dedup-exact dedup-fuzzy dedup-all
+
+dedup-exact dedup-fuzzy dedup-all:
+	$(RUN) --python 3.12 --group dedup python -m singlish.data.dedup_cli --stage $(patsubst dedup-%,%,$@) --config configs/data/dedup.yaml $(ARGS)
+
+.PHONY: prepare-sft
+prepare-sft:
+	$(RUN) --python 3.12 --group pipeline python scripts/prepare_sft.py --config configs/data/prepare_sft.yaml $(ARGS)

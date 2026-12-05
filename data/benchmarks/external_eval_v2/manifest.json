@@ -1,0 +1,82 @@
+{
+  "counts": {
+    "dev": {
+      "gmmlu_ms": 50,
+      "gmmlu_zh": 50,
+      "seat_en2sg": 120
+    },
+    "test": {
+      "gmmlu_ms": 250,
+      "gmmlu_zh": 250,
+      "seat_en2sg": 600
+    }
+  },
+  "exposure_sha256": "e4963c934c2e2023db1a8249bc9e80fdb7ed82df8947ec5b1040c690f9b7b021",
+  "files": {
+    "dev": {
+      "path": "dev/manifest.json",
+      "sha256": "8414b333b3a45cecc7b6bb3c0730096aa9ad55f4325a316a0c83f9b7d9b160b5"
+    },
+    "exposure": {
+      "path": "exposure.json",
+      "sha256": "e4963c934c2e2023db1a8249bc9e80fdb7ed82df8947ec5b1040c690f9b7b021"
+    },
+    "test": {
+      "path": "test/manifest.json",
+      "sha256": "068df47898bf2497ba002eb526ef97928d0a2262865f2f06df78f123af068f21"
+    }
+  },
+  "historical_release_status": "v1 exposed by prior tuning",
+  "identity": {
+    "datasets": {
+      "global_mmlu": {
+        "dataset_id": "CohereLabs/Global-MMLU",
+        "file_pattern": "{code}/{split}-00000-of-00001.parquet",
+        "languages": {
+          "ms": "prompts/eval/global_mmlu_ms.jinja",
+          "zh": "prompts/eval/global_mmlu_zh.jinja"
+        },
+        "n_samples": 250,
+        "revision": "0e619dbeb34206cd48705a1a0ea7fb21cae09993",
+        "split": "test",
+        "stratify_by": "subject_category"
+      },
+      "seat": {
+        "dataset_id": "kumarsujit474/singlish-english-aligned-translation-seat",
+        "direction": "en2sg",
+        "filename": "SEAT_Dataset.csv",
+        "length_bins": 5,
+        "n_samples": 600,
+        "prompt": "prompts/eval/seat_en2sg.jinja",
+        "revision": "302667e3ecc97558996a07f386de166293f0f30f"
+      }
+    },
+    "eval_split": null,
+    "exposure": {
+      "eval_sets": [
+        "benchmarks/external_eval"
+      ],
+      "run_roots": [
+        "outputs/multilingual_bench",
+        "outputs/modal"
+      ]
+    },
+    "release": "v2",
+    "seed": 42,
+    "splits": {
+      "dev": {
+        "global_mmlu": 50,
+        "seat": 120
+      },
+      "test": {
+        "global_mmlu": 250,
+        "seat": 600
+      }
+    },
+    "template_sha256": {
+      "gmmlu_ms": "17b2cfd28ec0ec95d57d2f4a4b2adcccb4f286011589fe4c7bf923ee6b82b518",
+      "gmmlu_zh": "902e5a5a3dfead1536dab432ef07f31d3c253847b6b7919483a2d4d418c37976",
+      "seat_en2sg": "de5080c36ce1e476810f987c02398f852634f203841ee6d7dcf8fe61f9d06aec"
+    }
+  }
+}

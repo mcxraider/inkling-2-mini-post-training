@@ -334,6 +334,38 @@ class ExternalEvalSet:
         return out
 
 
+class SftHoldoutSet(ExternalEvalSet):
+    def __init__(self, cfg):
+        from singlish.data import eval_prepare as ep, sft_holdout
+
+        spec = cfg["eval_set"]
+        if spec.get("split", "test") != "test":
+            raise ValueError("SFT holdout only provides the test split.")
+        self.ep = ep
+        self.config_path = PROJECT_ROOT / spec["config"]
+        self.config = sft_holdout.load_config(self.config_path)
+        self.directory = PROJECT_ROOT / self.config["eval_set_root"]
+        self.seed = self.config["seed"]
+        self.efforts = {"seat": "none"}
+
+    def verify(self):
+        from singlish.data import sft_holdout
+
+        return sft_holdout.verify(self.directory, self.config, PROJECT_ROOT)
+
+    def describe(self, manifest):
+        return {**super().describe(manifest), "kind": "sft_holdout", "label": manifest["label"], "eval_split": "test"}
+
+
+def benchmark_set(cfg):
+    kind = cfg["eval_set"].get("kind", "external_eval")
+    if kind == "external_eval":
+        return ExternalEvalSet(cfg)
+    if kind == "sft_holdout":
+        return SftHoldoutSet(cfg)
+    raise ValueError(f"Unknown eval_set.kind: {kind}")
+
+
 # --------------------------------------------------------------------------- inference
 
 RETRYABLE_STATUS = {408, 409, 429}
@@ -648,7 +680,7 @@ def build_context(cfg: dict, run_id: str, task_names=None, reasoning_override=No
         raise ValueError("run-id may contain letters, digits, dot, underscore and dash only.")
     specs = model_specs(cfg, reasoning_override)
     tasks = selected_task_names(task_names)
-    eval_set = ExternalEvalSet(cfg)
+    eval_set = benchmark_set(cfg)
     set_manifest = eval_set.verify()
     identity = canonical_hash(set_manifest["identity"])
     samples, hashes, efforts = {}, {}, {}
@@ -866,6 +898,9 @@ def import_reused_rows(ctx: RunContext, source_run: str, existing: dict, writer:
 
 def run_infer(args, cfg: dict, config_path: Path, *, clients=None, sleep=asyncio.sleep) -> dict:
     ctx = build_context(cfg, args.run_id, args.tasks, args.reasoning_effort)
+    from singlish.eval.bench_combine import validate_baseline
+
+    validate_baseline(ctx, live=True)
     responses_path = ctx.run_dir / "responses.jsonl"
     existing = latest_rows(responses_path)
     jobs = plan_jobs(ctx, args.variants, args.limit, args.models)
@@ -1391,13 +1426,15 @@ def load_run(cfg: dict, run_id: str) -> tuple[RunContext, dict]:
     return ctx, manifest
 
 
-def run_score(args, cfg: dict) -> dict:
+def run_score(args, cfg: dict, *, persist=True) -> dict | tuple[dict, list[dict]]:
     ctx, manifest = load_run(cfg, args.run_id)
     rows = [r for r in latest_rows(ctx.run_dir / "responses.jsonl").values()]
     seed = int(ctx.cfg["seed"])
     resamples = int(getattr(args, "bootstrap", None) or 1000)
-    models = model_order(rows, manifest["models"])
+    models = list(manifest["models"]) if ctx.cfg["eval_set"].get("kind") == "sft_holdout" else model_order(rows, manifest["models"])
     summary = {"scoring_version": SCORING_VERSION, "run_id": ctx.run_id, "models": models, "seat": {}, "global_mmlu": {}}
+    if ctx.cfg["eval_set"].get("kind") == "sft_holdout":
+        summary["dataset_label"] = "SFT translation holdout"
     per_sample = []
     grouped = defaultdict(list)
     for row in rows:
@@ -1422,6 +1459,8 @@ def run_score(args, cfg: dict) -> dict:
         for judge_id, judgments in judged.items():
             summary["judge"][judge_id], items = score_judge(judge_id, judgments, responses, models, chrf, seed, resamples)
             per_sample += items
+    if ctx.cfg["eval_set"].get("kind") == "sft_holdout":
+        summary["bootstrap_resamples"] = resamples
     attach_judge_accounting(ctx.run_dir, summary)
     summary["coverage"] = {
         f"{task}/{variant}/{model}": {
@@ -1431,6 +1470,8 @@ def run_score(args, cfg: dict) -> dict:
         for (task, variant), samples in ctx.samples.items()
         for model in models
     }
+    if not persist:
+        return summary, per_sample
     scores_dir = ctx.run_dir / "scores" / SCORING_VERSION
     scores_dir.mkdir(parents=True, exist_ok=True)
     (scores_dir / "per_sample.jsonl").write_bytes(encode_jsonl(per_sample))
@@ -2391,6 +2432,7 @@ def run_report(args, cfg: dict) -> Path:
             if hasattr(container, "patches"):
                 ax.bar_label(container, fmt=fmt, padding=3, fontsize=8, color="#333333")
 
+    translation_label = summary.get("dataset_label", "SEAT")
     seat = per[per.task == "seat"] if not per.empty else per
     mmlu = per[per.task == "global_mmlu"].copy() if not per.empty else per
     if len(mmlu):
@@ -2403,7 +2445,7 @@ def run_report(args, cfg: dict) -> Path:
                 data=seat[seat.variant == variant], x="chrf", hue="model_key", hue_order=models, palette=colors,
                 bins=20, binrange=(0, 100), element="step", fill=False, linewidth=2, ax=ax,
             )
-            ax.set(title=f"SEAT {variant}: sentence chrF++", xlabel="sentence chrF++", ylabel="samples")
+            ax.set(title=f"{translation_label} {variant}: sentence chrF++", xlabel="sentence chrF++", ylabel="samples")
             retitle_legend(ax)
         save(fig, "seat_chrf_hist.png", "Distribution of sentence-level chrF++ per model (headline is corpus-level).")
 
@@ -2415,7 +2457,7 @@ def run_report(args, cfg: dict) -> Path:
                 diff = (sub[comp["b"]] - sub[comp["a"]]).dropna()
                 sns.histplot(diff, bins=30, color="#8c8c8c", ax=ax)
                 ax.axvline(0, color="#333333", linewidth=1)
-                ax.set(title=f"SEAT {variant}: {comp['b']} − {comp['a']}", xlabel="sentence chrF++ difference", ylabel="samples")
+                ax.set(title=f"{translation_label} {variant}: {comp['b']} − {comp['a']}", xlabel="sentence chrF++ difference", ylabel="samples")
             save(fig, "seat_chrf_diff_hist.png", "Per-sample chrF++ difference; mass right of zero favours the second model.")
 
         bars = []
@@ -2705,7 +2747,17 @@ def render_report(summary: dict, per, figures: list) -> str:
         ] if summary.get("judge") else []),
         "",
     ]
-    return "\n".join(out)
+    text = "\n".join(out)
+    if summary.get("dataset_label"):
+        start = text.index("## Caveats")
+        text = text[:start].replace("SEAT", summary["dataset_label"]) + (
+            "## Caveats\n\n"
+            "- References are synthetic distillation answers, including Kimi-generated targets; they are not human SEAT references.\n"
+            "- Original requested registers and feature instructions are audit metadata; the frozen prompt asks for generic colloquial Singlish.\n"
+            "- Only exact normalized source overlaps were screened; this is not semantic decontamination.\n"
+            "- A single reference and one judge assessment per candidate are imperfect measures; consult coverage and failures.\n"
+        )
+    return text
 
 
 def judge_tables(summary: dict) -> list[str]:
@@ -2911,6 +2963,11 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--run-id", required=True)
         if name == "score":
             p.add_argument("--bootstrap", type=int, default=1000, help="Bootstrap resamples")
+    combine = sub.add_parser("combine", help="Combine scored baseline and holdout runs offline")
+    common(combine)
+    combine.add_argument("--base-run", required=True)
+    combine.add_argument("--supplement-run", required=True)
+    combine.add_argument("--report-id", required=True)
     return parser
 
 
@@ -2930,15 +2987,20 @@ def main(argv: list[str] | None = None) -> int:
     if args.eval_split:
         cfg["eval_set"] = {**cfg["eval_set"], "split": args.eval_split}
     load_env()
+    if args.command == "combine":
+        from singlish.eval.bench_combine import combine_runs
+
+        print(combine_runs(args, cfg))
+        return 0
     if args.command == "check":
-        eval_set = ExternalEvalSet(cfg)
+        eval_set = benchmark_set(cfg)
         print(f"multilingual_bench — validated {cfg['experiment']}: models {list(cfg['models'])}, "
               f"eval set {eval_set.config['release']} at {eval_set.directory}, "
-              f"variants {[f'{t}/{v}' for t, v in EVAL_SET_VARIANTS.values()]}, efforts {eval_set.efforts}"
+              f"variants {[f'{t}/{v}' for t, v in EVAL_SET_VARIANTS.values() if t in eval_set.efforts]}, efforts {eval_set.efforts}"
               + (f", judge on seat/{','.join(cfg['judge']['variants'])}" if cfg.get("judge") else ""))
         return 0
     if args.command == "prepare":
-        eval_set = ExternalEvalSet(cfg)
+        eval_set = benchmark_set(cfg)
         manifest = eval_set.verify()
         samples = eval_set.load(manifest)
         print(json.dumps({**eval_set.describe(manifest), "variants": {f"{t}/{v}": len(items) for (t, v), items in samples.items()}},

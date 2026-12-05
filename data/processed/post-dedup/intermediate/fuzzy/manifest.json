@@ -1,0 +1,23 @@
+{
+  "algorithm": "datatrove-verified-conversation-v1",
+  "datatrove": "0.10.1",
+  "files": {
+    "candidate-pairs.jsonl": "db2506ee9e84df3f36e6d9af06d61422eebfb3a0c350799bf594c8619d0cac09",
+    "positions.jsonl": "c7aa408c8a38db2f6f6b7cb929168f98783be872f5f927a9ba36d7c9f6b421b8",
+    "settings.json": "651aa135ee584e1a074caab358d52a87d10233aa300a356345f7ad758676b847",
+    "signatures/bucket_000/00000.minhash.sig": "2fcd178b8d96b413219bd723accd82bf384b6e3cba81a36eb13fde068c5d10ae",
+    "signatures/bucket_001/00000.minhash.sig": "96c8dcd9006d4da829a717930503bb55b3182e59c9f2d3adb9ed8dfe2c9011f8",
+    "signatures/bucket_002/00000.minhash.sig": "715331946ace3384d07d8d90e89a73e227012f0cc1850733f458ad40212356da",
+    "signatures/bucket_003/00000.minhash.sig": "4b5de9f6ff0097340ce53229d86826297905b12e0936f1884d897f337f4e13df",
+    "signatures/bucket_004/00000.minhash.sig": "62898871af8685f86fb1c5d7243827c62ebda417564af3e9769f78dcd43b0e0f",
+    "signatures/bucket_005/00000.minhash.sig": "0637aa5b88d3d65eb8c9812517fb3b9ad5e8ce9f8a3320ee349e17d051daed5f",
+    "signatures/bucket_006/00000.minhash.sig": "24e087083906396fa346d9c181e53d7ee74ce18d48f27da4e6ec197f3d6b39fa",
+    "signatures/bucket_007/00000.minhash.sig": "615a0f5d91cfb92906c8958deb936bc09b7b3f88b59d5d4c9f5238617ee18820",
+    "signatures/bucket_008/00000.minhash.sig": "75bf7aafdf46822abc86c7ba71b56088c558daa24a63817913a8368cbcc2822b",
+    "signatures/bucket_009/00000.minhash.sig": "649c643d07c4e6f4af368c93c023061959803d9da09e75be5b6333a3258aac1a",
+    "signatures/bucket_010/00000.minhash.sig": "cb0782504c1f200a423638a9a65c920546adcae6fa9bd88dcfc7375fd9d97ee0",
+    "signatures/bucket_011/00000.minhash.sig": "498b573a7ca68fdb4a7b94f6102900022a4a0bdd703a0d5fd98546755faf3f6d",
+    "signatures/bucket_012/00000.minhash.sig": "ac1c39deb65ce2ab6860d796835bf6ab7144b062befc63f461d45e15fa4a71aa",
+    "signatures/bucket_013/00000.minhash.sig": "597d330e5cf5e3bb52cfbbc4e1488517d023da830dff7641ccbe86c88a381d24"
+  }
+}

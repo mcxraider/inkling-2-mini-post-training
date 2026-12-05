@@ -1,0 +1,263 @@
+{
+  "config_hashes": {
+    "global_mmlu/ms/inkling_2_mini": "cc2cb5b821ac55b6",
+    "global_mmlu/ms/kimi_k3": "55b5e8bef8d40145",
+    "global_mmlu/zh/inkling_2_mini": "826021658a00d756",
+    "global_mmlu/zh/kimi_k3": "5c85b1b29b6d5395",
+    "seat/en2sg/inkling_2_mini": "ea97acd9984587f6",
+    "seat/en2sg/kimi_k3": "df62f2576593e29d"
+  },
+  "config_path": "outputs/benchmark_run_configs/bench-test-20261204-8192-v1.yaml",
+  "created_at": "2026-12-04T11:11:31+00:00",
+  "data": {
+    "external_eval": {
+      "config": "configs/eval/external_eval_v2.yaml",
+      "counts": {
+        "gmmlu_ms": 250,
+        "gmmlu_zh": 250,
+        "seat_en2sg": 600
+      },
+      "eval_split": "test",
+      "files": {
+        "exposure": {
+          "path": "exposure.json",
+          "sha256": "e4963c934c2e2023db1a8249bc9e80fdb7ed82df8947ec5b1040c690f9b7b021"
+        },
+        "gmmlu_ms:manifest": {
+          "path": "malay/manifest.json",
+          "sha256": "fe6fb1b0d343e1dc870611c08d3dec991f84944b8f67735a52d7fde657026b95"
+        },
+        "gmmlu_ms:prompts": {
+          "path": "malay/prompts.jsonl",
+          "sha256": "70af6c147caab19d439aab1a3968b3ebe4ccfb71c72c35bc423c0875cc449429"
+        },
+        "gmmlu_ms:samples": {
+          "path": "malay/samples.jsonl",
+          "sha256": "0b87ddab9e83661ee0a0369fe792b9b217292b6724169d0a0504af840bbfa943"
+        },
+        "gmmlu_zh:manifest": {
+          "path": "mandarin/manifest.json",
+          "sha256": "ee1b3701166cbf958bee7d6af311edddf942e5eed582d7599c50f2103f511079"
+        },
+        "gmmlu_zh:prompts": {
+          "path": "mandarin/prompts.jsonl",
+          "sha256": "9481e5bde024e05eb4c5ea13ae8df39a326654ad6c8f342c2ecb534d0fd4f0bd"
+        },
+        "gmmlu_zh:samples": {
+          "path": "mandarin/samples.jsonl",
+          "sha256": "7bd11253ab32323dced0e4dc0428d1e2975b77f13e9795965cf3bc17ad42c400"
+        },
+        "seat_en2sg:manifest": {
+          "path": "singlish/manifest.json",
+          "sha256": "7fe0505c2a6de672d26f1ea3b35f9d0061c165d91140ccf724622864dc923fc2"
+        },
+        "seat_en2sg:prompts": {
+          "path": "singlish/prompts.jsonl",
+          "sha256": "6c4a60fea4db0ba8b35e27cc972f91220cabeb0d0a27adcff3f3352298fee8a6"
+        },
+        "seat_en2sg:samples": {
+          "path": "singlish/samples.jsonl",
+          "sha256": "919ac7a01caabd7dd0bf02cac53dd1162a3cbac5ca69409865bc3d00476c3ed3"
+        }
+      },
+      "manifest_sha256": "068df47898bf2497ba002eb526ef97928d0a2262865f2f06df78f123af068f21",
+      "path": "data/benchmarks/external_eval_v2/test",
+      "reasoning_effort": {
+        "global_mmlu": "low",
+        "seat": "none"
+      },
+      "release": "v2"
+    }
+  },
+  "fingerprint": "ffa8b0fd7a1b57e2",
+  "invocations": [
+    {
+      "argv": [
+        "infer",
+        "--config",
+        "outputs/benchmark_run_configs/bench-test-20261204-8192-v1.yaml",
+        "--run-id",
+        "bench-test-20261204-8192-v1"
+      ],
+      "budget_exhausted": [],
+      "command": "infer",
+      "finished_at": "2026-12-04T11:48:07+00:00",
+      "pending_calls": 2200,
+      "selected_calls": 2200,
+      "spent_usd": {
+        "inkling_2_mini": 0.084966,
+        "kimi_k3": 1.561536
+      },
+      "started_at": "2026-12-04T11:11:31+00:00",
+      "status_counts": {
+        "inkling_2_mini/ok": 1091,
+        "inkling_2_mini/truncated": 9,
+        "kimi_k3/ok": 1100
+      },
+      "versions": {
+        "huggingface-hub": "1.33.0",
+        "openai": "2.54.0",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "python": "3.12.13",
+        "sacrebleu": "2.6.0",
+        "seaborn": "0.13.2"
+      }
+    },
+    {
+      "argv": [
+        "infer",
+        "--config",
+        "outputs/benchmark_run_configs/bench-test-20261204-8192-v1.yaml",
+        "--run-id",
+        "bench-test-20261204-8192-v1",
+        "--models",
+        "inkling_2_mini",
+        "--retry-failed"
+      ],
+      "budget_exhausted": [],
+      "command": "infer",
+      "finished_at": "2026-12-04T11:49:30+00:00",
+      "pending_calls": 9,
+      "selected_calls": 1100,
+      "spent_usd": {
+        "inkling_2_mini": 0.08947,
+        "kimi_k3": 1.561536
+      },
+      "started_at": "2026-12-04T11:48:36+00:00",
+      "status_counts": {
+        "inkling_2_mini/ok": 8,
+        "inkling_2_mini/truncated": 1
+      },
+      "versions": {
+        "huggingface-hub": "1.33.0",
+        "openai": "2.54.0",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "python": "3.12.13",
+        "sacrebleu": "2.6.0",
+        "seaborn": "0.13.2"
+      }
+    },
+    {
+      "argv": [
+        "infer",
+        "--config",
+        "outputs/benchmark_run_configs/bench-test-20261204-8192-v1.yaml",
+        "--run-id",
+        "bench-test-20261204-8192-v1",
+        "--models",
+        "inkling_2_mini",
+        "--retry-failed"
+      ],
+      "budget_exhausted": [],
+      "command": "infer",
+      "finished_at": "2026-12-04T11:50:41+00:00",
+      "pending_calls": 1,
+      "selected_calls": 1100,
+      "spent_usd": {
+        "inkling_2_mini": 0.069727,
+        "kimi_k3": 1.561536
+      },
+      "started_at": "2026-12-04T11:49:36+00:00",
+      "status_counts": {
+        "inkling_2_mini/truncated": 1
+      },
+      "versions": {
+        "huggingface-hub": "1.33.0",
+        "openai": "2.54.0",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "python": "3.12.13",
+        "sacrebleu": "2.6.0",
+        "seaborn": "0.13.2"
+      }
+    },
+    {
+      "argv": [
+        "infer",
+        "--config",
+        "outputs/benchmark_run_configs/bench-test-20261204-8192-v1.yaml",
+        "--run-id",
+        "bench-test-20261204-8192-v1",
+        "--models",
+        "inkling_2_mini",
+        "--retry-failed"
+      ],
+      "budget_exhausted": [],
+      "command": "infer",
+      "finished_at": "2026-12-04T11:51:47+00:00",
+      "pending_calls": 1,
+      "selected_calls": 1100,
+      "spent_usd": {
+        "inkling_2_mini": 0.069688,
+        "kimi_k3": 1.561536
+      },
+      "started_at": "2026-12-04T11:50:59+00:00",
+      "status_counts": {
+        "inkling_2_mini/truncated": 1
+      },
+      "versions": {
+        "huggingface-hub": "1.33.0",
+        "openai": "2.54.0",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "python": "3.12.13",
+        "sacrebleu": "2.6.0",
+        "seaborn": "0.13.2"
+      }
+    },
+    {
+      "argv": [
+        "infer",
+        "--config",
+        "outputs/benchmark_run_configs/bench-test-20261204-8192-v1.yaml",
+        "--run-id",
+        "bench-test-20261204-8192-v1",
+        "--models",
+        "inkling_2_mini",
+        "--retry-failed"
+      ],
+      "budget_exhausted": [],
+      "command": "infer",
+      "finished_at": "2026-12-04T11:53:10+00:00",
+      "pending_calls": 1,
+      "selected_calls": 1100,
+      "spent_usd": {
+        "inkling_2_mini": 0.06965,
+        "kimi_k3": 1.561536
+      },
+      "started_at": "2026-12-04T11:52:12+00:00",
+      "status_counts": {
+        "inkling_2_mini/truncated": 1
+      },
+      "versions": {
+        "huggingface-hub": "1.33.0",
+        "openai": "2.54.0",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "python": "3.12.13",
+        "sacrebleu": "2.6.0",
+        "seaborn": "0.13.2"
+      }
+    }
+  ],
+  "models": [
+    "inkling_2_mini",
+    "kimi_k3"
+  ],
+  "reasoning_effort": {
+    "global_mmlu/ms/inkling_2_mini": "low",
+    "global_mmlu/ms/kimi_k3": "low",
+    "global_mmlu/zh/inkling_2_mini": "low",
+    "global_mmlu/zh/kimi_k3": "low",
+    "seat/en2sg/inkling_2_mini": "none",
+    "seat/en2sg/kimi_k3": "none"
+  },
+  "run_id": "bench-test-20261204-8192-v1",
+  "seed": 42,
+  "tasks": [
+    "seat",
+    "global_mmlu"
+  ]
+}

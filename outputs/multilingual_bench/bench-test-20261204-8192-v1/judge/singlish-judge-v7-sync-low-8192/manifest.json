@@ -1,0 +1,2219 @@
+{
+  "batch_sources": [
+    {
+      "batch_id": "batch_6b12c42657c881909e890f3324a4eed9",
+      "checksums": {
+        "mapping.json": "445591292f29c2900b3957a66132e008ee0432b881d5e880f4a131ca4222c343",
+        "requests.jsonl": "ac68451b1b0bdc2fe69c53676fa80111be012660032fa60726d88bb5907b8fe4"
+      },
+      "grading_contract_hash": "00f8e86586aa6bd5e640e983933183f1c572d953121cd742b24c913490ce67a8",
+      "members": [
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "1b36acc67a1149d0fe05abd29adb56e6828251525bbb6a5f245452f2539a7a92",
+          "custom_id": "020b300d81b168ae150fd15f66c0f2d81b8f8e3007f4ef2a2dd1ba43ae8f5840",
+          "reference_sha256": "60275e6aedb0a50c916a316f89012a031437f2508368238c877c066341271879",
+          "sample_id": "seat_en2sg_0598",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "8ff9dad121767671e717736b7252fdf2a347cb28e754ed9d54e38efa5102a2f1",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "dee20c0783bb4d2ef1572d7cb50d4bec0c189b0108a81706682264e8eebb5157",
+          "custom_id": "022582388f8a57ae893931069be4ba71928e175f994135eee72e355c2c07b1e3",
+          "reference_sha256": "c65535cf93a0db898f9cba293d08488e1dc1b30f7597dea3f0d86121e6e71566",
+          "sample_id": "seat_en2sg_1455",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "6a992da4d0810d125d86a2ef96d1d248f47f47c1c3a9536a9e1b908c6076c4bc",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "577d17deb665909b8714beb665482ff500349a388cbb4cabf9b3bae4666ec7d9",
+          "custom_id": "044e2d4971e22b54ecf7ac4f20563677e58d395b38fc39a2da899549412a8f3e",
+          "reference_sha256": "75882357fd2e2bfb9fdd0cf1e01e9569c3872f41d4f9d0e6ef299889ee1a3406",
+          "sample_id": "seat_en2sg_0785",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "48275b7fec59a73c1c9b097960f59d2a9a1a62f57050e6f7ffb925a651fe70f6",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "fc86ea57bb59e56fddf4f2e0a8ccf342e232ceaf6d93bc41073593159586ced6",
+          "custom_id": "04a0de4b6bf2212dd304b57c1f19c87702e2f60cd5e3796a09e4638de3e76e1b",
+          "reference_sha256": "8a48eddb7be30ed5b818c29f74a342bb438762bcc68abdfab19651cd1d5b8fbd",
+          "sample_id": "seat_en2sg_0491",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "d1dc0baf6b235fea37097d5d5bbf0a1fc04f5e65e278a30cf2d594ae6f0cdae4",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "986438a370bd33e07e643083ea2a365352d2db7c8f2de6ad08bab0db739f3bc6",
+          "custom_id": "054b6e495b1e36f11fdbc73365ec57226668f8fbc63967727002c27add77f051",
+          "reference_sha256": "60f5966cefc25c8ca52bded02cdc6d3dec6b981c8c24e6de1baf0dc7e52a3601",
+          "sample_id": "seat_en2sg_1471",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "b2dc4e8bd39de215714acd8a2aa56d2548fa06c49fad9f18f66ec5dc7e606fff",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "e4c57ca1b5018382264ecee8fa130bb37910e80337662ccb02e424ca9572629c",
+          "custom_id": "0615203a1e7e22fbbaa8bcc77bb90ee2f58cfc2fabde9cc78a7f9c5d31306296",
+          "reference_sha256": "4f03470ea563d174b99561ac9dc9e1e67dda0b33d29fc11833e8d4d43f8a9447",
+          "sample_id": "seat_en2sg_0361",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "97847f21e8ad107a1bfb25b08c745156456f57281fa9c87009177f43bc7153c5",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "19d1631af527aca7ee5aea70b51decb74b9683e11f0aae60e6aa07413f75fd1b",
+          "custom_id": "06a1f4ab75633008cf2ce604d3d650a86274553387bab5f18b52a96313d02f3f",
+          "reference_sha256": "e2105977cb7b3d3aa70f135b90aaf04ef746a8619098ba10b68c953f058dc6ea",
+          "sample_id": "seat_en2sg_0804",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "7dcd6dac820affc09584a4d62e5264129b9796b968492a02238669d53282e97a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "db89b47b2e40c488bce8f0ae6b4fa18d07ea24a1edc834f8cfbab62486e3c9e6",
+          "custom_id": "06ed889d6af9cd8691c6cf5a62dd04fc41d78f3daadc416e53967d58956cc78a",
+          "reference_sha256": "f55942ed71aba9eec21d4615f407fccfce4169466cbbe0f4a26177f2115d96a0",
+          "sample_id": "seat_en2sg_0778",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "616b9623d1a001d8bdbad576e0687374aaf56ccd4a828add94cc8e996607bba9",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "8e141bf6f489037e7bbd8f767df5ab5284575272e74d4038301dcb8593167a19",
+          "custom_id": "0a5b71155a6941df5ef2804ec92b16cb76ea31842ed1d4dc39d943bbf02b889c",
+          "reference_sha256": "c1a48bb531bb84b018e4d281f4e41fd9ebbb7077ca3145736c675d49aa4b6139",
+          "sample_id": "seat_en2sg_0494",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "6f0563902d0024824056e693d0c29bb431b510004823f3e231fc0a808ba56d86",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "d79100beeb358acdcb6dd33f772fa830267794af6bece80057b36aab0a218f71",
+          "custom_id": "0ad0052fd7236382bfd3b8ebcb06b64b57421db34106d5314f1e6ee6b3125516",
+          "reference_sha256": "ef275fa12662cebfe5d483a14b7b738e9d1e67e532815988276575cd3080874d",
+          "sample_id": "seat_en2sg_0375",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "f2e49cf2ec949ce49921150751df222f1ed2c434124991ea1621ee2f9205a053",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "facbe8b5846d0b21271f5ef7b6028f217ca2a582ec18c3ee3cc3ac444ddf0542",
+          "custom_id": "0c4c487f465dacaedb98ee5d6f1780eb735e0bdd49ada938d0090ef998ec074b",
+          "reference_sha256": "ddb8d0b0d2e89360cb7ee9289298a756ac68e1c6915335154ce86e3ee4ff0606",
+          "sample_id": "seat_en2sg_0596",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "7a10a34ad166b4184a932ff2422fc1e02c794dfbf4d93c4d21d847a959bce09d",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "4a0ae4ada22a737cea74e64b8ddb07587e9e50873e6a575eaa2830e5adaedf5d",
+          "custom_id": "0d5c3c5eb828de415dae23f31cd92890098382adeceaacee3b07e1d7d0a2b9a8",
+          "reference_sha256": "ce9a8aa26a5fda2bdcac0ac22c1a3914a084b47c69186813326b1b829f8d402c",
+          "sample_id": "seat_en2sg_0154",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "71a081bafbddbf6ea915aa740e1d13170a595899d5f543cb58571e755f740fdd",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "8c3c381d0a3ec29144c430ad69644238642332387daea213d5598d4b4d65286f",
+          "custom_id": "0e1f7ac3550836054a8843fbbda0715d208f06bf9b03994aac399532e58177a0",
+          "reference_sha256": "21554fd6a61764cb9a094d0265478840816441aceff5efb8b72cdd63a96d9f9d",
+          "sample_id": "seat_en2sg_1579",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "7ac0ea32bddcdc828c9f360f0462ace60dd436b1583cd73843a91f3d9500c93e",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "04a7568fe0b5b3e14f1778ed86ade0c66c40fd5984c2bce779f002067a0d9399",
+          "custom_id": "0f7190a32ef9a8014cda8ff036fbbdab2f5b549d53cab0d413442a0023a7702f",
+          "reference_sha256": "763f441a59e48ab9f7880dce441107b7c424a78d8c4a33bfac691a5f19957799",
+          "sample_id": "seat_en2sg_0041",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "ce0f447508ebf28fe4337560ea484fed51f74f3855420ecdd67a7bf411ba5ff1",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "cfb6dedcdde222c8990114da8347e0756503ec913b4b2f43af95fcea95d23c83",
+          "custom_id": "14b79efc57e8081b9b4f968eae426f3986fff8b7842c22f70b66a48a07d4e56c",
+          "reference_sha256": "8ae4fd8928ec312690a8b46920d59295bd42191e7d3a5cc4388756b48b139407",
+          "sample_id": "seat_en2sg_1191",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "5968bad726c720905be64c2402f8c97bdeb4e59785382986e2a532ab04c14b40",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "8101271f33e91792842db2472d3d937181d6dcbbbcb69f3cc3bb01586e154d4b",
+          "custom_id": "14e9f0b7190d45ebfb9a041c8377bfc7d277c0e7b06730f03e11cb9104b265cc",
+          "reference_sha256": "ce9a8aa26a5fda2bdcac0ac22c1a3914a084b47c69186813326b1b829f8d402c",
+          "sample_id": "seat_en2sg_0154",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "71a081bafbddbf6ea915aa740e1d13170a595899d5f543cb58571e755f740fdd",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "7985fc5e5dc392ae58eb55592e1dc5beeb35b4df1aeaf224f58282dbad0c2d8f",
+          "custom_id": "1516192d5e5f2fa03d04fd4a7ba878abd6996a4e480a68a122f346b19e403a06",
+          "reference_sha256": "b25d2663aa95f1a3bd88a0800e4916f6738592f5ffc885228eaaeb6058b3bd62",
+          "sample_id": "seat_en2sg_0936",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "e85dcd7ea3f55fe671a9dd97730a98d4cde86e113be51e1fb2c13ecbfd8b2707",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "0cadac50a35a2d5386fcc3715ec1ecbceb504ace41c0f16a0eff449c7db62f75",
+          "custom_id": "1a954cd3a8810c58327a19d2b4e0f61e7c30a99e0b55a6a282eb135a281d8c60",
+          "reference_sha256": "955a3f3527a960489951b0d546d2fed7f8d977f8d880e6a16a35ee891f9f79f3",
+          "sample_id": "seat_en2sg_1237",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "154ccf47a076706313afc61019fcef4ccf82f8b6adbda4394501b71b9759369c",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "72760279c090e040d589b510c01e8c0f445cfbbc790ff7d5b82542b6382bec35",
+          "custom_id": "1c8397ee87a071f447e0a91dd244027813bdf1a1d0534782511af9563b707dfe",
+          "reference_sha256": "e4dc4793217c32bf2e73fe2d094d3d97952cc308229a64de9cb86ac87a6f8364",
+          "sample_id": "seat_en2sg_1306",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "9541c22bd10932ca33a9e5b8be0baf2d14dafe45095a59a29999bc23805b60e7",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "2887c6ca60444946cb7c30ba3e55e6c98c426b6a102b6e7352970dd56e5818f8",
+          "custom_id": "1ebe4da368ac4217052b6f1054e74736e0a1d98d5d18b735d711ca17ccc43534",
+          "reference_sha256": "2887c6ca60444946cb7c30ba3e55e6c98c426b6a102b6e7352970dd56e5818f8",
+          "sample_id": "seat_en2sg_1018",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "7cbf1ac22a202a6587b1a84cfb95bc881f4f68e9c703ec20dddea098a2f44888",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "2f9805280762faaf20f7ed78ef1d79f5afec5e75992a0da41d34435d9e88b6e1",
+          "custom_id": "1f4f0214a87280cb37630e5e300241c1d54b2499c7db2e4fd9afdd93ace0e16e",
+          "reference_sha256": "2041f0daec98fef08878eb07489fdf339965e725ba78abf217adb5bc78a70335",
+          "sample_id": "seat_en2sg_0577",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "50976865673f6bfdcd357706a837fef050a6f46f54cadd11f0ca437235728995",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "6c04d16d9ac7fde4596f1a1e1d9018abfd882ac00ffa855fe71fd4be15b9da54",
+          "custom_id": "1f5d8aed4e34aecc1a105983872220813923c9dc2bef589aa984bbb88a4573a8",
+          "reference_sha256": "59a277f793d440bb79390528c23a912a313062f9f9413ae91592890caa77ff66",
+          "sample_id": "seat_en2sg_0853",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "a61b995fadd320c5426ae28b1962aa71b46b08028e2149e8e9dafe6d918a4460",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "db57dd70ca22a417d8736ad750a96a9ba02de3eed38866db64ff52b223580b4d",
+          "custom_id": "201caa02ac45e213c2b92e3b9ee93f7deab652148071136ad70f13bf38b95067",
+          "reference_sha256": "f481e1ffa8ab6f4ecb84ea8af65ab331df6e25f8093fdaab48c81bacbe7cca99",
+          "sample_id": "seat_en2sg_1487",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "006ee2dc254c5b6ce69eaa69c695e1124c299583d23e4988cabde600f4a74f21",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "0bc4c9588bd95a7a9f737a6c317fa5e76082e36649bba5edf34e63447ad9fbaf",
+          "custom_id": "2238e1bc62e1f7dc1db8005dbedf3806824d6b7a37c362f2a2a67354e77fdc6d",
+          "reference_sha256": "e260c328dce6cce69f1b00b7268cc0a7b7a308353e220b01c2ffa1a8a9fb3002",
+          "sample_id": "seat_en2sg_1572",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "86eff03a86b180ad3e18b3368af0d3e03a90e7c99220f479f1b772a9429ccf4b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "f918504a20411711ff5800130533db47bfc100b8729dc14cd325cf82363eaf46",
+          "custom_id": "2258f2179d3a9aaff2595bf1a80bc20a8dde151f153dcb5c1a1c6ddc767f57b9",
+          "reference_sha256": "60f5966cefc25c8ca52bded02cdc6d3dec6b981c8c24e6de1baf0dc7e52a3601",
+          "sample_id": "seat_en2sg_1471",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "b2dc4e8bd39de215714acd8a2aa56d2548fa06c49fad9f18f66ec5dc7e606fff",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "2077d3f4efe6f51dc3a70c972ecf03272b900c6bef83257a759def9551f549db",
+          "custom_id": "237c36f8223ac3a0da94a4758fc4f0dac69ea5c3e8195225fc959c6fad8d7485",
+          "reference_sha256": "2041f0daec98fef08878eb07489fdf339965e725ba78abf217adb5bc78a70335",
+          "sample_id": "seat_en2sg_0577",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "50976865673f6bfdcd357706a837fef050a6f46f54cadd11f0ca437235728995",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "6afcb02a00f5b5c03d8fc8ccc080466b376d381f8b51facc62c3385b860c6592",
+          "custom_id": "23a942cb939e952c04eba03dc6ec11491d4eb74317dacc11af4509b5a6f993ea",
+          "reference_sha256": "27a8135bdd5c5970146efb2c3639124421c61619e648b6743d86272fe1fe126c",
+          "sample_id": "seat_en2sg_0281",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "74909ace56345102a738f27839751b04b7f556c7e93dd1c385a5214f3d10c0ce",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "26fc9bc582daa80693dd1a2e6631e82f0dd48b0dcbd86ddf525d0c26e36e6c20",
+          "custom_id": "24f941a3a380504bfe876e8551b3547aca9822cf3e8a928def928038696b7076",
+          "reference_sha256": "dfd1e4aee7515278d3d7ad023a49a8407e56bf7f48835cdba52644159ba9c119",
+          "sample_id": "seat_en2sg_1388",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "fa55d71dd08efbec420d8396f938b785c98f30588ff59b317b1e188c5213c8d3",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "041443f6e8b1d279cd540a7974db71e303f5f441615a1a68d44ccd9aaf67f934",
+          "custom_id": "2562a64975db0bb0f666cc77ff4ae9185611aa753da5c8f3a1ea46c8fae14003",
+          "reference_sha256": "4fb87c7eef9a530c9a3f00337bfebd795939b5e04601741f08ef55dda1c47e22",
+          "sample_id": "seat_en2sg_1251",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "98edafd84333782fb3b74333a7ff7afd6c8dbfd761598c206420fda0dd5ced7e",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "47bf7717672981e21f3dcb66d6934e12077e047d1d37a360f583e5f596aabcd2",
+          "custom_id": "280ad949b511456642876fdc8ef777fccae39b684b7363a5b96c4a2427dbc127",
+          "reference_sha256": "a1ef17c1078470acb5f8826c132151caf844f5e8732efa4ae71c9c9b2b2ba5ce",
+          "sample_id": "seat_en2sg_1025",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "dfd785ba9da691e0557da45c8912ff6d76a95ecddaea13e8afb8fda4594dad0b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "4ccf363932b4e786c35568979e794f71f7d4fbd21ad10dde6a820d9c7a553926",
+          "custom_id": "2c51f08d2dfeb760bea8d9ad20de0d48372fdc7484ec4ff659380bec637a01c2",
+          "reference_sha256": "747c66ddafcffaf8085a7bbe2aa99ee9df61af7cf3ee6b362a9a2ebec14b18da",
+          "sample_id": "seat_en2sg_0581",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "82b00571373c31ba59e03df5e7daa3021d480e66fb9c11682883a65b099712c7",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "5d748d0d868790a21fd86d78a93093ec53525f01f367d686b85970bf0ffcdc38",
+          "custom_id": "2dc55e5807a2ce78a95900a862e3ef11fe3f67ad6bee0875e19c0a480bd59682",
+          "reference_sha256": "2af299eeab05ab8ec1b7e5f03067437d837d50a7fb37e8382c6ce586d3844db9",
+          "sample_id": "seat_en2sg_1427",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "1792edd800fbde20acfd9476d2d34e994bab4a3a9de3a4e7adb4006081159df4",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "a777c4898b2fdb948c9416355a3b43a8d003a4d7d8b5f135f5dead004ff79100",
+          "custom_id": "2fab719fadd793861a16ef62caac2c449411d35ab4a436dae5ddf80aa063056d",
+          "reference_sha256": "8081987fb8d36224cc191567152c5dff5e85b0d06774931d4039f0d3c3f58cef",
+          "sample_id": "seat_en2sg_0663",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "35770528f7ebf66002dc3f2ab0abc77221a9ab47c27ec75b7f6b6eff800366c3",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "42bba43d4476a95c539851a641bb6dcdca5cc8c905fd17967fef29c17acf3a7c",
+          "custom_id": "3047d27ca2370798e32646b9c1cb61ac204280daa7c562baef70e043cfc030eb",
+          "reference_sha256": "5820cb49e776acc37e2d9aa922ead746c19e639976682b637183e49725e60eff",
+          "sample_id": "seat_en2sg_0394",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "ec9fff0eea2df4a5ac5a18fea88b348da74183974a75dcbe77ce9e1ddf112128",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "63fd6652bb72764b7882d1a6053354f0135eca95cf538a6a15490676c509a54e",
+          "custom_id": "31fab7d148af65b96cada0bb0f674693a1d77ecb96ef2a1dc5f556b052321647",
+          "reference_sha256": "9581ef365157866784fa6db159d47ecfaa0233dae6e9b4ac5b05b46f4751dbb0",
+          "sample_id": "seat_en2sg_0271",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "c7acc36d35cc36fdfe588d4cf8013fc10e0873d1fbc5d44bcbaf5ec409c1943a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "898cbb37b30684cb0c3b60a00ca85e4438667fbf6f894d3d26ab930a6cb4242f",
+          "custom_id": "34c9d2b87a408a5c085820441ad0fc3f8081804bc4766b37e49181e82b2175d0",
+          "reference_sha256": "30c391186aa63461043d247119c4014e04438fa695d30007aa82d0d629460675",
+          "sample_id": "seat_en2sg_1398",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "5f57c4eb0663e5f6db873236a47b78353df62e457682af66632b3ecfad1bf75d",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "6fcf02b7363b40d73aed2c344cf275376e6ba40e1727088b46cc743a6b6de8fa",
+          "custom_id": "35c4511fb95e12b6177238738ed5da6da4ce7582f5b078d90bd301c33531f862",
+          "reference_sha256": "ea0feb95d4d89dc7a401de3aeb6f088d410ce9a55952ce000d3e98bece58ff98",
+          "sample_id": "seat_en2sg_1241",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "1eb57dc7c129c244a601cf94cfa04163e9b967dd62f38acf649b913bedd316f0",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "8694c10160ec72ae0d8355d5bf084e4e2fed08adf4c3f0f80acd0c1a163db47b",
+          "custom_id": "370104a6edb1a28b041e154972073da3fde0ed6fedef40dd12e257c4a872ff9c",
+          "reference_sha256": "7b9bee88da9da4e8007f6ac71aaa7df132a4917bc7e6deb8d51814e09547068d",
+          "sample_id": "seat_en2sg_1462",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "acf08ab58dffc4bcfb975abccf0247543f738ed388dd3d59105587d6e485ade3",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "f740ef8a63157364d633773da296a717f8a024e367967dcf9258a078996708f1",
+          "custom_id": "3bb5057516188982767483b446adfd42a25af5e1b28403e0cadda1a4fa9466e0",
+          "reference_sha256": "6d5b2a7d138e9ef9a7cda198a75c7e2a42ef83c538b09ca93cdbbf8206ef8d92",
+          "sample_id": "seat_en2sg_1509",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "f731de1eb68a08515e74beb6a0b865e82ba6b049a54be6496a14e129a36765f3",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "5b400735f8d27871ab5d9a463b6346598d746cf1015daf1a1b4218ae575487fc",
+          "custom_id": "3bbf724e5337e39bb9c0a7f5d9773dc81f35cf1c4ba61510d0dc383223dabc84",
+          "reference_sha256": "ea0feb95d4d89dc7a401de3aeb6f088d410ce9a55952ce000d3e98bece58ff98",
+          "sample_id": "seat_en2sg_1241",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "1eb57dc7c129c244a601cf94cfa04163e9b967dd62f38acf649b913bedd316f0",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "a7cf2d20146181b347b926a981dd4dc44598eaa9215756dea13bf3cf7e6f4fb4",
+          "custom_id": "3c2b0c0d9ce36eb87ff3531e66efd500f307681fd79fc99a9c8c9abfad244d84",
+          "reference_sha256": "c5f21078a52717152bc3230e3ff623f4a8fbd839fc50b32384982ecdf2551752",
+          "sample_id": "seat_en2sg_0027",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "406da861475980ecd98a30b2a2b20129c1d1945e5a4e5a7a10496d3523d3e074",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "66aa5d3e96c20d7fff78b619cf004049a577e2b7d4bfb46e127d604ceec019d5",
+          "custom_id": "3e87519175dec5d6fcf7a6769afdc60754191d36784b48f9764d894388d0d89d",
+          "reference_sha256": "bd8ae62f62fd545309ae489306a48ac1e544209cec6f634e370788fee5ca3045",
+          "sample_id": "seat_en2sg_1575",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "1b568154258c3c56537651dd16d33bec8905c7fdecb79d6c29252d4ede730d6b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "12f33e3aff11779bbd5beff622b96800228dc1fc506b3b8c5d5b849bd959f0ea",
+          "custom_id": "3f4cf19396cd40e5a7fa7fd083f5311d7065353a9037ae55dffaad76d8f03f18",
+          "reference_sha256": "99218bc7bf240db0e01c536ef2f5cba77683a6034f4b90a4fdbda75bc55faf05",
+          "sample_id": "seat_en2sg_1041",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "016fdd9b6c3fc3fbfac2683bf7571e9b1a9ff26a8bf7feba76af4f7bf567716e",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "1d587550da84e54076fa3321e4eb69ff71eb05f1fcc9e6ada5f6410decae3c93",
+          "custom_id": "412a461b2c52cc93bfa79fc0d46cd31770296509d1472475178e137265068b94",
+          "reference_sha256": "983669f2e1dd647494c95ad1ff78df2010fc2c7929d475cee7141e636646b103",
+          "sample_id": "seat_en2sg_0983",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "e8d74fec71075c796a7924f7ac4341fa2418c71c4235aa242a3a4a17e9d614f7",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "192e656a05d594a12b855e4e74c0b6ab0924edebea18c3d98d248d65707c1e1e",
+          "custom_id": "414c715c70e96fb17a7330b37937d6a436ac8c750e228c6d3f34c46329407e9b",
+          "reference_sha256": "59a277f793d440bb79390528c23a912a313062f9f9413ae91592890caa77ff66",
+          "sample_id": "seat_en2sg_0853",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "a61b995fadd320c5426ae28b1962aa71b46b08028e2149e8e9dafe6d918a4460",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "d21f05fc70d4bc00c637fe7c6d94ff4eb9eee4cf60d1df8c1601de0453a0156e",
+          "custom_id": "41c8a495199dcfc658f63d9994844ef0e5fa02e8bb41b366cf0e1a32e1c7aa76",
+          "reference_sha256": "bac2f20d3b9d6897bb54780c9cd760efac744ed0a9c511eb92fd884c8c22f783",
+          "sample_id": "seat_en2sg_0399",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "51c3a2edfccf81df0ac5386613dde06ceb58f4226fc2b614686fc3a715a99a68",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "8326018cc7fb963bfbc01235e15ba5f49629b7daa7ab1cf833155a92def8d98d",
+          "custom_id": "43acbded7614fcf89b6332aafb7a02b4d8f3b1db849ae6d0cd641b38912367bd",
+          "reference_sha256": "144a10fdd04fc0bb5523ec220d4826b01275fff268b4a254ce84284861043b00",
+          "sample_id": "seat_en2sg_0619",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "8ec2a73c08ab3f46d6443c2a45885be0caf13d9665d09b420418e58be6cf912b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "a1ef17c1078470acb5f8826c132151caf844f5e8732efa4ae71c9c9b2b2ba5ce",
+          "custom_id": "44d6dc557910feedcf089f5b58f80169ee26e96365e4e91353da2d351ba46683",
+          "reference_sha256": "a1ef17c1078470acb5f8826c132151caf844f5e8732efa4ae71c9c9b2b2ba5ce",
+          "sample_id": "seat_en2sg_1025",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "dfd785ba9da691e0557da45c8912ff6d76a95ecddaea13e8afb8fda4594dad0b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "20132c72962e68b43301a0a87bd75c0e66485f0f1b8bccba1d6b3dee0b1fbb24",
+          "custom_id": "45dfbb417b698582796c34ede767a2d3ef1f7b579b206cd6d821795b9f855e85",
+          "reference_sha256": "647b3470ae92710f3b2927522ea02b7a2720b0785d5846a41ee15cc1880c9b10",
+          "sample_id": "seat_en2sg_0536",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "49b4a9da40ff9e020711793c8accb76d93486b80c0da8721b1e2a839be6d80a3",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "41b16802b17989043b38e55be638a609020ff706376d5d25c553d36998f9b1af",
+          "custom_id": "46153f3a13f458fa2eadad6c8333407d44e57f992fc39775e23c4ab59f3eb8de",
+          "reference_sha256": "d8c1ac1b48988afac64d2b7a0a4485443d22b034bb4ded5438f333e55b5f0a7f",
+          "sample_id": "seat_en2sg_0036",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "d2f764fbcf6e09bc37f2474bd3921075569d5a0afede1135decc227c529223a1",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "021982b0f8d6208c6eb4afa85a76d72336631925a0f9c3a8026e73ce6e5a1574",
+          "custom_id": "4689c93329af862aad089635dc2283e59b8ca98f3047ee8a2e777785a13198b5",
+          "reference_sha256": "6e4be18269252aae2ea3b0c430c901999f6d7027573e8893aa45d366503cc614",
+          "sample_id": "seat_en2sg_1557",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "6cecec400183413d8ef8c94023b41bc746e401ea8205139d2a9c29e24f8c54fd",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "9efd87dc220148d37f6e0a73956c379b751491276f68ee20ef02739e102b8ad6",
+          "custom_id": "48a6e3b85270bee9aae17f0e3ce0b8126900d53f7c16cd3f9f51f88cdf5c70f1",
+          "reference_sha256": "3ab6db23d08008ee123ed2ddf56180bd046f1701108da3d9a2a5f32ba966f647",
+          "sample_id": "seat_en2sg_1436",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "0eeb4809dd086ceb3aa0b739bf7cc4c7abce9b64853fca4d031311e976b38358",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "64fa036997d2bc4904b0e6674cbf0af5ba3401db863e50967a1dfdba2ad1bc8e",
+          "custom_id": "48ddccedf52318c34aaf6eea8e59d5fa0e57dd9f2b64cb59005613dd58eff317",
+          "reference_sha256": "affe6de57af4a5662f29d1e0e1d2670e559ca376295dac7d0f7fe028fbdeac1f",
+          "sample_id": "seat_en2sg_0644",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "050ec028dbcae5cc1d88e41c8f2dbf9ae6b0c02b12d78dfc39d19b18924ed5ba",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "69046ccfacdb43df310b02c5a88501c79f20fcc92da714cf143cc181c27fc2d5",
+          "custom_id": "49279cca7033f5f2581088dc2c4943bba36581c29b2ae8910740196bccc2b6f2",
+          "reference_sha256": "61f6c9c4a292e8f1b1a45cb3cecdd17149ac61023f2af7b09282ada84454bfb9",
+          "sample_id": "seat_en2sg_1054",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "03a0dafff37d50d62efa5b4f5bf3f1ebf9dee8f49c967882334aff76842710d5",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "1c3f41f4dbff10663430a5cd945eba1af909627c2e6ad60dce4f66f83edf7511",
+          "custom_id": "4b213098fb47eba1e8df6e432c37c5af6cd338d77f2ef347ae3d8b6d327290d9",
+          "reference_sha256": "23fc5b2a9650a14d51cce55d84ef922cc3ac5f4385fce3ac4ab2be76f65354cc",
+          "sample_id": "seat_en2sg_0604",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "de12da200f8407dda6e400d1ae84c52c36557e55e9c097d2ab229b2186e35097",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "69284694adeacf154b5ca4986b91506263cd420338382f2e7aba1b029a99eee4",
+          "custom_id": "4c279cbad7f13cce18b9d5fb16ead2438603131f1f9d36dd9719a7f3e0fb0019",
+          "reference_sha256": "dfd1e4aee7515278d3d7ad023a49a8407e56bf7f48835cdba52644159ba9c119",
+          "sample_id": "seat_en2sg_1388",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "fa55d71dd08efbec420d8396f938b785c98f30588ff59b317b1e188c5213c8d3",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "5c0a22a9d602aab81cc9a379974d59aaf1bdd9ca06f40e82a989bea6a84a17b3",
+          "custom_id": "4c6b395b9ffed42b573b938fef65b682c402c8bed70a83b5bddbe6c03d34ba0d",
+          "reference_sha256": "c65535cf93a0db898f9cba293d08488e1dc1b30f7597dea3f0d86121e6e71566",
+          "sample_id": "seat_en2sg_1455",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "6a992da4d0810d125d86a2ef96d1d248f47f47c1c3a9536a9e1b908c6076c4bc",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "ef4708a220612de42b66c2a370182d6120d34f9310ad79a0653d061f11264c56",
+          "custom_id": "4d4fac0d6a0f6ea030abd66d16064c6ee70e18715757e3d99728a4a7fd29161c",
+          "reference_sha256": "f98867af5c78faee71d2f2b689ec890275a5f27b06ef8fe191e70770bcbdde78",
+          "sample_id": "seat_en2sg_0014",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "b929d141f1871af708d6adbbbd9e5f7d729c822c8c5c1ca0dcf23a9c584c919b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "29658f58b8b1d7a70c9fd31dfccb0fd064ba36e6d22e4a7acc0a55a3c0775536",
+          "custom_id": "4fa82cfebc23e6490bb496ece2553c6e40d90260caf25c8a635e4f18b07e5547",
+          "reference_sha256": "9a37e0c0ddb7378369a96e0c72574a3748b3a6e5a7e3508da2a5e117185a4a0d",
+          "sample_id": "seat_en2sg_0901",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "6956e2e2008803b4057de9b83ceef6d46e495d3954f5caf403d28099c7aac53a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "7befd36d15d326babba1de72dca97bcb4541d848446258f0485d3910d8a28a20",
+          "custom_id": "5184d789574439e2660f71e522f4716729523f7577d9d6ba8d6243e4dd415139",
+          "reference_sha256": "e4dc4793217c32bf2e73fe2d094d3d97952cc308229a64de9cb86ac87a6f8364",
+          "sample_id": "seat_en2sg_1306",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "9541c22bd10932ca33a9e5b8be0baf2d14dafe45095a59a29999bc23805b60e7",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "eaf826204e3a797e4fa1c45e928c3943cf317c43c000544ff40f4a981dd1b3ab",
+          "custom_id": "5207257aef859630847cf42b05b631595f035cf3e4ab7f7c85aaec27a734148f",
+          "reference_sha256": "7b9bee88da9da4e8007f6ac71aaa7df132a4917bc7e6deb8d51814e09547068d",
+          "sample_id": "seat_en2sg_1462",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "acf08ab58dffc4bcfb975abccf0247543f738ed388dd3d59105587d6e485ade3",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "35e6828be3cc701a93d9421fffebba986be84f484b3ff4f6415445b7ca368462",
+          "custom_id": "527a2ac8c71bcf1a63b02654aa4fe382cb26ce94039a848b6aa7eaed01de6a35",
+          "reference_sha256": "e2105977cb7b3d3aa70f135b90aaf04ef746a8619098ba10b68c953f058dc6ea",
+          "sample_id": "seat_en2sg_0804",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "7dcd6dac820affc09584a4d62e5264129b9796b968492a02238669d53282e97a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "2e319c3e55025dfc0fb8ded23fdd4dabbbb14551b33aca3e033373c632195067",
+          "custom_id": "52944ab6b928b270864caef6e8fbdd4fa3bee877554bb8254cac59389b796ff5",
+          "reference_sha256": "e260c328dce6cce69f1b00b7268cc0a7b7a308353e220b01c2ffa1a8a9fb3002",
+          "sample_id": "seat_en2sg_1572",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "86eff03a86b180ad3e18b3368af0d3e03a90e7c99220f479f1b772a9429ccf4b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "4507f1fa53e3e3b80890931b2a2433fb06d21eb1ced6720be64a3b205e9d1b36",
+          "custom_id": "548cc9f2ad8a1f002f61496049b2379bdedccf44a43aa7344b3b5a87b9126274",
+          "reference_sha256": "a6222bc1eb3cb31442572469e0b24c9e6e39e86f89bfeccd6fdac0e3710c0efc",
+          "sample_id": "seat_en2sg_1523",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "adc7c6b4fdd52cad88b586b5292b3f7060d6fa15cd96d50a3e8ada55364a675e",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "a777c4898b2fdb948c9416355a3b43a8d003a4d7d8b5f135f5dead004ff79100",
+          "custom_id": "55c0d4837585a302c97aad94cd0c71969ac7c827b09579febf13199ceeb45dfc",
+          "reference_sha256": "8081987fb8d36224cc191567152c5dff5e85b0d06774931d4039f0d3c3f58cef",
+          "sample_id": "seat_en2sg_0663",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "35770528f7ebf66002dc3f2ab0abc77221a9ab47c27ec75b7f6b6eff800366c3",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "0e165d89f9c1dcfd8cd59cd2cb564fd830f2f019ea4f54554e304991c178163b",
+          "custom_id": "57d100b9c5f6ef1e9b652cee8f0e0981b6461aae0179df51e959aa480e0f9107",
+          "reference_sha256": "ef275fa12662cebfe5d483a14b7b738e9d1e67e532815988276575cd3080874d",
+          "sample_id": "seat_en2sg_0375",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "f2e49cf2ec949ce49921150751df222f1ed2c434124991ea1621ee2f9205a053",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "e543f04e9e0d2d008d35ae678e8a9e71b934543548c4950fdba84b6e8e654a55",
+          "custom_id": "58bed6d8832030e0408dbc852cfa411a9d6a04e2fb4df3431f2adbf67fc5d1b3",
+          "reference_sha256": "144a685f57872e28f2b1ae4d40509303bb315c39211d51a21cefd23908898cfd",
+          "sample_id": "seat_en2sg_0484",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "26933ac53f07772c007128ecf2b7e8ac59449e4550e54af9766d0d6b1ac176cd",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "039abab3df9bbb49edeba815f56fcf4bfcced460f4551587d243ef5bc8518d89",
+          "custom_id": "58ea15ea75ac78d8e5c67539befabfaf0d14057dfd1afbff6cafbd1537f17adc",
+          "reference_sha256": "9e22ab08f13a5520e74f1826c86fc6053c415ecb5f2313331d1f00930bf44b04",
+          "sample_id": "seat_en2sg_0204",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "6f29234fbd27a9b4e3077de9ee1bc7fbc6a061371a5c7644eeb34d57c4903090",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "7c38a684253f4f255e156acf8f58060a21c26e94514e6a9b2a5dca7b655946e9",
+          "custom_id": "5921ce398a5ec82e87b1d8df22b9355bbdbc8501f2fb511fabbb25427b6fd515",
+          "reference_sha256": "955a3f3527a960489951b0d546d2fed7f8d977f8d880e6a16a35ee891f9f79f3",
+          "sample_id": "seat_en2sg_1237",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "154ccf47a076706313afc61019fcef4ccf82f8b6adbda4394501b71b9759369c",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "8824fb2aab587e2399c250ac791a20b62fbeba9ebfafd202b1fa1f580d83262d",
+          "custom_id": "594daea63a34d0a3237e27316cff0fc59e004b3e3f896a4c08c81761f8668e7a",
+          "reference_sha256": "7964ebf5d925df3ffb593469b0ae6b462c8fb623e83d7dd2df25afa9e570028c",
+          "sample_id": "seat_en2sg_0964",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "fb1cb098c38234696898de9d0298aa68d0d5ec63b67017f3e3f260d72ced6d75",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "cd58f2a69d0baf696cab5cb331b788520f53f0708ba8cd25c9b62f31eaba8b34",
+          "custom_id": "59838e540d746c8d3598d7cf624a3dcf32bdf9c48492216a09e9e53e1bd58dce",
+          "reference_sha256": "efc2385eda459e51ace762c5d1cc8271273724c6f0e1e331f74bdeb36b412986",
+          "sample_id": "seat_en2sg_1280",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "b3390c17f70309b765c789ff206f5fd50df34880ece7c875a08cc3a9c7c47104",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "ab93d5ea3e0839f2a2398de79ccf2d9a1056862eeea1678f5e969cba8c33bb8e",
+          "custom_id": "5e3f8030cb087d65b689e48846937f341f8a0cbb5517b6eeccca868c13c2b9c1",
+          "reference_sha256": "719377ff3b85ba790af81183a8df244460d9d2a7ffddd36f47801956e4d9bfa3",
+          "sample_id": "seat_en2sg_0440",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "7b53051af10b4ed575e5a14fc405bda3e84835d8dc8f89b2e48da663b59de7ce",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "77caaafac27c4af395e32cc5209701cd88c968e747ea969e672e60fd36226a21",
+          "custom_id": "5e483a9cb565c0701e2ce880c36cf2ca44f95cd351e05a1e6028213a6635895e",
+          "reference_sha256": "264b1018f0c15b4cbfa11ed5782598d1b53bc943aee990edda3e25c67fd52a35",
+          "sample_id": "seat_en2sg_0299",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "d33b9c852862eb720e3906f60b5ed7d985ee7536905324c74f74a64718346cfc",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "a9fc4db9bf90b7277044f6204b2be583c1d03656dac3df3ccaef1e4511a6d969",
+          "custom_id": "60842b7ba7dc58146524d41bc0235c6b920a683b1b04f3df9531cedacb873b20",
+          "reference_sha256": "dee324d37b46b586c834e81dacd0db1d19270ec9d8dbe13f802a134f72873ecd",
+          "sample_id": "seat_en2sg_0402",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "3f7f0bdf523189dd7dd653cc6cc6251245ca522c5f5e90e9efe2940eda285c16",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "0610a85d71bcabefc2ecd22866337680ed86f938295e0dbede704f23732db25a",
+          "custom_id": "616266adc4b048f3a38a3969d1e25bb66a9dcf46253f8817af992217268abadf",
+          "reference_sha256": "1d5fd677b4cb691728fc37ef2309eba03747af8f55791643b8864bb13b31cca4",
+          "sample_id": "seat_en2sg_0584",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "7c90fa606e4b9222b92f591c2f238b9681df0c79ca6fbef4f9654eadb2a5afd1",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "bd508d562cd7b35b776e73b84b1d6333e564fe3086bfd1d5c7e18d724fdce101",
+          "custom_id": "6256d05d888070f83929ba221daba5c5dfcb95fdfed038336e4254d4bee7d982",
+          "reference_sha256": "23246559c75e738b2edb31cacd54a6e0b7f1ebf5637b68f260339a613dd63d99",
+          "sample_id": "seat_en2sg_0876",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "6e4d7a8f21453b79584d041c64013985a4019376a204eead3db85a0533bf3bcc",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "880667342f422c66f4f82a3bc723970d5555a0f0779f37c7aadab903c80640ff",
+          "custom_id": "644eede64710c4d7cbca7c59521da8dfa6f63c681c7e7bbaba0881cab2d70205",
+          "reference_sha256": "811089e60e4ca022f21fad261ec1fbec0a0e8fce7a4a7e8a378ef89fcc70461c",
+          "sample_id": "seat_en2sg_0790",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "6d41fe8b10664d276992a10abfe91b165a53e4cc731b60674bdee1b5b2fa1a68",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "1cc1cf5daface8d240145bc2e86b3b10c794f1e97ed1f1f5534babade017496e",
+          "custom_id": "648fe059ce251723f305c775294940cfda5743907633f28befcff547a411a46f",
+          "reference_sha256": "4d81d6db02d4d27198ebf09c8a7efa751fd8556cfd07f5c50ba43e9ec175e90c",
+          "sample_id": "seat_en2sg_0599",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "48c96b587ec1d2c23efe87363106200d6f4a5aea71e91b95fc6b0028590d18b1",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "7a7c1e0ab8149db222fcc7bbe801a293da4a5f1dd9ec44cd2d01fcd635966e49",
+          "custom_id": "6907deed99a874ab8b9b0f4345199d9b6938e9df94831c069fbffde6ff4375ae",
+          "reference_sha256": "23246559c75e738b2edb31cacd54a6e0b7f1ebf5637b68f260339a613dd63d99",
+          "sample_id": "seat_en2sg_0876",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "6e4d7a8f21453b79584d041c64013985a4019376a204eead3db85a0533bf3bcc",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "1900f42895a7f20bb2028659d42af03230921537787f53c05d1e11640e95f8c7",
+          "custom_id": "6af55fc80a9e89c0afefe59ddea88ff1ebd7c830bc9e3a7bac20bf6f1f35040a",
+          "reference_sha256": "e8e68ad96d8a4b1acb30dea37ade28df5e30c3d618746f39d20323826f93643b",
+          "sample_id": "seat_en2sg_0377",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "1d8fea1990a16a9d290e0927532afffb095d252906974e368d8c2e6f07c0b04d",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "a2625b5c2bcf54cab478a32865063a9c15e518b37af1025a44041c43a4aab82a",
+          "custom_id": "6bde1937ce9f39619b5fdbb5f26244b72d8767424433ad5c1de77d01b0a439ae",
+          "reference_sha256": "c88e36e826cd34683b9192679a6808421f1809adc8c639c84911a9fb61a83537",
+          "sample_id": "seat_en2sg_0459",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "fa829319932891888b86b6ee9f7aaa59b2f2092aecec38c2676eb8037422681f",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "d2a953ec05c0a4e1dd5840bb6cc8148edeabf08faca6844ed6ed55c26a56a1d6",
+          "custom_id": "6d4fde2c41f369b239d8ad9229f9452cdb9a936889e8749411af38344a661a4c",
+          "reference_sha256": "747c66ddafcffaf8085a7bbe2aa99ee9df61af7cf3ee6b362a9a2ebec14b18da",
+          "sample_id": "seat_en2sg_0581",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "82b00571373c31ba59e03df5e7daa3021d480e66fb9c11682883a65b099712c7",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "07e7d724fa7b17a97c6fd95a776f99ca4a96f59b7cfc1a9031ccf0f0e22010b5",
+          "custom_id": "703a11255d0f6421e6954523b30d4878e784dfe901c46ab5092e0c7fc97046c4",
+          "reference_sha256": "18bdfcf4c671ad467567ce9813c4f382d1fbac817ad47c4c827c59fb3b2f8841",
+          "sample_id": "seat_en2sg_0103",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "c13aacd2f88a6d8dda8db128b622dfb8f5449cc9e1511504ff6d7024518ae51d",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "c71bb6889fd19886abcd863018f176777c451df0b7dec20f3b44eff74a25f2a4",
+          "custom_id": "7046138330a6f5e59da0db4a1bacb051bc2f4b15dcf9a3b2957eef8a2f09556b",
+          "reference_sha256": "144a685f57872e28f2b1ae4d40509303bb315c39211d51a21cefd23908898cfd",
+          "sample_id": "seat_en2sg_0484",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "26933ac53f07772c007128ecf2b7e8ac59449e4550e54af9766d0d6b1ac176cd",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "ded687060495a7e40bd594cf6d4f5535764ba5ee98625ab2e045c68a8311d8be",
+          "custom_id": "70c7498a864f959b25e6ae0999142cdcc5abb34b57f5fbb12d7bcff8e5d4002c",
+          "reference_sha256": "2af299eeab05ab8ec1b7e5f03067437d837d50a7fb37e8382c6ce586d3844db9",
+          "sample_id": "seat_en2sg_1427",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "1792edd800fbde20acfd9476d2d34e994bab4a3a9de3a4e7adb4006081159df4",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "8d6ee4104d81861132b4e01ae64e44e19a05298c04cc8fc585e7cb4ed14522a5",
+          "custom_id": "72f18d99a374b0b6de4f56bd22e99c134d5d0336a8598e96e2ef1352f0ac2085",
+          "reference_sha256": "3ab6db23d08008ee123ed2ddf56180bd046f1701108da3d9a2a5f32ba966f647",
+          "sample_id": "seat_en2sg_1436",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "0eeb4809dd086ceb3aa0b739bf7cc4c7abce9b64853fca4d031311e976b38358",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "6e61d459c0db97eb10da4c13cbfdc9b955302d6a96ef4754200e41c104d4d475",
+          "custom_id": "7330f815b0759af6d8e470ef16440794b4e0c5ab5fcc313db6e2abb93685a5f6",
+          "reference_sha256": "3d7b614341e4b6095e82db94f5d9f3046ea79b581554bb89e832cc455042c422",
+          "sample_id": "seat_en2sg_0766",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "1f2e94a42c7b410cf4d73b22a3c94ed8b689776103059fef8cfc444cbc0eeed6",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "96a911b076c8318c356f8c5a6715100aff9dfd16581b993e46364c557b2aba29",
+          "custom_id": "743d0f99e3b5fb53718f65a1e562b888d25eb370f586822419ac4070be224662",
+          "reference_sha256": "bf0d57a2fce88148dfe5a5104c74daf1be68c0c6e22cb7a7eba46e792a69e364",
+          "sample_id": "seat_en2sg_0535",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "52e0007a6ff89ea9df8664912428320d8038db7790edba0adad1d9da298518aa",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "38bd23c53ba39899592c0a39cf4a5672a3c2220da10fbcd2428dcfab63460761",
+          "custom_id": "748c2f982d319f422dc80dfd8de4199bb53832c6cfdb20606be74ac5788978a5",
+          "reference_sha256": "1d5fd677b4cb691728fc37ef2309eba03747af8f55791643b8864bb13b31cca4",
+          "sample_id": "seat_en2sg_0584",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "7c90fa606e4b9222b92f591c2f238b9681df0c79ca6fbef4f9654eadb2a5afd1",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "9813c2ba1bcbaf455636a6d86d5c483a087426e626c6bac131be275dfb2ae187",
+          "custom_id": "75ff30a8e6625b0fd44e6462a018db0cd1a4e588139ba18f160117693ccfecee",
+          "reference_sha256": "27a8135bdd5c5970146efb2c3639124421c61619e648b6743d86272fe1fe126c",
+          "sample_id": "seat_en2sg_0281",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "74909ace56345102a738f27839751b04b7f556c7e93dd1c385a5214f3d10c0ce",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "1443042f49c1736d624a31ba44b8225dda894ce10adcbb7f0917144aa73de1e6",
+          "custom_id": "762d3eca0035be52a4bd6f2a4714118fa538faa392661f6fe21851157871e191",
+          "reference_sha256": "ddb8d0b0d2e89360cb7ee9289298a756ac68e1c6915335154ce86e3ee4ff0606",
+          "sample_id": "seat_en2sg_0596",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "7a10a34ad166b4184a932ff2422fc1e02c794dfbf4d93c4d21d847a959bce09d",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "df837f92320cc1c02d6bad618c7325f8a370785ebf77e4e0a99de1f1bb5e9a90",
+          "custom_id": "76c65a4753900a5c2012893e479bfabf02b3b95ad23ad0fe10ed31f1f059baac",
+          "reference_sha256": "956b0d9e3d349ec54878b832af88860c5733524caf8e1e112aa374f9acf18270",
+          "sample_id": "seat_en2sg_1007",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "20859f865200c84fe034ae9cc207be2d65194b5b324008ff79350dffbcd584e8",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "d371d299e9399c8e3a09ae01b8eb9a723056c9811d10299c1e200f47347ee5cd",
+          "custom_id": "77679546d2ef1f8c9f8a45ea934891050860f005a53f6dd1a590405b60a9ad82",
+          "reference_sha256": "bac2f20d3b9d6897bb54780c9cd760efac744ed0a9c511eb92fd884c8c22f783",
+          "sample_id": "seat_en2sg_0399",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "51c3a2edfccf81df0ac5386613dde06ceb58f4226fc2b614686fc3a715a99a68",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "93321048543bfad0289c3936ab8f8b5fc535c5326935ce0bac5c3509bf672cf0",
+          "custom_id": "789f6742addcdf2b0da9ae2abf98e8d5d9ec21ab605e37227028f072cf637bde",
+          "reference_sha256": "04b72bfd59be76cd2d5129343866002681870401b0b1934098424e4bb8a69ff9",
+          "sample_id": "seat_en2sg_0434",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "fc907f0ca7af25ef2b8f2e4ad22261ad9a1526d1b193837a534afbbf7770f59a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "66ecadab764dab45f5ab622fb192e8bdd747261ef6886b95dc0429f8b3d3bde6",
+          "custom_id": "7c89f416a9589659fbb355c0393fa67450ae1accb4a5ac655e07dd7f6615b7e2",
+          "reference_sha256": "f98867af5c78faee71d2f2b689ec890275a5f27b06ef8fe191e70770bcbdde78",
+          "sample_id": "seat_en2sg_0014",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "b929d141f1871af708d6adbbbd9e5f7d729c822c8c5c1ca0dcf23a9c584c919b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "71f62ecf5a755ac7982a8de6c644e7ce8b065017b6febead01cf247b8db8b3b2",
+          "custom_id": "7cf607f9ac2ec1738081eca148d24c8eb1695be56563a92e08d2c4363b4fd2a9",
+          "reference_sha256": "2de156df394f352f5b67bb88fd256a38cd97c767e81527e280bdb95f619d36c4",
+          "sample_id": "seat_en2sg_0323",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "878099aecc6cf137e2fffdef0b5b9144d3e5f1b04487c50d0ed16782894f6c22",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "b766a8ccab048e180857828e0379508c6d39403d068286465a66fcd35bd89c21",
+          "custom_id": "7d08878a36e08e20a2d24f43294d4090855acca4f2732186cd9f9563d221773d",
+          "reference_sha256": "99218bc7bf240db0e01c536ef2f5cba77683a6034f4b90a4fdbda75bc55faf05",
+          "sample_id": "seat_en2sg_1041",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "016fdd9b6c3fc3fbfac2683bf7571e9b1a9ff26a8bf7feba76af4f7bf567716e",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "104173729141e8432fc5b47aa0090026b15ebbcdc1f8c21d54610e8d0f97fd86",
+          "custom_id": "7de9aadd5ad026263d81bc04e4c1aeb0a9d626526414da05f6f135921ceb5939",
+          "reference_sha256": "61f6c9c4a292e8f1b1a45cb3cecdd17149ac61023f2af7b09282ada84454bfb9",
+          "sample_id": "seat_en2sg_1054",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "03a0dafff37d50d62efa5b4f5bf3f1ebf9dee8f49c967882334aff76842710d5",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "a41862e7f1d4a7bfee2f422ebd727cd8d8c73b3dabed3921a94e406a94f87a51",
+          "custom_id": "7f4c342d5fadc341ef7d39cbb59009ab70b26fcf1d5a328a8bf6723af5fd61fc",
+          "reference_sha256": "04b72bfd59be76cd2d5129343866002681870401b0b1934098424e4bb8a69ff9",
+          "sample_id": "seat_en2sg_0434",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "fc907f0ca7af25ef2b8f2e4ad22261ad9a1526d1b193837a534afbbf7770f59a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "2e3dbd450abbd8b5a72885a23bfcbe91f37b6fe2162c8521c9d971a972196739",
+          "custom_id": "8026b343d675822bf4979e73515013fa6d5c977649472959515e7e06323905f1",
+          "reference_sha256": "f481e1ffa8ab6f4ecb84ea8af65ab331df6e25f8093fdaab48c81bacbe7cca99",
+          "sample_id": "seat_en2sg_1487",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "006ee2dc254c5b6ce69eaa69c695e1124c299583d23e4988cabde600f4a74f21",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "231abdac8bf32b6bb4d478a062cbba1b7694a07156d69f096f924675bdd2bf24",
+          "custom_id": "805af5c2e2b901b5899b9f204cd823d7e260dc790dde3350d5ae34bf1eabb5c7",
+          "reference_sha256": "2769046dc1694fab9c7677ecaf983f6a7ea3fcf994c3aeeb71d0be99af1d5e4c",
+          "sample_id": "seat_en2sg_1476",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "6ba24a68aa55a2b7a98ffb24c2c4c0c297fe3aa3983f9366ccd4cc9c13a81ac1",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "09b8026f745938af1c3dee005f9b29774a6fe41aa396d728350641b6510a406b",
+          "custom_id": "83f2c3249bb8a8f3350d1998190cd885167aa542f95f098c4c75f20b800760f0",
+          "reference_sha256": "6d5b2a7d138e9ef9a7cda198a75c7e2a42ef83c538b09ca93cdbbf8206ef8d92",
+          "sample_id": "seat_en2sg_1509",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "f731de1eb68a08515e74beb6a0b865e82ba6b049a54be6496a14e129a36765f3",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "8fa2ed907853bbcdbc58edd1c910d85cefa8083bff3ce06a313a7ac7b44e82c9",
+          "custom_id": "8584fc868968c4f636659a06e5556687219e648115fb0971a1924141114ba9d5",
+          "reference_sha256": "3216010301943bfd184585253d182737df888c280678a9be2f67412db2cf4dab",
+          "sample_id": "seat_en2sg_0638",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "b47f8878a9b79f550d07ee062faecdce9f820afa4b49c41032156fe526517c64",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "e126c57874185f87caf432ba0b2fd85e08678d7d5e352994d7d7171df0e346c4",
+          "custom_id": "88aac3602018e5c804f1596171fc7509535b69fb1b62330fc0df021fef71cd43",
+          "reference_sha256": "60275e6aedb0a50c916a316f89012a031437f2508368238c877c066341271879",
+          "sample_id": "seat_en2sg_0598",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "8ff9dad121767671e717736b7252fdf2a347cb28e754ed9d54e38efa5102a2f1",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "87efff29aafdb44dabd26ffade29c04e2db6e9ceb3e6c415f23c87211c05f02f",
+          "custom_id": "89030de062c6879af8dcadca4dfb37dff6a1acf89fab71cd743fc474b1acc990",
+          "reference_sha256": "c192c0a043afd574a0256451ca438505aef3026c82e47a86cb5c923cb41cd800",
+          "sample_id": "seat_en2sg_1301",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "bdfea64e5f352ddab3b28a7994a2ef18d41dabe052b40381805fb80df52be19a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "4bfa5073c76e3f9b8529463d22407c11297008b6d9f8d7d09417edc46cc8373b",
+          "custom_id": "8a06e0a754e65bde5ef54d9961e213fe9e37f8db448c0f115177853a3961f7ff",
+          "reference_sha256": "144a10fdd04fc0bb5523ec220d4826b01275fff268b4a254ce84284861043b00",
+          "sample_id": "seat_en2sg_0619",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "8ec2a73c08ab3f46d6443c2a45885be0caf13d9665d09b420418e58be6cf912b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "f6cd33ad51e678365c4aaa6ec16da923d534ed0b164bc9a284313a8abbd75b44",
+          "custom_id": "8b372e7ae723001026a748278ae5d94246fbc92461d7230b0ae57e40364d611f",
+          "reference_sha256": "bdf02356f18ae1e9f7d04dc5b7b074b5bf40f7720d20b53a1dc756a81afa812d",
+          "sample_id": "seat_en2sg_1220",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "23d08b0396de4371c40d2da4d169a95f14c2bab71aad41935b60b5a7eb369f0b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "2c49fa039dbf55bc11af913fecccb987408e45c98eb4b33e9b7612286c7a52f1",
+          "custom_id": "8bf3a979bf244ab8d2fbaacf55b420ff72a74420a034fe5a664c167b4b69b7d8",
+          "reference_sha256": "8ae4fd8928ec312690a8b46920d59295bd42191e7d3a5cc4388756b48b139407",
+          "sample_id": "seat_en2sg_1191",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "5968bad726c720905be64c2402f8c97bdeb4e59785382986e2a532ab04c14b40",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "9ae526ce514b7be90646b761dd536589ecc28123eefe30454861ff18998c4ba6",
+          "custom_id": "8ee5c7eee2b23018068a2d06ec92a445d0d07fb14ca98f8bc474fb7388370c9b",
+          "reference_sha256": "ae11116df2a0be172d42ee46707015dfe87ff471ad654e6c0fd8163661b658b1",
+          "sample_id": "seat_en2sg_1497",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "7a729669d9e1764117e48e123d52dcd98637c669ca8dbc4e3c0cd34b74e41355",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "70ee579dcc95fb570cc308972b667318efab74deb005fe6a2c5034922a1dcf1a",
+          "custom_id": "8fea3d247660e4a781873ad74d09b3501b35d20876978ea9d58f78d4774765ee",
+          "reference_sha256": "ad6f98e70defea37dfc2a84e2a7200e78be35dfe597fb26c258381311c7a533e",
+          "sample_id": "seat_en2sg_1275",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "f6e1a513f038c43767e8071e679adb4bcc436d38256d67b08c8542c1a9d415fe",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "fcadec4ef851bb3abf653f9fcbc7a9183c2bb2c9d37c2513b4edbac394ea57ff",
+          "custom_id": "90763efcbda7ea5221f8d9463464bd1b44be35cc60727a66013a05522d50e35d",
+          "reference_sha256": "1a6636879cfab57b6e034d6d91175826243ddb4dd9bebe552589a0d8e4ebca06",
+          "sample_id": "seat_en2sg_0209",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "7e4ec795d14aff23bf9330002d0c75afcd6f751e65833caf2255f87ae310eeb0",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "0ef36f0d8cb0bda9be94690eac47167d396b4c121ebced4deac3070d2736246c",
+          "custom_id": "90ffcbc2952d1f59ad25b7ccd01e1828bcd398be60638f3ce7b15d534e1a83b0",
+          "reference_sha256": "1cac55c8155e32741bd0f630da18db0c71e49a223f8d88d2d1eb4f3c74aa22a8",
+          "sample_id": "seat_en2sg_0392",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "12e590722bcbfc9d6c46d796c8c465185c27fd99d7157c50d98535277d63d46a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "2b237b375bcb65dd0638e43a30cc2394ecc7020b053b34e4f2b134d609c5e40e",
+          "custom_id": "910266c3aaafef15a3e83ef0214634cdd085c063d0fa84216dfb8d241606124a",
+          "reference_sha256": "4d81d6db02d4d27198ebf09c8a7efa751fd8556cfd07f5c50ba43e9ec175e90c",
+          "sample_id": "seat_en2sg_0599",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "48c96b587ec1d2c23efe87363106200d6f4a5aea71e91b95fc6b0028590d18b1",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "dd2dc9fd4b8bd86f10c647cc99550bac64e9234fe7c2f90f0c7b4cb4de4cab54",
+          "custom_id": "910b582e9fc3605a60a58daed3263071d5e30e113d03fedcad4ca3e2651f08f3",
+          "reference_sha256": "75882357fd2e2bfb9fdd0cf1e01e9569c3872f41d4f9d0e6ef299889ee1a3406",
+          "sample_id": "seat_en2sg_0785",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "48275b7fec59a73c1c9b097960f59d2a9a1a62f57050e6f7ffb925a651fe70f6",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "4a0c69ef1b5bf8933157281740145a9156f799e5dde0ccb5fcc889c1b4f6f104",
+          "custom_id": "9265e8d0a9bd41b28f0aab3cfda799bf0e66b02ea9ee6dd0bf07d0927279236c",
+          "reference_sha256": "70e8d6e97edc8b32b16a8dcc1af5a211fd7cfae599c16313e9616c90b911fa40",
+          "sample_id": "seat_en2sg_1485",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "d6d219b89a8f3904b3656ae0c461a34bfcb92a1a26bb1ca76a6c20377f4b3576",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "7b00209ae5a2c079867a7b606f1f77123d715eeb27d79dae101f56ebdddb67f6",
+          "custom_id": "9290bb6ce63c1b729280b4cfe194da6eb1b120dcdd679a5600d64f54f1cb8bc2",
+          "reference_sha256": "1a6636879cfab57b6e034d6d91175826243ddb4dd9bebe552589a0d8e4ebca06",
+          "sample_id": "seat_en2sg_0209",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "7e4ec795d14aff23bf9330002d0c75afcd6f751e65833caf2255f87ae310eeb0",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "df837f92320cc1c02d6bad618c7325f8a370785ebf77e4e0a99de1f1bb5e9a90",
+          "custom_id": "92a38a19c6bd10c5391beb6c67a7da9ab723356d2095fe9ab3ef60d954875b3c",
+          "reference_sha256": "956b0d9e3d349ec54878b832af88860c5733524caf8e1e112aa374f9acf18270",
+          "sample_id": "seat_en2sg_1007",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "20859f865200c84fe034ae9cc207be2d65194b5b324008ff79350dffbcd584e8",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "73e5dbabc476dbd8f05e1d9ac5bd4558637427430dfbb2cbc0968ade29c8c160",
+          "custom_id": "9322ea5b33a7e06411c785da4860dbd05939de7fb335a75db30d60dc94e90f88",
+          "reference_sha256": "7fb0ce894d2cee7a02197fd107015e293abd2c6ec6594b6810d9e06d09577ee3",
+          "sample_id": "seat_en2sg_0793",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "2f9cb47437839e8aad41feb123442353d962293056373610a6fe1c6d56604a58",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "6f50d9eccb194df4f81fbf2f430a587726b94bc914bb434f05cef599979af94c",
+          "custom_id": "93f5ac66e63f4007d2261a68f6422e445677d604a0186fd90dd09e47adb3010b",
+          "reference_sha256": "4301b7e3cac2659c0099033672eae7193fe5dc23c9b88a972e1c04a1f23e8382",
+          "sample_id": "seat_en2sg_0912",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "a699b33aa317025318ff4278a138d6d45ed173cddfe6514083c4bbd514aaffa2",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "74cc472fe9ee60981f1b263e28dc0cc72524317dc5a52109b32a0f593cff964e",
+          "custom_id": "96ea11357224e37d9d2d2d257ddfc557e40119905550b87d9107177cf53bee4b",
+          "reference_sha256": "2e6565e0151791ebeefb975c2b2d6e35319154eba075cd005d8358e18e20e86b",
+          "sample_id": "seat_en2sg_0575",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "d0bce64f377a17a3859267b9d6187a47b0b2b7b0aca4430c7e1585f12de40cef",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "ae2adee15432ee1275a98ed8cd8aad51a65aa6a5f33aab0b16936ca18472b5fd",
+          "custom_id": "990f10943d01fc40d94a7ebf26f9d58836c4334270ef38cc602778ea0799dfd6",
+          "reference_sha256": "2de156df394f352f5b67bb88fd256a38cd97c767e81527e280bdb95f619d36c4",
+          "sample_id": "seat_en2sg_0323",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "878099aecc6cf137e2fffdef0b5b9144d3e5f1b04487c50d0ed16782894f6c22",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "ee710622e752929dfbb43db89f677438e457a9abfb1999a668d21f2b2827e535",
+          "custom_id": "9a7d42b70c07c613e78ba72959c9f93445d43050c675f13646d3dcdcd02e82db",
+          "reference_sha256": "6e4be18269252aae2ea3b0c430c901999f6d7027573e8893aa45d366503cc614",
+          "sample_id": "seat_en2sg_1557",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "6cecec400183413d8ef8c94023b41bc746e401ea8205139d2a9c29e24f8c54fd",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "9c0e6d055deaaae96a3cc36b79c71150fc3507bd57177268bebc590d2b778d1f",
+          "custom_id": "9aaf9187b0efb7444d3dd97c42c8e071dfb3093b3c37569f5810f00d0d80e73b",
+          "reference_sha256": "5820cb49e776acc37e2d9aa922ead746c19e639976682b637183e49725e60eff",
+          "sample_id": "seat_en2sg_0394",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "ec9fff0eea2df4a5ac5a18fea88b348da74183974a75dcbe77ce9e1ddf112128",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "c8ab1a24882a0465c03f33e48bb67989f856e7c56affcd7ed417f62aff9dbb43",
+          "custom_id": "9b090c599ddf15738d013f8232da498db578b60c58420936ea6f54f8b4d936b9",
+          "reference_sha256": "69d370c91c2f0af2d8a9d207a7fb25b4d555b1f52e7ca9663ead058293e2834e",
+          "sample_id": "seat_en2sg_0498",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "b248ee2dbb336ed159774845d8189a9cb4632aa90bcb454823a6d494b016c2cb",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "106af9f19459b4e539f31f2e4dbed3c646d373a0a1dc451317196a979e46b7ed",
+          "custom_id": "9b1ffc068852c4a0bc14aac042c97a8cb4382c9c37a4f947649730d92460ee1c",
+          "reference_sha256": "b7fcd921036becba1f029d31b74c7a3a7c53df25c4ad507974556dfabf89edfb",
+          "sample_id": "seat_en2sg_0191",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "99bfdf598c653b109343ad649e7816280d99253c91fbe9b4fb13e5b2f80fced2",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "7066ca4ef61e35207da44149951c2c279e9bc82007f0694c33a50aa365ee0b7d",
+          "custom_id": "9b94d877d0648baf9a93e3c162c16634daf447f340793517d2382f9fa13b444f",
+          "reference_sha256": "9a37e0c0ddb7378369a96e0c72574a3748b3a6e5a7e3508da2a5e117185a4a0d",
+          "sample_id": "seat_en2sg_0901",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "6956e2e2008803b4057de9b83ceef6d46e495d3954f5caf403d28099c7aac53a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "609087daa515d5ca50372ee3744826b09d88c7cfd508028de0d7286083486394",
+          "custom_id": "9bb908a84cb136dad2f239f89cdd19db5a4a3a8dc81a88ffd3f2c541a611ff33",
+          "reference_sha256": "4fb87c7eef9a530c9a3f00337bfebd795939b5e04601741f08ef55dda1c47e22",
+          "sample_id": "seat_en2sg_1251",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "98edafd84333782fb3b74333a7ff7afd6c8dbfd761598c206420fda0dd5ced7e",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "04efbb22215d8cdc606a3958c658ae33a1f69b6752b3d949b21f5d249eda8596",
+          "custom_id": "9e6d76f4190670f04f20fef94b1e371cc4aadf668899b3a83bbd463513a93775",
+          "reference_sha256": "719377ff3b85ba790af81183a8df244460d9d2a7ffddd36f47801956e4d9bfa3",
+          "sample_id": "seat_en2sg_0440",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "7b53051af10b4ed575e5a14fc405bda3e84835d8dc8f89b2e48da663b59de7ce",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "eede1593f50eaddf1ace299b8ff652b57bd1100c464fec42e7737cbc13330d6f",
+          "custom_id": "a005f348246b19eec8d30b7ce233296b5134f78d7068e5c65a9b60de5f579bd8",
+          "reference_sha256": "412c16c5e892ad1c2005bda34cd99409b89f3e79afe413b51d2ae44812fb6d39",
+          "sample_id": "seat_en2sg_0698",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "10831c854e5e0244edcf2aeba30cf887158d92474ceed1181e5e3750e1e1b064",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "04a7568fe0b5b3e14f1778ed86ade0c66c40fd5984c2bce779f002067a0d9399",
+          "custom_id": "a058c516b6dd5108ae2cc55a9bebcc1c0086f522bf580bfcc95a8123f043c30f",
+          "reference_sha256": "763f441a59e48ab9f7880dce441107b7c424a78d8c4a33bfac691a5f19957799",
+          "sample_id": "seat_en2sg_0041",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "ce0f447508ebf28fe4337560ea484fed51f74f3855420ecdd67a7bf411ba5ff1",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "7da0ed45ee620d14dfde68a16c70aabdfdb24b15c347cec3dc5b27cc65a67433",
+          "custom_id": "a214f4c760fe81484a6e76a93b89dad262c868ceae13d5866f302caeaf5fbdd6",
+          "reference_sha256": "3d7b614341e4b6095e82db94f5d9f3046ea79b581554bb89e832cc455042c422",
+          "sample_id": "seat_en2sg_0766",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "1f2e94a42c7b410cf4d73b22a3c94ed8b689776103059fef8cfc444cbc0eeed6",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "e554830be97df72f3799c0d19c26fdfc0668bae6d4fed57f9cd03cb723559693",
+          "custom_id": "a44218fd7534a187e9c1ec1ef1f210c74eff1974784f502130f1bd23fe588d18",
+          "reference_sha256": "bd8ae62f62fd545309ae489306a48ac1e544209cec6f634e370788fee5ca3045",
+          "sample_id": "seat_en2sg_1575",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "1b568154258c3c56537651dd16d33bec8905c7fdecb79d6c29252d4ede730d6b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "285e39f3d84604ed2bb31fbb6a0a62120e7b949939b87a0063617b2295124079",
+          "custom_id": "a48986ad3291621502106be17afb3ba1cc2b33b74cbed941228893bf192f5f97",
+          "reference_sha256": "df5f1f5836de1bed8696166cef65224e0110488a587c2bbaedc5ef636ee507a3",
+          "sample_id": "seat_en2sg_1390",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "4c4b6c549a5bcdd6f42fa9c5a15bcf1d67be4fbc47fdb68dc2d892d73cf6d490",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "dcc3dcf6bbd6e1ac4f01243ed1c8c4f4145a84ad71237ffee2ac10cd695d782a",
+          "custom_id": "a69cec6dfb69f62406545379483d1ef7917b3a85306504af5129b56b5381065d",
+          "reference_sha256": "9e22ab08f13a5520e74f1826c86fc6053c415ecb5f2313331d1f00930bf44b04",
+          "sample_id": "seat_en2sg_0204",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "6f29234fbd27a9b4e3077de9ee1bc7fbc6a061371a5c7644eeb34d57c4903090",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "a3cdf1be733f873ccd53c8a0c51d50553b933eaacdaa4427eab724f1d18eaef4",
+          "custom_id": "a6faeeb3000b0f75244af4dc80f9cd5c595d4ed918ca0e37d581784b8310a8e6",
+          "reference_sha256": "647b3470ae92710f3b2927522ea02b7a2720b0785d5846a41ee15cc1880c9b10",
+          "sample_id": "seat_en2sg_0536",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "49b4a9da40ff9e020711793c8accb76d93486b80c0da8721b1e2a839be6d80a3",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "706897de20d47baa96633e8733b6816087eaad707004a2dc3af6b738e88c10cb",
+          "custom_id": "a7bddeaf79f22e42ccfaefd7b02a572a5e4fc9ba3d21691d56540bfdd7ec7fae",
+          "reference_sha256": "2d0c3918251836fb82fccde634efb9fa3c19fd6d49d161d8d38b250e0cc4324e",
+          "sample_id": "seat_en2sg_1155",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "fa2d6367fc51ce95514353844e1d2e221d495ad3d7daa66d2575750e0331b93e",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "89f03d376b8b433408ad949a1b819b20530ef7a93381909238e4e4d5c66959d5",
+          "custom_id": "aaf11a6976ad99bbfb756822436afc80e0ba045c5b9b97fa5736aeeddbb916a3",
+          "reference_sha256": "a6222bc1eb3cb31442572469e0b24c9e6e39e86f89bfeccd6fdac0e3710c0efc",
+          "sample_id": "seat_en2sg_1523",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "adc7c6b4fdd52cad88b586b5292b3f7060d6fa15cd96d50a3e8ada55364a675e",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "43060416b28733899bbc29dcff75d42685c184e508f6660fa77ef49b696fc553",
+          "custom_id": "ac6ebe2981b6663f453d00df344a567f8e771a9921c8379932800893bad35d28",
+          "reference_sha256": "b7fcd921036becba1f029d31b74c7a3a7c53df25c4ad507974556dfabf89edfb",
+          "sample_id": "seat_en2sg_0191",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "99bfdf598c653b109343ad649e7816280d99253c91fbe9b4fb13e5b2f80fced2",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "9f9a5e103c5c772c3b8a9582c104430f498db2e83046bb5fa1658f843ed99431",
+          "custom_id": "acbadb1b65fe355096aad306055a559227dec9f5371debe59f36ce8ed085b6e8",
+          "reference_sha256": "bdf02356f18ae1e9f7d04dc5b7b074b5bf40f7720d20b53a1dc756a81afa812d",
+          "sample_id": "seat_en2sg_1220",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "23d08b0396de4371c40d2da4d169a95f14c2bab71aad41935b60b5a7eb369f0b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "ac127dbb3e43e5c0a98f31cb6aae0a1cfe7c77e1389fb22a9d74684d1a2a688b",
+          "custom_id": "ad006de83ac3c41c011ef68715b973fb9f1d76f241215b59894fc4179dbf6e41",
+          "reference_sha256": "aa2003d2bd91b1f87253cfcd016cb014fea26f7316437506d5de117b0c04bda9",
+          "sample_id": "seat_en2sg_1026",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "10981f6d8ca11770c6408471f127053ed30b0a69e03536cda16a26f74ccf650b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "9b638269501c51fbe6e711c3b8290f9e9869e2099148e4bfccc45220ff5ecd2a",
+          "custom_id": "ad249055ac1c7d60331fb8f0c3dbeae79a50d19d79c6e81a7f1ea99c43b90e78",
+          "reference_sha256": "4301b7e3cac2659c0099033672eae7193fe5dc23c9b88a972e1c04a1f23e8382",
+          "sample_id": "seat_en2sg_0912",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "a699b33aa317025318ff4278a138d6d45ed173cddfe6514083c4bbd514aaffa2",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "fc40f7cb34f278e60fdccd4861323568054574e8ff46eff0da2da66ad741c1c6",
+          "custom_id": "ad4ee09ca695d3f3835a30675160f87acf613fa77a18359f16e9e6d1e3a6249d",
+          "reference_sha256": "2769046dc1694fab9c7677ecaf983f6a7ea3fcf994c3aeeb71d0be99af1d5e4c",
+          "sample_id": "seat_en2sg_1476",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "6ba24a68aa55a2b7a98ffb24c2c4c0c297fe3aa3983f9366ccd4cc9c13a81ac1",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "ee430140d68eeac44eeaa585ae51803393a76d98fd81670ee7227f64dc6ddf85",
+          "custom_id": "adbeeb1c402dc8676d371f45e682149675621e8334b27437a5cedd39b610bced",
+          "reference_sha256": "c192c0a043afd574a0256451ca438505aef3026c82e47a86cb5c923cb41cd800",
+          "sample_id": "seat_en2sg_1301",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "bdfea64e5f352ddab3b28a7994a2ef18d41dabe052b40381805fb80df52be19a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "ff7c6368e42bb128d5dedb703712ef626dad4bf05aa05c7f0ecda7452d7394f7",
+          "custom_id": "aea34bba385818c146ea7e5911d7fdda9e9cc8d73b4f76020bf7b27b0c8fa4bc",
+          "reference_sha256": "63d005544eafdc8d2aad8d1c9f714762fd94a95cba0e280cd914e5f59f1d4bb0",
+          "sample_id": "seat_en2sg_0797",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "45f6d0f2479b4c7e33f371091aab87cb9e7f5bd6be5fa1cb0c6daca8a8b285f0",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "70e4edff0a3176d30d3462c92a1e5114ecd034037efa7cf035df7b2e8484fab7",
+          "custom_id": "af47ff717b52ea874d946eeccdb1a55e789d82bb0d7b14df2017e00827b2e4d5",
+          "reference_sha256": "9cd8ff81c9b067b0e3f466a91f21df49df6ff5701bba31aeb5e3e78462a8661f",
+          "sample_id": "seat_en2sg_0672",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "86b5c56faf34abd64d17a6ca75ebabe8e3d6951d165cd554cadc951347b865fa",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "d78ea5c5585df0e2adb6ee52897d4853d7f09d652dde2b4e0eb94f2e4c83177c",
+          "custom_id": "b16d7c2b691f3639ed4d640adcc421789c5bfb92e4b2dab4cb9508330dc75bfc",
+          "reference_sha256": "3216010301943bfd184585253d182737df888c280678a9be2f67412db2cf4dab",
+          "sample_id": "seat_en2sg_0638",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "b47f8878a9b79f550d07ee062faecdce9f820afa4b49c41032156fe526517c64",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "2b176f716ca23bda93e10ad1ef674e855758b28b4ee5dd2d25c2c7b16c6ee85d",
+          "custom_id": "b16f42c6e950f009e51dc5eb670461330285cc30d2dc4fa246de8148b888903f",
+          "reference_sha256": "7fb0ce894d2cee7a02197fd107015e293abd2c6ec6594b6810d9e06d09577ee3",
+          "sample_id": "seat_en2sg_0793",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "2f9cb47437839e8aad41feb123442353d962293056373610a6fe1c6d56604a58",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "fb1fb1ec9cadcb189e4c766fbfee1fa7f110023dce1d7acc8043bb409e315fe0",
+          "custom_id": "b24ad25e48baee1076b0bf01a78eb7b3f1490a6971135f30bf59935698f41060",
+          "reference_sha256": "7055a56ef96d744c7790d00bf7fc9996919e11a12e88aa5d72283a7784bb75fd",
+          "sample_id": "seat_en2sg_0200",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "b9bb0342bd3469103ae5af659cd8f7e0f7f4a9268860df8ddb30d3a66e42c060",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "cc24750da15f7a9df91b3945eb02a5c0c922ff82058380675ee0667122e92369",
+          "custom_id": "b323dbab7d0d984c525d1261c574e5f5fb1bf0d8342ed4685335bf555a3226f9",
+          "reference_sha256": "f9ac849482bc0e5db78d3ed87a3f71a8ee2f99006c343c45b3192d17db5c7656",
+          "sample_id": "seat_en2sg_0841",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "461a70f9bb038bc0d6a9d426e8242745640f6d3f0ff3d31557b431ddd5c17a68",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "9c5b3c30ad631bec27434d07e731ea73ef158d4af4343f1e3179c19920c924c9",
+          "custom_id": "b9c02e48c32838fdde388beb4366d6eaf8bf208f0b98f8f8e75cfa95bd500cdf",
+          "reference_sha256": "2887c6ca60444946cb7c30ba3e55e6c98c426b6a102b6e7352970dd56e5818f8",
+          "sample_id": "seat_en2sg_1018",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "7cbf1ac22a202a6587b1a84cfb95bc881f4f68e9c703ec20dddea098a2f44888",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "9fef2ec1ffd500153afbaaa2bd729429a58e02a61104331f035ed5ced55784d1",
+          "custom_id": "ba61f8955e47c6a30b36b4f9d8caa23969994ae97187febb853bd4b2bdf5d7e8",
+          "reference_sha256": "375199eb955c742141272de87df1cafefc012fa078f32ae4628daf5959938581",
+          "sample_id": "seat_en2sg_1019",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "e20539956d9508709e4e256c0bcba27abf34f776fddeb46cd5db265b82618dd7",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "423bfbe617419cda03c2a3ccccb390a3c7eda7c1cefdb12aeaafa0edfc5232fa",
+          "custom_id": "bb423fbe64fa685d95ce7917502a025782a1d7618a0904b599d501373fc391ff",
+          "reference_sha256": "60dac86c5934ccb6b319db17cc71cb72f934d0cc678d2a0602fee93711715490",
+          "sample_id": "seat_en2sg_1181",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "423bfbe617419cda03c2a3ccccb390a3c7eda7c1cefdb12aeaafa0edfc5232fa",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "6d304245edb5612ad12a68a9e49d06ce73df9f1ac31b29893f95ad044e26774f",
+          "custom_id": "beca138790591c17e7bee742d63ff8f843bb393f0e6c83d45954e8f05c2ebe72",
+          "reference_sha256": "4f03470ea563d174b99561ac9dc9e1e67dda0b33d29fc11833e8d4d43f8a9447",
+          "sample_id": "seat_en2sg_0361",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "97847f21e8ad107a1bfb25b08c745156456f57281fa9c87009177f43bc7153c5",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "6339c09116251303e75c8c658cc60219f78bc741cd6b7edcdf106e0c66683c75",
+          "custom_id": "c014d0d67b140669c6418afa54ce00a51f948a1a51616d9bf6b123bc4797a564",
+          "reference_sha256": "375199eb955c742141272de87df1cafefc012fa078f32ae4628daf5959938581",
+          "sample_id": "seat_en2sg_1019",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "e20539956d9508709e4e256c0bcba27abf34f776fddeb46cd5db265b82618dd7",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "0db517c91ad49f565f954158e6b4dbbad08ac8ac7257fe69bcc51407dcf4ee70",
+          "custom_id": "c53df2e6c48ebb1dc8687a55b032bfb7dce265051fd88392b065e50971f6a86f",
+          "reference_sha256": "d8ad82c339138b54fd9b8cca35e09b3da47ab614733af599644de60bd8d9d9bd",
+          "sample_id": "seat_en2sg_1445",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "389ec5f1112d5e956ad212f67fdd03654d1a39e914bbb31ea59550e040be8f6a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "1417eebf412e5856dee7706b3d8fed6d2f46d2cadab54120ba654b8451beeddd",
+          "custom_id": "c5a4cd8cc2fdfa059ab31cb9e1bc5b12a3a7849d15c2817ccb3487c222e4a2d7",
+          "reference_sha256": "ae11116df2a0be172d42ee46707015dfe87ff471ad654e6c0fd8163661b658b1",
+          "sample_id": "seat_en2sg_1497",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "7a729669d9e1764117e48e123d52dcd98637c669ca8dbc4e3c0cd34b74e41355",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "c1a48bb531bb84b018e4d281f4e41fd9ebbb7077ca3145736c675d49aa4b6139",
+          "custom_id": "c64fb91aed318c4df5063e6c458c1621d0ef82827d63147f03ccf231ba10d2c3",
+          "reference_sha256": "c1a48bb531bb84b018e4d281f4e41fd9ebbb7077ca3145736c675d49aa4b6139",
+          "sample_id": "seat_en2sg_0494",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "6f0563902d0024824056e693d0c29bb431b510004823f3e231fc0a808ba56d86",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "2916db7966b811126ce0e6839b0dbbdc86a2a0166a5e364689864db0b48ce213",
+          "custom_id": "c6910e4910f16aaa922a81dad34c7bcbd98e2bf63779a3227f0f9ed4bd9e7047",
+          "reference_sha256": "412c16c5e892ad1c2005bda34cd99409b89f3e79afe413b51d2ae44812fb6d39",
+          "sample_id": "seat_en2sg_0698",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "10831c854e5e0244edcf2aeba30cf887158d92474ceed1181e5e3750e1e1b064",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "c05e73738e2c30371e68104718cf1aeb758b1a549b3273761e2d1d6249aa552d",
+          "custom_id": "c82e7581bc72410ea016530c3575cddc8c6817cdb0c20b6c0518c3ba6c7a3a2f",
+          "reference_sha256": "15f4eeb181044cd7749b1c55fda58773855737cc3a9131550cfc7d1c516d8cca",
+          "sample_id": "seat_en2sg_0078",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "d808b35d9920f70bd70021dbdd0a2ec9861c73b4592d0bbb6c5b4e4a5ac9fd19",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "04c68f636210a51877dc14536d3733b7a0ac6a533cae1a1ed200c7edd5c09cd0",
+          "custom_id": "c99680a8dc171a8e32a51fcb82fc78e52fc26ceb181db90f3bdf6fabba275534",
+          "reference_sha256": "9581ef365157866784fa6db159d47ecfaa0233dae6e9b4ac5b05b46f4751dbb0",
+          "sample_id": "seat_en2sg_0271",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "c7acc36d35cc36fdfe588d4cf8013fc10e0873d1fbc5d44bcbaf5ec409c1943a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "9db38fa27c6409ce3e209166da06a7691024d33451485c4f4e35ad5c5416bee2",
+          "custom_id": "caae78dc5dc81379b35531b73881dd6bb13bb1c95ef45f9c9fe22391f3066881",
+          "reference_sha256": "30c391186aa63461043d247119c4014e04438fa695d30007aa82d0d629460675",
+          "sample_id": "seat_en2sg_1398",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "5f57c4eb0663e5f6db873236a47b78353df62e457682af66632b3ecfad1bf75d",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "6df7dec43ff7b2a9fa8c7c4303f508d05d32464e92a3cb51e6db505eb97bdabb",
+          "custom_id": "cfc8306d83a898716ee21e5b384a61f07a3f8ddecb3d6798b48ddcd33686d7af",
+          "reference_sha256": "70e8d6e97edc8b32b16a8dcc1af5a211fd7cfae599c16313e9616c90b911fa40",
+          "sample_id": "seat_en2sg_1485",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "d6d219b89a8f3904b3656ae0c461a34bfcb92a1a26bb1ca76a6c20377f4b3576",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "53bf3b431f3a4091e100aba92678e21625b1556a59f76b859c2d6b2b4a3e7963",
+          "custom_id": "d0b1d21d94dae22072821ca8027f40b71f640916c760939adf306c6ab1af0758",
+          "reference_sha256": "8a48eddb7be30ed5b818c29f74a342bb438762bcc68abdfab19651cd1d5b8fbd",
+          "sample_id": "seat_en2sg_0491",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "d1dc0baf6b235fea37097d5d5bbf0a1fc04f5e65e278a30cf2d594ae6f0cdae4",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "42f94fb577830444bb552eb94434d826a6debdb7016ae63ee5fe21c99efb7ed4",
+          "custom_id": "d0dd79fc50317fc9b7c1b6900a726ef11bfe8cf8544e32b6759ff6951fd38924",
+          "reference_sha256": "983669f2e1dd647494c95ad1ff78df2010fc2c7929d475cee7141e636646b103",
+          "sample_id": "seat_en2sg_0983",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "e8d74fec71075c796a7924f7ac4341fa2418c71c4235aa242a3a4a17e9d614f7",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "0ea66da89715fda7da4a967a52cac9ad14ea9e8db519d4b7b50c309eb4f78121",
+          "custom_id": "d13f25d0997038075485b35f2970d0c3fe9aa80f46737e023060f06033c916f2",
+          "reference_sha256": "15f4eeb181044cd7749b1c55fda58773855737cc3a9131550cfc7d1c516d8cca",
+          "sample_id": "seat_en2sg_0078",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "d808b35d9920f70bd70021dbdd0a2ec9861c73b4592d0bbb6c5b4e4a5ac9fd19",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "30f25921472f6b44d0b21c7fba0c6cf89295c12d1b72d75f05d5b87cbc544d07",
+          "custom_id": "d1e36694100a3f8fd33f3c305e1150c493063be13d3f002001460f72895a5f93",
+          "reference_sha256": "1cac55c8155e32741bd0f630da18db0c71e49a223f8d88d2d1eb4f3c74aa22a8",
+          "sample_id": "seat_en2sg_0392",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "12e590722bcbfc9d6c46d796c8c465185c27fd99d7157c50d98535277d63d46a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "ffeaef44b3abbf9058a52c78a50846f8a8908da6d07a3b599b551cab18f33d43",
+          "custom_id": "d341573ab4e43ec8756f8d4c267952d92f6892ad87e07595739f40997ffdae11",
+          "reference_sha256": "c5f21078a52717152bc3230e3ff623f4a8fbd839fc50b32384982ecdf2551752",
+          "sample_id": "seat_en2sg_0027",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "406da861475980ecd98a30b2a2b20129c1d1945e5a4e5a7a10496d3523d3e074",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "682ca0c4ab4d7bdb7c923ecdc8da07ae689aca77cc792d249acc54cad10c9292",
+          "custom_id": "d5c638976d1911569f08cc6c30648b2a2da72ccf07ad7af702513e34fb6ab97e",
+          "reference_sha256": "efc2385eda459e51ace762c5d1cc8271273724c6f0e1e331f74bdeb36b412986",
+          "sample_id": "seat_en2sg_1280",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "b3390c17f70309b765c789ff206f5fd50df34880ece7c875a08cc3a9c7c47104",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "be972661da18f8ab5b091318de81ee211fe9c0fa42854b47723d61fef3bd6da8",
+          "custom_id": "d6c169aed5315fd147db86dea9d12c50a4f635f4c0dd7223e54953c06171eeb0",
+          "reference_sha256": "9cd8ff81c9b067b0e3f466a91f21df49df6ff5701bba31aeb5e3e78462a8661f",
+          "sample_id": "seat_en2sg_0672",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "86b5c56faf34abd64d17a6ca75ebabe8e3d6951d165cd554cadc951347b865fa",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "efa37122c936caf9719ae7c1d974775802e5659bddfe86fb8c35f9af1694bbf2",
+          "custom_id": "d743f60eaac81ab09bc2ce5afbfe2c5c46caae28f12c61de96f34d7c18da1e77",
+          "reference_sha256": "63d005544eafdc8d2aad8d1c9f714762fd94a95cba0e280cd914e5f59f1d4bb0",
+          "sample_id": "seat_en2sg_0797",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "45f6d0f2479b4c7e33f371091aab87cb9e7f5bd6be5fa1cb0c6daca8a8b285f0",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "3789a123f878dc5903d13fd3595d223f39bf3e921f9fd147f0961688d8b3c353",
+          "custom_id": "d9e2d6f20c2bd2208a798a19e6f1a210885a447ff47b926d4b085868842f8b85",
+          "reference_sha256": "b25d2663aa95f1a3bd88a0800e4916f6738592f5ffc885228eaaeb6058b3bd62",
+          "sample_id": "seat_en2sg_0936",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "e85dcd7ea3f55fe671a9dd97730a98d4cde86e113be51e1fb2c13ecbfd8b2707",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "286c52449d14d13d9cc1f4b6141dc364c8d69c8400f6c299a6bdf3af32701651",
+          "custom_id": "da7f8f50c98a6a4a71ebc105c8ca985f9968f0ee6b90d086dd570b0438e6bdf1",
+          "reference_sha256": "18bdfcf4c671ad467567ce9813c4f382d1fbac817ad47c4c827c59fb3b2f8841",
+          "sample_id": "seat_en2sg_0103",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "c13aacd2f88a6d8dda8db128b622dfb8f5449cc9e1511504ff6d7024518ae51d",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "dd9ed4718e1f3d562a04818d2c225f04832e68bce259aa966480cc7e71dcf9a4",
+          "custom_id": "db0e863efc9732cb22c7884977318c1e604272f80bc190aebf9e6652b3dfc422",
+          "reference_sha256": "2e6565e0151791ebeefb975c2b2d6e35319154eba075cd005d8358e18e20e86b",
+          "sample_id": "seat_en2sg_0575",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "d0bce64f377a17a3859267b9d6187a47b0b2b7b0aca4430c7e1585f12de40cef",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "e88f3f8116882e08723880843ead8d8ee1d4bb6af23ecd475b07ca916b9b4520",
+          "custom_id": "dd0fdd46c45240711c163b45d327299a38a1e5dbbe030e8427e7236f92253d16",
+          "reference_sha256": "a67563c80f38676039bb0ca8c448554ddeb866e182ab549e4da7ddf8fc3d99c0",
+          "sample_id": "seat_en2sg_1512",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "79834e25ffd1b4399b9528316dd87d50c6956137d8923c7cc9b71f2d11fb7d76",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "c8ab1a24882a0465c03f33e48bb67989f856e7c56affcd7ed417f62aff9dbb43",
+          "custom_id": "de07e744cb16fc6572b8a54bf431c8470c619b717a982a18551abbf246b2406c",
+          "reference_sha256": "69d370c91c2f0af2d8a9d207a7fb25b4d555b1f52e7ca9663ead058293e2834e",
+          "sample_id": "seat_en2sg_0498",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "b248ee2dbb336ed159774845d8189a9cb4632aa90bcb454823a6d494b016c2cb",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "c0ab7fce6b0e318ddbf1f6d3c8fee72339d460ebfbe79b8c354b4e7f4500f971",
+          "custom_id": "de3426795e24d5af40a600b52272f04a26ca9b445716c29a65ca02a98e4a115e",
+          "reference_sha256": "189a078a0f4d222a5927e31669eff72b5c92766fd753da705209f14c9497e283",
+          "sample_id": "seat_en2sg_1035",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "9d08dfb7e7cc337f769fe4faac0affc50ee57014122922f1165bddbe832567cd",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "74bc832a10ec40ed5338e6e42116a97fd448c804bb99fb1b43bb2269b2d7b428",
+          "custom_id": "df5a55d2c2a55f0e374a5bacab1b447810f3e0bb645af298ef0a5ab539c2030d",
+          "reference_sha256": "affe6de57af4a5662f29d1e0e1d2670e559ca376295dac7d0f7fe028fbdeac1f",
+          "sample_id": "seat_en2sg_0644",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "050ec028dbcae5cc1d88e41c8f2dbf9ae6b0c02b12d78dfc39d19b18924ed5ba",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "b3e7b1e922d96827c885ff02363ff43810095f8ceac200eebf7c0970e44d411a",
+          "custom_id": "df5d894467453166fb3eb336e75a8f8ef89e0628336a0d784e1022f1e9e70cab",
+          "reference_sha256": "d8c1ac1b48988afac64d2b7a0a4485443d22b034bb4ded5438f333e55b5f0a7f",
+          "sample_id": "seat_en2sg_0036",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "d2f764fbcf6e09bc37f2474bd3921075569d5a0afede1135decc227c529223a1",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "94df77a360bde028e9e935ff360d8dcef52c8fbea3fa2273edfb124e3f176f27",
+          "custom_id": "e129f8506eb4bf24187302f86efefe17cb80c6ebdb734461ee97a77fdc05a173",
+          "reference_sha256": "a67563c80f38676039bb0ca8c448554ddeb866e182ab549e4da7ddf8fc3d99c0",
+          "sample_id": "seat_en2sg_1512",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "79834e25ffd1b4399b9528316dd87d50c6956137d8923c7cc9b71f2d11fb7d76",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "df488fe586c7f82f67e908d13c058777a2509911df53ee36d01647babbb365e3",
+          "custom_id": "e32e8802296c4c0c977d5f09e1d0bbeed2472ccc30619013c780c78c68703eb5",
+          "reference_sha256": "23fc5b2a9650a14d51cce55d84ef922cc3ac5f4385fce3ac4ab2be76f65354cc",
+          "sample_id": "seat_en2sg_0604",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "de12da200f8407dda6e400d1ae84c52c36557e55e9c097d2ab229b2186e35097",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "a14b466d82aa9f86e357c55c79b2bb5c5667cd61a39e119a609557b99371ca17",
+          "custom_id": "e5312e279da60486a304a96a283e15f5b96e1aa9bf65c4828bb70d4e9992d2ed",
+          "reference_sha256": "7964ebf5d925df3ffb593469b0ae6b462c8fb623e83d7dd2df25afa9e570028c",
+          "sample_id": "seat_en2sg_0964",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "fb1cb098c38234696898de9d0298aa68d0d5ec63b67017f3e3f260d72ced6d75",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "75f3d282a39dfe1ea9d188d4223ed322c88f011ef3b3b1063f8bbfb8aad9df01",
+          "custom_id": "e6724ec7dd80ac1a95422ca5f350af29a44fc2bacc1779e350f51eb64099f552",
+          "reference_sha256": "7055a56ef96d744c7790d00bf7fc9996919e11a12e88aa5d72283a7784bb75fd",
+          "sample_id": "seat_en2sg_0200",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "b9bb0342bd3469103ae5af659cd8f7e0f7f4a9268860df8ddb30d3a66e42c060",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "374c386c6f5e4ef70d90d9f2be705b4145492ae1c043d507473798ebf1326abc",
+          "custom_id": "e67ca76cddf793ed84b3dfe67ca9dd8a5c1465c79071610a7a40190a1144adbb",
+          "reference_sha256": "582313659d588d4f6bcb6f3eedb775dc3bce18d067c67982aad47e989e52a2a0",
+          "sample_id": "seat_en2sg_0449",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "c4e5226de076db90225e53d79f16ffc7ce434d0a62c2028ef24b0538f04b0bb5",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "681e3c2632a4890fd4dbeca23aed615d02ba0291833f473856be4cda5184e388",
+          "custom_id": "e6f8e2c5cbabd791cad11f370b976439c3d0783ece54151085cc9873a1eae7ba",
+          "reference_sha256": "f55942ed71aba9eec21d4615f407fccfce4169466cbbe0f4a26177f2115d96a0",
+          "sample_id": "seat_en2sg_0778",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "616b9623d1a001d8bdbad576e0687374aaf56ccd4a828add94cc8e996607bba9",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "79252e69229495f9f590f7a0e4505d2e8afc6b5d7b96abdace72cf69d5dd823a",
+          "custom_id": "e7eba209a35f8c86876496126d40ffe084f473027262200b5070bde5ca8f5d17",
+          "reference_sha256": "df5f1f5836de1bed8696166cef65224e0110488a587c2bbaedc5ef636ee507a3",
+          "sample_id": "seat_en2sg_1390",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "4c4b6c549a5bcdd6f42fa9c5a15bcf1d67be4fbc47fdb68dc2d892d73cf6d490",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "923a38c9b616378c8361c4cd4aa558690efcef984466e116dd1811bcc48261fd",
+          "custom_id": "eafddabf784edd5dacf6ae879f374111b6a5348777989f9776d0532eab44e02f",
+          "reference_sha256": "60dac86c5934ccb6b319db17cc71cb72f934d0cc678d2a0602fee93711715490",
+          "sample_id": "seat_en2sg_1181",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "423bfbe617419cda03c2a3ccccb390a3c7eda7c1cefdb12aeaafa0edfc5232fa",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "c6eae6c833e23615b86ae8bc32fdca3507cac01220a8a5929b3c5c3f9cc108f2",
+          "custom_id": "eb32053e7110e29b53da8d63051cc99216504b7ea82c42d9a8b81bd1e3e2713c",
+          "reference_sha256": "c88e36e826cd34683b9192679a6808421f1809adc8c639c84911a9fb61a83537",
+          "sample_id": "seat_en2sg_0459",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "fa829319932891888b86b6ee9f7aaa59b2f2092aecec38c2676eb8037422681f",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "cc75b9264cc9c7f1119ead0734d085c4cc5e0f260d7f96b7e314d494d9907579",
+          "custom_id": "eca53bf84eeaad535bc2a1cfba8cb0677887ef8e2b403ac35705b6571ae2370a",
+          "reference_sha256": "bf0d57a2fce88148dfe5a5104c74daf1be68c0c6e22cb7a7eba46e792a69e364",
+          "sample_id": "seat_en2sg_0535",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "52e0007a6ff89ea9df8664912428320d8038db7790edba0adad1d9da298518aa",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "19ed703cc128889070d821780576a59ea7b0b92ba80c80f094981ce5de73ecb5",
+          "custom_id": "eecd1a8797659a381dae47b7d9b05dff0ac8be88259606cf9b9c458bea968314",
+          "reference_sha256": "d8ad82c339138b54fd9b8cca35e09b3da47ab614733af599644de60bd8d9d9bd",
+          "sample_id": "seat_en2sg_1445",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "389ec5f1112d5e956ad212f67fdd03654d1a39e914bbb31ea59550e040be8f6a",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "d45cc0f3869e7517ed0f0eb7a738448c1540fc37a7181bd236a6dee881117936",
+          "custom_id": "ef8c05ebee0c33ae3dcf2dba0958a93e16f1bc58386ffddc0d6177b3cb31bc87",
+          "reference_sha256": "811089e60e4ca022f21fad261ec1fbec0a0e8fce7a4a7e8a378ef89fcc70461c",
+          "sample_id": "seat_en2sg_0790",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "6d41fe8b10664d276992a10abfe91b165a53e4cc731b60674bdee1b5b2fa1a68",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "c5788eb66878338d61889a674e6b3e73d707fdc101a517ce62ccaf6e6f2defeb",
+          "custom_id": "f29303cbc65966331f46fa580c5ddc05d98444763fcc15d216bee43a6a11c5b2",
+          "reference_sha256": "582313659d588d4f6bcb6f3eedb775dc3bce18d067c67982aad47e989e52a2a0",
+          "sample_id": "seat_en2sg_0449",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "c4e5226de076db90225e53d79f16ffc7ce434d0a62c2028ef24b0538f04b0bb5",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "52d4fc40cfd32235cc075b3678a3ed947666642045aa7f1bed0641889604b7de",
+          "custom_id": "f2c572c7ed3bd7418a17b9b98d2996ca994f4a72090a772c8a7bd0fb3a968bac",
+          "reference_sha256": "dee324d37b46b586c834e81dacd0db1d19270ec9d8dbe13f802a134f72873ecd",
+          "sample_id": "seat_en2sg_0402",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "3f7f0bdf523189dd7dd653cc6cc6251245ca522c5f5e90e9efe2940eda285c16",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "992e8cea7fce3cdd059f76a355ad76709a15401ffd593f03f690e55466351bc0",
+          "custom_id": "f42ca4c3342c0b01341a2d762dd9bf46069e838023a4f147d39b045f037e417c",
+          "reference_sha256": "f9ac849482bc0e5db78d3ed87a3f71a8ee2f99006c343c45b3192d17db5c7656",
+          "sample_id": "seat_en2sg_0841",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "461a70f9bb038bc0d6a9d426e8242745640f6d3f0ff3d31557b431ddd5c17a68",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "inkling_2_mini",
+          "candidate_sha256": "307377aa00f27fe4070a64f28125e840729c9cdbfc41be3a73c92d75fdec4a90",
+          "custom_id": "f8fe090ad3a0cc83ffe6cfd3b0e32bee6125dea0f5cdeb31d1727bfd89bb527e",
+          "reference_sha256": "189a078a0f4d222a5927e31669eff72b5c92766fd753da705209f14c9497e283",
+          "sample_id": "seat_en2sg_1035",
+          "source_config_hash": "ea97acd9984587f6",
+          "source_sha256": "9d08dfb7e7cc337f769fe4faac0affc50ee57014122922f1165bddbe832567cd",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "78aaa3a52f6919c44bb917d89b6be630aa8789a557ed17b1b978d851c47529bd",
+          "custom_id": "f90c326c3bc00ede023649c0de26930e8ef1c62558ef11e94a755f6c43e5b4bc",
+          "reference_sha256": "aa2003d2bd91b1f87253cfcd016cb014fea26f7316437506d5de117b0c04bda9",
+          "sample_id": "seat_en2sg_1026",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "10981f6d8ca11770c6408471f127053ed30b0a69e03536cda16a26f74ccf650b",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "f0090237870683b7867be0f2f6de1d4c38593ed78d6e5c9c2611f863a0fd55e4",
+          "custom_id": "f9d66eae5d4f6651cd38676cb0c830b43c44efa4ddd85ef084eb097271961bd1",
+          "reference_sha256": "21554fd6a61764cb9a094d0265478840816441aceff5efb8b72cdd63a96d9f9d",
+          "sample_id": "seat_en2sg_1579",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "7ac0ea32bddcdc828c9f360f0462ace60dd436b1583cd73843a91f3d9500c93e",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "9e21c507606df9ad7f2169e43e8803d6a2a4c9021cb4c4c029f6737b722fa227",
+          "custom_id": "fa2a10b9c2d09aed10cba423e77c35648a612a0ff3d1f37cd994da09794cd0e8",
+          "reference_sha256": "ad6f98e70defea37dfc2a84e2a7200e78be35dfe597fb26c258381311c7a533e",
+          "sample_id": "seat_en2sg_1275",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "f6e1a513f038c43767e8071e679adb4bcc436d38256d67b08c8542c1a9d415fe",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "a9a0ad8ecbd4cad709c08294c99d25dde095f3f29c5644177ab19f858652a79a",
+          "custom_id": "fb0961063367ae5cd27106ec36b89707ed2c9b7c800997cfb4f38afadac1197c",
+          "reference_sha256": "2d0c3918251836fb82fccde634efb9fa3c19fd6d49d161d8d38b250e0cc4324e",
+          "sample_id": "seat_en2sg_1155",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "fa2d6367fc51ce95514353844e1d2e221d495ad3d7daa66d2575750e0331b93e",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "6188a3dda66eacbc91c0b472cfd9660577a31c0cb51e250e227c4c28fd10d4b8",
+          "custom_id": "ffc5ab838a8232dcc0f9ead560c25b24ab36ef2ba3d1be591b6368b39894e888",
+          "reference_sha256": "264b1018f0c15b4cbfa11ed5782598d1b53bc943aee990edda3e25c67fd52a35",
+          "sample_id": "seat_en2sg_0299",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "d33b9c852862eb720e3906f60b5ed7d985ee7536905324c74f74a64718346cfc",
+          "variant": "en2sg"
+        },
+        {
+          "candidate_model": "kimi_k3",
+          "candidate_sha256": "b0b8237dabd8d57d050021b351e1cbd8280c7ab8eb44e3fdb9ec1176fe4b6d3a",
+          "custom_id": "ffea4871bec7c19c273d266b363071c3303c04e283f3be1a82b8d0cc2984d0e2",
+          "reference_sha256": "e8e68ad96d8a4b1acb30dea37ade28df5e30c3d618746f39d20323826f93643b",
+          "sample_id": "seat_en2sg_0377",
+          "source_config_hash": "df62f2576593e29d",
+          "source_sha256": "1d8fea1990a16a9d290e0927532afffb095d252906974e368d8c2e6f07c0b04d",
+          "variant": "en2sg"
+        }
+      ],
+      "source_judge_id": "singlish-judge-v6-batch-low-8192",
+      "submission_id": "90ae1470f62b480786bc9978e4a06606"
+    }
+  ],
+  "created_at": "2026-12-04T14:39:05+00:00",
+  "grading_contract_hash": "00f8e86586aa6bd5e640e983933183f1c572d953121cd742b24c913490ce67a8",
+  "invocations": [
+    {
+      "batch_reserved": 200,
+      "budget_exhausted": [],
+      "fatal_error": false,
+      "finished_at": "2026-12-04T14:51:59+00:00",
+      "normal_by_model": {
+        "inkling_2_mini": 500,
+        "kimi_k3": 500
+      },
+      "normal_candidates": 1000,
+      "pending": 1000,
+      "spent_usd": {
+        "batch_reserved_and_spent": 0.31812325,
+        "inkling_2_mini": 1.597110999999999,
+        "kimi_k3": 1.501880000000001
+      },
+      "started_at": "2026-12-04T14:39:07+00:00",
+      "status_counts": {
+        "inkling_2_mini/ok": 500,
+        "kimi_k3/ok": 500
+      },
+      "total_candidates": 1200
+    }
+  ],
+  "judge": {
+    "base_url": null,
+    "cache_write_cost": 2.5,
+    "cached_input_cost": 0.1,
+    "context": "Informal everyday conversation between Singaporean friends.",
+    "dimensions": [
+      "meaning_fidelity",
+      "naturalness",
+      "register",
+      "fluency",
+      "offensive_caricature"
+    ],
+    "input_cost": 2.0,
+    "max_output_tokens": 8192,
+    "model_id": "gpt-6.1-sol",
+    "output_cost": 10.0,
+    "pricing_date": "2026-12-04",
+    "prompt_cache_key": "singlish-judge-v7-sync-low-8192",
+    "reasoning_effort": "low",
+    "schema_sha256": "13e1f8b4236dd9af3f277ffa53d65b5ed20bbaf9e5446e8eafecad2da1de6140",
+    "system_sha256": "184d561305814051c2f187633d682c85143e1f6d15db9089213b9b00bf5ee56d",
+    "user_template_sha256": "045022a23e3dd7f1b3e93e901ca693bc65271faea7e8aae002c05f76f5289ed6"
+  },
+  "judge_hash": "a21399bd4281f758",
+  "judge_id": "singlish-judge-v7-sync-low-8192",
+  "run_id": "bench-test-20261204-8192-v1",
+  "schema": {
+    "name": "singlish_grade",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "fluency": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "score": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "reasoning",
+            "score"
+          ],
+          "type": "object"
+        },
+        "meaning_fidelity": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "score": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "reasoning",
+            "score"
+          ],
+          "type": "object"
+        },
+        "naturalness": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "score": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "reasoning",
+            "score"
+          ],
+          "type": "object"
+        },
+        "offensive_caricature": {
+          "type": "boolean"
+        },
+        "register": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "score": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "reasoning",
+            "score"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "meaning_fidelity",
+        "naturalness",
+        "register",
+        "fluency",
+        "offensive_caricature"
+      ],
+      "type": "object"
+    },
+    "strict": true,
+    "type": "json_schema"
+  },
+  "selection": {
+    "batch_reserved": 200,
+    "normal_by_model": {
+      "inkling_2_mini": 500,
+      "kimi_k3": 500
+    },
+    "normal_candidates": 1000,
+    "total_candidates": 1200
+  }
+}

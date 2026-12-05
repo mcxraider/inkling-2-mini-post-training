@@ -1,0 +1,10 @@
+{
+  "hash_bits": 64,
+  "hashes_per_bucket": 8,
+  "n_grams": 5,
+  "normalization": "NFKC-casefold",
+  "num_buckets": 14,
+  "seed": 42,
+  "stage": "fuzzy",
+  "tokenizer": "unicode-LNM-underscore-v1"
+}

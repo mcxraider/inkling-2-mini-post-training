@@ -121,13 +121,14 @@ def cosine(a, b):
 
 
 class BenchmarkScreen:
-    def __init__(self, references, encoder=None, threshold=0.90):
+    def __init__(self, references, encoder=None, threshold=0.90, diagnostics=None):
         if not 0 < threshold <= 1:
             raise ValueError("invalid contamination similarity threshold")
         self.references = [{"id": f"benchmark:{index}", "text": ref} if isinstance(ref, str) else dict(ref) for index, ref in enumerate(references)]
         if not self.references:
             raise ValueError("benchmark references are empty")
         self.threshold, self.encoder = threshold, encoder
+        self.diagnostics = diagnostics
         self.exact, self.grams = {}, {}
         for index, ref in enumerate(self.references):
             if not isinstance(ref.get("text"), str) or not ref["text"].strip():
@@ -159,6 +160,10 @@ class BenchmarkScreen:
                 query = np.asarray(vectors[position], dtype=np.float32)
                 for start in range(0, len(self.vectors), 1024):
                     block = self.vectors[start:start + 1024] @ query
+                    if self.diagnostics is not None:
+                        left_id = f"{record.get('id', 'record') if isinstance(record, dict) else 'text'}:{span['location']}:{sha256(span['text'].encode()).hexdigest()}"
+                        self.diagnostics.observe("contamination", block.reshape(1, -1), [left_id],
+                                                 [ref["id"] for ref in self.references[start:start + 1024]])
                     for offset in np.flatnonzero(block > self.threshold):
                         found.setdefault(start + int(offset), ("semantic", float(block[offset])))
             for index, (kind, similarity) in found.items():

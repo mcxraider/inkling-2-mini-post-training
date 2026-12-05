@@ -1,0 +1,10 @@
+{
+  "algorithm": "datatrove-verified-conversation-v1",
+  "datatrove": "0.10.1",
+  "files": {
+    "positions.jsonl": "c7aa408c8a38db2f6f6b7cb929168f98783be872f5f927a9ba36d7c9f6b421b8",
+    "settings.json": "4517c404547e199fded7a3f77cfcdc0768228de8e8bd05806e5498b1fa0ebc3c",
+    "signatures/0000/00000.c4_sig": "5c5843d422448b48a2ebbcc370b5c13b114eb53fa9b79b934ec476bd0df94567",
+    "verified.json": "84b15a611926e1689be6530c4e391c0bb79b58351a3c413167a2926b9835b6a2"
+  }
+}

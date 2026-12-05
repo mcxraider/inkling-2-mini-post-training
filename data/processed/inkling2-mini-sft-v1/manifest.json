@@ -1,0 +1,72 @@
+{
+  "status": "complete",
+  "config": {
+    "input": "data/processed/post-dedup/post-dedup-candidates.jsonl",
+    "processed_dir": "data/processed/inkling2-mini-sft-v1",
+    "train_output": "data/SFT/train/inkling2-mini-sft-v1.jsonl",
+    "test_output": "data/SFT/test/inkling2-mini-sft-v1.jsonl",
+    "seed": 42,
+    "reasoning_effort": "low",
+    "report_sequence_length": 4096,
+    "tokenizer": {
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
+    }
+  },
+  "records": 15181,
+  "input_sha256": "8cf4de03eab80fabd5680f10bd2d9519c649b477c1ad1fb30d017da72e06f997",
+  "dedup_manifest_sha256": "69baf98342310dac50fd07f00a65501a33f0ed0e629ac1e942fa956dcfecb261",
+  "groups_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tokenizer": {
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+    "transformers_version": "5.24.1",
+    "chat_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
+  },
+  "length_cutoffs": {
+    "short_max": 54,
+    "medium_max": 173
+  },
+  "counts": {
+    "train": 14421,
+    "test": 760
+  },
+  "length_bin_counts": {
+    "short": 5097,
+    "medium": 5032,
+    "long": 5052
+  },
+  "split_bin_counts": {
+    "train": {
+      "short": 4842,
+      "medium": 4780,
+      "long": 4799
+    },
+    "test": {
+      "medium": 252,
+      "short": 255,
+      "long": 253
+    }
+  },
+  "sanitization": {
+    "modified_traces": 9324,
+    "removed_sentences": 19746,
+    "empty_reasoning": 333,
+    "unwrapped_answers": 0
+  },
+  "sequence_lengths": {
+    "maximum": 3329,
+    "above_report_length": 0
+  },
+  "files": {
+    "assignments.jsonl": "a934849fb571582c6e3361c03f5f9f08d936dcd0b1cda353710fc5376364642b",
+    "cleaned.jsonl": "60070d9b46b1f82844e305a3645f2babaec8eaf910d37320837a87be5aedc8d9",
+    "rendered_samples.jsonl": "b595380ce5372c7f172e6882f372da59c57326943a10894734e432b6324b5cae",
+    "reasoning_audit.jsonl": "e1069a32230e870272eeadecede1bdd68306c6c38395aeed2d5f8fa0d24cba50",
+    "warnings.jsonl": "ee3a8140c22d17fef0eef0a76e30169abc948a76d1334fa5b025111a9688a895"
+  },
+  "split_files": {
+    "data/SFT/train/inkling2-mini-sft-v1.jsonl": "50119fffd94eaf7643d0625490a7e3fcae8a459802657293511d719e44a161dd",
+    "data/SFT/test/inkling2-mini-sft-v1.jsonl": "1bf78976451828ceeaa48943f2257a340d3a909e5f4ec7fff6193affe91d8c89"
+  }
+}

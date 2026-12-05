@@ -1,0 +1,176 @@
+{
+  "status": "complete",
+  "identity": {
+    "stage": "all",
+    "inputs": {
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00000.jsonl": "bf08ad1ff49f9d7264e7cc3db33ae7aee2ed287d0267d104695affe620a815d7",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00001.jsonl": "c915e884a79f1a41ec3e00f618e86e82a201f88b2edac07160080d48f19ae777",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00002.jsonl": "1cac0ca95bec4f20772b5442d62562a2e12c96304fdb1f37aa8fe743c718a021",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00003.jsonl": "e831bdf7b90e0ef12e5a4bcf70d2f83b374813500838bd334f1c61416f84f49f",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00004.jsonl": "11807294590a83fa6a595c00e508a8668768b17803a68630044c87ef57278040",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00005.jsonl": "a5f4233603178f128330d126ddca71d95ff742bc13c82e69f42575b0e04e703a",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00006.jsonl": "26cce6dedd9f435acf54eacdabdd525cb077b22ff713994f495364330bdcd711",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00007.jsonl": "1be7b6034b299e51d49d47a7162333fcafdd4e07e06c5785fb5ba29259c94ad1",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00008.jsonl": "44493eee7f8c898a6da9662fbf7a6fd2eb8f62675f969e541530b8f67c1f01b8",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00009.jsonl": "9bacb69079c44a93e03f465b3dab4349918fc76845008534043deb2940e9dd68",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00010.jsonl": "9a7ad96b3657fc88063328a7c38b428ca511431f8918f664cb6c31c8209b1e88",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00011.jsonl": "702d8e7482ddacdb9ee33c6275e66d24a516b83cceb4ff2c950c366f69307fb8",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00012.jsonl": "b82cfccb201b95fbfc2181047b42d7e6dbc18d411ad8e5e746a715af0feb2983",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00013.jsonl": "c7dfad951cec03f0d8e61539769572c8da7f3ccd8ab884dcf0ce83d2eb2c49cc",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00014.jsonl": "8e9096798fc7b0069e5cf41cdbf44a9a6cd0ccfd2a5c16c24558e01245a15b0e",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00015.jsonl": "c239a4d0de174e83c6685b88ddcc5f11799c9d4aa34450cc7f5c5d95a991efe5",
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00016.jsonl": "c031d4215bfd3dcdb7bdf8526b5f1bfe09272be54907b4e24785c3f083c94bf0"
+    },
+    "source": {
+      "input_folder": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined",
+      "expected_shards": 17,
+      "shards": [
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00000.jsonl",
+          "records": 1000,
+          "sha256": "bf08ad1ff49f9d7264e7cc3db33ae7aee2ed287d0267d104695affe620a815d7"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00001.jsonl",
+          "records": 1000,
+          "sha256": "c915e884a79f1a41ec3e00f618e86e82a201f88b2edac07160080d48f19ae777"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00002.jsonl",
+          "records": 1000,
+          "sha256": "1cac0ca95bec4f20772b5442d62562a2e12c96304fdb1f37aa8fe743c718a021"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00003.jsonl",
+          "records": 1000,
+          "sha256": "e831bdf7b90e0ef12e5a4bcf70d2f83b374813500838bd334f1c61416f84f49f"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00004.jsonl",
+          "records": 1000,
+          "sha256": "11807294590a83fa6a595c00e508a8668768b17803a68630044c87ef57278040"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00005.jsonl",
+          "records": 1000,
+          "sha256": "a5f4233603178f128330d126ddca71d95ff742bc13c82e69f42575b0e04e703a"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00006.jsonl",
+          "records": 1000,
+          "sha256": "26cce6dedd9f435acf54eacdabdd525cb077b22ff713994f495364330bdcd711"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00007.jsonl",
+          "records": 1000,
+          "sha256": "1be7b6034b299e51d49d47a7162333fcafdd4e07e06c5785fb5ba29259c94ad1"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00008.jsonl",
+          "records": 1000,
+          "sha256": "44493eee7f8c898a6da9662fbf7a6fd2eb8f62675f969e541530b8f67c1f01b8"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00009.jsonl",
+          "records": 1000,
+          "sha256": "9bacb69079c44a93e03f465b3dab4349918fc76845008534043deb2940e9dd68"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00010.jsonl",
+          "records": 1000,
+          "sha256": "9a7ad96b3657fc88063328a7c38b428ca511431f8918f664cb6c31c8209b1e88"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00011.jsonl",
+          "records": 1000,
+          "sha256": "702d8e7482ddacdb9ee33c6275e66d24a516b83cceb4ff2c950c366f69307fb8"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00012.jsonl",
+          "records": 1000,
+          "sha256": "b82cfccb201b95fbfc2181047b42d7e6dbc18d411ad8e5e746a715af0feb2983"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00013.jsonl",
+          "records": 6,
+          "sha256": "c7dfad951cec03f0d8e61539769572c8da7f3ccd8ab884dcf0ce83d2eb2c49cc"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00014.jsonl",
+          "records": 1000,
+          "sha256": "8e9096798fc7b0069e5cf41cdbf44a9a6cd0ccfd2a5c16c24558e01245a15b0e"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00015.jsonl",
+          "records": 1000,
+          "sha256": "c239a4d0de174e83c6685b88ddcc5f11799c9d4aa34450cc7f5c5d95a991efe5"
+        },
+        {
+          "path": "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/generated/combined/part-00016.jsonl",
+          "records": 175,
+          "sha256": "c031d4215bfd3dcdb7bdf8526b5f1bfe09272be54907b4e24785c3f083c94bf0"
+        }
+      ],
+      "index_sha256": null
+    },
+    "deduplication": {
+      "fuzzy_threshold": 0.91,
+      "n_grams": 5,
+      "num_buckets": 14,
+      "hashes_per_bucket": 8,
+      "seed": 42
+    },
+    "algorithm": "datatrove-verified-conversation-v1",
+    "datatrove": "0.10.1",
+    "implementation": {
+      "dedup.py": "a057fab76b1d47853bcc026129c49a2abeb816e039fc7f8107b22aab78bb2ba3",
+      "datatrove_dedup.py": "557921620ec22f78b4572ec50f5d14b406b86c4337e32afb32b7f553fb0a4288",
+      "dedup_cli.py": "69da6e9b7230808c663707d4d4ab90c1f9e5a109d24b7e0ce2fa189642a47943",
+      "answer_format.py": "b606631c2748fda06908c5c32bf16abb112ba7f19398f693bfe9b3886cb4ac89",
+      "decontaminate.py": "3027710e17193e30aeb7d18540aabdc81d8d609f2d593559f4fafb1c40ebdde3",
+      "schema.py": "7b81f290482d124cc726af27cc353f73bcef743bf63a7a05ba18348aa98c3d3e"
+    }
+  },
+  "input_records": 15181,
+  "merged_input": {
+    "path": "pre-dedup-candidates.jsonl",
+    "records": 15181,
+    "sha256": "64d79722dbc36e78769c2250f256a103ead2f7bda0eefa63b7778ff545193135"
+  },
+  "retained": 15181,
+  "removed": 0,
+  "decisions": 0,
+  "cumulative_decisions": 0,
+  "files": {
+    "decisions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "groups.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "post-dedup-candidates.jsonl": "8cf4de03eab80fabd5680f10bd2d9519c649b477c1ad1fb30d017da72e06f997",
+    "pre-dedup-candidates.jsonl": "64d79722dbc36e78769c2250f256a103ead2f7bda0eefa63b7778ff545193135",
+    "survivors.jsonl": "8cf4de03eab80fabd5680f10bd2d9519c649b477c1ad1fb30d017da72e06f997"
+  },
+  "intermediates": {
+    "intermediate/exact/manifest.json": "f8c52696b1b0cb88d813f5901ea543283d51955145e1a300e3442e66486a5f11",
+    "intermediate/exact/positions.jsonl": "c7aa408c8a38db2f6f6b7cb929168f98783be872f5f927a9ba36d7c9f6b421b8",
+    "intermediate/exact/settings.json": "4517c404547e199fded7a3f77cfcdc0768228de8e8bd05806e5498b1fa0ebc3c",
+    "intermediate/exact/signatures/0000/00000.c4_sig": "5c5843d422448b48a2ebbcc370b5c13b114eb53fa9b79b934ec476bd0df94567",
+    "intermediate/exact/verified.json": "84b15a611926e1689be6530c4e391c0bb79b58351a3c413167a2926b9835b6a2",
+    "intermediate/fuzzy/candidate-pairs.jsonl": "db2506ee9e84df3f36e6d9af06d61422eebfb3a0c350799bf594c8619d0cac09",
+    "intermediate/fuzzy/manifest.json": "54695516143a66f630124fe34c526df8b64f08cf8b5c4a6081665ffadb3c3abf",
+    "intermediate/fuzzy/positions.jsonl": "c7aa408c8a38db2f6f6b7cb929168f98783be872f5f927a9ba36d7c9f6b421b8",
+    "intermediate/fuzzy/settings.json": "651aa135ee584e1a074caab358d52a87d10233aa300a356345f7ad758676b847",
+    "intermediate/fuzzy/signatures/bucket_000/00000.minhash.sig": "2fcd178b8d96b413219bd723accd82bf384b6e3cba81a36eb13fde068c5d10ae",
+    "intermediate/fuzzy/signatures/bucket_001/00000.minhash.sig": "96c8dcd9006d4da829a717930503bb55b3182e59c9f2d3adb9ed8dfe2c9011f8",
+    "intermediate/fuzzy/signatures/bucket_002/00000.minhash.sig": "715331946ace3384d07d8d90e89a73e227012f0cc1850733f458ad40212356da",
+    "intermediate/fuzzy/signatures/bucket_003/00000.minhash.sig": "4b5de9f6ff0097340ce53229d86826297905b12e0936f1884d897f337f4e13df",
+    "intermediate/fuzzy/signatures/bucket_004/00000.minhash.sig": "62898871af8685f86fb1c5d7243827c62ebda417564af3e9769f78dcd43b0e0f",
+    "intermediate/fuzzy/signatures/bucket_005/00000.minhash.sig": "0637aa5b88d3d65eb8c9812517fb3b9ad5e8ce9f8a3320ee349e17d051daed5f",
+    "intermediate/fuzzy/signatures/bucket_006/00000.minhash.sig": "24e087083906396fa346d9c181e53d7ee74ce18d48f27da4e6ec197f3d6b39fa",
+    "intermediate/fuzzy/signatures/bucket_007/00000.minhash.sig": "615a0f5d91cfb92906c8958deb936bc09b7b3f88b59d5d4c9f5238617ee18820",
+    "intermediate/fuzzy/signatures/bucket_008/00000.minhash.sig": "75bf7aafdf46822abc86c7ba71b56088c558daa24a63817913a8368cbcc2822b",
+    "intermediate/fuzzy/signatures/bucket_009/00000.minhash.sig": "649c643d07c4e6f4af368c93c023061959803d9da09e75be5b6333a3258aac1a",
+    "intermediate/fuzzy/signatures/bucket_010/00000.minhash.sig": "cb0782504c1f200a423638a9a65c920546adcae6fa9bd88dcfc7375fd9d97ee0",
+    "intermediate/fuzzy/signatures/bucket_011/00000.minhash.sig": "498b573a7ca68fdb4a7b94f6102900022a4a0bdd703a0d5fd98546755faf3f6d",
+    "intermediate/fuzzy/signatures/bucket_012/00000.minhash.sig": "ac1c39deb65ce2ab6860d796835bf6ab7144b062befc63f461d45e15fa4a71aa",
+    "intermediate/fuzzy/signatures/bucket_013/00000.minhash.sig": "597d330e5cf5e3bb52cfbbc4e1488517d023da830dff7641ccbe86c88a381d24"
+  }
+}

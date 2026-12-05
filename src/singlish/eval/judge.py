@@ -275,12 +275,6 @@ class SFTJudge:
             return {"verdict": value["verdict"], "reason": value["reason"]}
         return self._call("contamination", {"example": public_record(record), "match": match}, validate)
 
-    def duplicate(self, a, b):
-        def validate(value):
-            if not isinstance(value, dict) or value.get("verdict") not in {"duplicate", "distinct", "uncertain"} or not isinstance(value.get("reason"), str) or not value["reason"].strip():
-                raise ValueError("Invalid duplicate adjudication.")
-            return {"verdict": value["verdict"], "reason": value["reason"]}
-        return self._call("duplicate", {"a": public_record(a), "b": public_record(b)}, validate)
 
 
 # Explicit aliases keep source-screening integrations on one judgement contract.

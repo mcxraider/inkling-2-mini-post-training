@@ -1,0 +1,202 @@
+{
+  "created_at": "2026-12-05T07:50:10+00:00",
+  "grading_contract_hash": "00f8e86586aa6bd5e640e983933183f1c572d953121cd742b24c913490ce67a8",
+  "invocations": [
+    {
+      "budget_exhausted": [],
+      "fatal_error": false,
+      "finished_at": "2026-12-05T07:53:45+00:00",
+      "normal_by_model": {
+        "inkling_2_mini": 128,
+        "kimi_k3": 131
+      },
+      "normal_candidates": 259,
+      "pending": 259,
+      "spent_usd": {
+        "inkling_2_mini": 0.5357509999999998,
+        "kimi_k3": 0.5139624999999999
+      },
+      "started_at": "2026-12-05T07:50:11+00:00",
+      "status_counts": {
+        "inkling_2_mini/ok": 128,
+        "kimi_k3/ok": 131
+      },
+      "total_candidates": 262
+    }
+  ],
+  "judge": {
+    "base_url": null,
+    "cache_write_cost": 2.5,
+    "cached_input_cost": 0.1,
+    "context": "Informal everyday conversation between Singaporean friends.",
+    "dimensions": [
+      "meaning_fidelity",
+      "naturalness",
+      "register",
+      "fluency",
+      "offensive_caricature"
+    ],
+    "input_cost": 2.0,
+    "max_output_tokens": 8192,
+    "model_id": "gpt-6.1-sol",
+    "output_cost": 10.0,
+    "pricing_date": "2026-12-04",
+    "prompt_cache_key": "singlish-sft-holdout-v1-sync-low-8192",
+    "reasoning_effort": "low",
+    "schema_sha256": "13e1f8b4236dd9af3f277ffa53d65b5ed20bbaf9e5446e8eafecad2da1de6140",
+    "system_sha256": "184d561305814051c2f187633d682c85143e1f6d15db9089213b9b00bf5ee56d",
+    "user_template_sha256": "045022a23e3dd7f1b3e93e901ca693bc65271faea7e8aae002c05f76f5289ed6"
+  },
+  "judge_hash": "ada1c5cc4709991a",
+  "judge_id": "singlish-sft-holdout-v1-sync-low-8192",
+  "run_id": "bench-sft-holdout-v1",
+  "schema": {
+    "name": "singlish_grade",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "fluency": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "score": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "reasoning",
+            "score"
+          ],
+          "type": "object"
+        },
+        "meaning_fidelity": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "score": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "reasoning",
+            "score"
+          ],
+          "type": "object"
+        },
+        "naturalness": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "score": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "reasoning",
+            "score"
+          ],
+          "type": "object"
+        },
+        "offensive_caricature": {
+          "type": "boolean"
+        },
+        "register": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reasoning": {
+              "type": "string"
+            },
+            "score": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "evidence",
+            "reasoning",
+            "score"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "meaning_fidelity",
+        "naturalness",
+        "register",
+        "fluency",
+        "offensive_caricature"
+      ],
+      "type": "object"
+    },
+    "strict": true,
+    "type": "json_schema"
+  },
+  "selection": {
+    "normal_by_model": {
+      "inkling_2_mini": 128,
+      "kimi_k3": 131
+    },
+    "normal_candidates": 259,
+    "total_candidates": 262
+  }
+}

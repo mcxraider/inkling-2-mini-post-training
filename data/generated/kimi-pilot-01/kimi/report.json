@@ -1,0 +1,2880 @@
+{
+  "run_id": "kimi-pilot-01",
+  "mode": "pilot",
+  "planned": 2217,
+  "exported": 2175,
+  "shards": {
+    "shard_size": 1000,
+    "count": 3,
+    "records": 2175
+  },
+  "attempts_this_invocation": 0,
+  "retries_this_invocation": 0,
+  "rate_limits_this_invocation": 0,
+  "status": {
+    "ok": 2175,
+    "rejected": 42
+  },
+  "coverage": {
+    "mix": {
+      "singlish": {
+        "planned": 1667,
+        "valid": 1625
+      },
+      "formal_en": {
+        "planned": 250,
+        "valid": 250
+      },
+      "neighbour": {
+        "planned": 300,
+        "valid": 300
+      }
+    },
+    "task": {
+      "dual_register": {
+        "planned": 83,
+        "valid": 80
+      },
+      "paragraph": {
+        "planned": 167,
+        "valid": 160
+      },
+      "comprehension": {
+        "planned": 378,
+        "valid": 375
+      },
+      "sg2en": {
+        "planned": 334,
+        "valid": 331
+      },
+      "conversation": {
+        "planned": 333,
+        "valid": 327
+      },
+      "en2sg": {
+        "planned": 417,
+        "valid": 397
+      },
+      "formal": {
+        "planned": 250,
+        "valid": 250
+      },
+      "translate": {
+        "planned": 209,
+        "valid": 209
+      },
+      "chat": {
+        "planned": 46,
+        "valid": 46
+      }
+    },
+    "subtype": {
+      "formal_to_singlish": {
+        "planned": 42,
+        "valid": 39
+      },
+      "en_paragraph_to_singlish": {
+        "planned": 70,
+        "valid": 67
+      },
+      "side_by_side": {
+        "planned": 41,
+        "valid": 41
+      },
+      "particle_function": {
+        "planned": 69,
+        "valid": 69
+      },
+      "meaning_and_tone": {
+        "planned": 125,
+        "valid": 125
+      },
+      "professional_reply": {
+        "planned": 120,
+        "valid": 120
+      },
+      "literal": {
+        "planned": 209,
+        "valid": 206
+      },
+      "scene_to_singlish": {
+        "planned": 69,
+        "valid": 65
+      },
+      "rewrite": {
+        "planned": 417,
+        "valid": 397
+      },
+      "english_reply": {
+        "planned": 139,
+        "valid": 138
+      },
+      "singlish_reply": {
+        "planned": 116,
+        "valid": 111
+      },
+      "expression_in_context": {
+        "planned": 69,
+        "valid": 69
+      },
+      "chat_qa": {
+        "planned": 46,
+        "valid": 45
+      },
+      "paraphrase": {
+        "planned": 93,
+        "valid": 93
+      },
+      "implied_meaning": {
+        "planned": 56,
+        "valid": 54
+      },
+      "sg_paragraph_to_english": {
+        "planned": 28,
+        "valid": 28
+      },
+      "formal_to_formal": {
+        "planned": 125,
+        "valid": 125
+      },
+      "singlish_to_formal": {
+        "planned": 83,
+        "valid": 83
+      },
+      "en_to_target": {
+        "planned": 106,
+        "valid": 106
+      },
+      "target_to_en": {
+        "planned": 103,
+        "valid": 103
+      },
+      "chat": {
+        "planned": 46,
+        "valid": 46
+      },
+      "comprehension": {
+        "planned": 45,
+        "valid": 45
+      }
+    },
+    "domain": {
+      "work and office": {
+        "planned": 200,
+        "valid": 195
+      },
+      "online and gaming": {
+        "planned": 117,
+        "valid": 116
+      },
+      "school and university": {
+        "planned": 150,
+        "valid": 147
+      },
+      "friends and social": {
+        "planned": 167,
+        "valid": 165
+      },
+      "National Service": {
+        "planned": 133,
+        "valid": 129
+      },
+      "food and hawker centres": {
+        "planned": 200,
+        "valid": 194
+      },
+      "shopping and money": {
+        "planned": 152,
+        "valid": 152
+      },
+      "transport and MRT": {
+        "planned": 117,
+        "valid": 113
+      },
+      "housing and neighbours": {
+        "planned": 100,
+        "valid": 93
+      },
+      "family and home": {
+        "planned": 200,
+        "valid": 196
+      },
+      "festivals": {
+        "planned": 83,
+        "valid": 80
+      },
+      "health and clinics": {
+        "planned": 83,
+        "valid": 80
+      },
+      "work": {
+        "planned": 35,
+        "valid": 35
+      },
+      "transport and travel": {
+        "planned": 35,
+        "valid": 35
+      },
+      "household and family": {
+        "planned": 32,
+        "valid": 32
+      },
+      "social plans and festivals": {
+        "planned": 33,
+        "valid": 33
+      },
+      "health and appointments": {
+        "planned": 33,
+        "valid": 33
+      },
+      "food and eating out": {
+        "planned": 32,
+        "valid": 32
+      },
+      "school and learning": {
+        "planned": 32,
+        "valid": 32
+      },
+      "neighbours and community": {
+        "planned": 33,
+        "valid": 33
+      }
+    },
+    "register": {
+      "light": {
+        "planned": 226,
+        "valid": 213
+      },
+      "medium": {
+        "planned": 340,
+        "valid": 324
+      },
+      "n/a": {
+        "planned": 1134,
+        "valid": 1127
+      },
+      "formal": {
+        "planned": 328,
+        "valid": 328
+      },
+      "heavy": {
+        "planned": 189,
+        "valid": 183
+      }
+    },
+    "length": {
+      "medium": {
+        "planned": 682,
+        "valid": 672
+      },
+      "short": {
+        "planned": 1109,
+        "valid": 1081
+      },
+      "long": {
+        "planned": 426,
+        "valid": 422
+      }
+    },
+    "language": {
+      "Manglish": {
+        "planned": 87,
+        "valid": 87
+      },
+      "Malay": {
+        "planned": 64,
+        "valid": 64
+      },
+      "Mandarin": {
+        "planned": 53,
+        "valid": 53
+      },
+      "Tamil": {
+        "planned": 53,
+        "valid": 53
+      },
+      "Indonesian": {
+        "planned": 43,
+        "valid": 43
+      }
+    }
+  },
+  "feature_targets": {
+    "discourse_particles:lah": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "discourse_particles:leh": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "discourse_particles:lor": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 34
+    },
+    "discourse_particles:meh": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "discourse_particles:sia": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "discourse_particles:what": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "discourse_particles:ah": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "discourse_particles:one": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "discourse_particles:hor": {
+      "main_retained_minimum": 75,
+      "proportional_candidate_target": 18,
+      "planned_requests": 9,
+      "valid_candidates_with_request": 9
+    },
+    "discourse_particles:mah": {
+      "main_retained_minimum": 75,
+      "proportional_candidate_target": 18,
+      "planned_requests": 9,
+      "valid_candidates_with_request": 9
+    },
+    "discourse_particles:nia": {
+      "main_retained_minimum": 75,
+      "proportional_candidate_target": 18,
+      "planned_requests": 9,
+      "valid_candidates_with_request": 9
+    },
+    "discourse_particles:hah": {
+      "main_retained_minimum": 75,
+      "proportional_candidate_target": 18,
+      "planned_requests": 9,
+      "valid_candidates_with_request": 9
+    },
+    "discourse_particles:ya": {
+      "main_retained_minimum": 75,
+      "proportional_candidate_target": 18,
+      "planned_requests": 9,
+      "valid_candidates_with_request": 9
+    },
+    "discourse_particles:walao": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "discourse_particles:wah lau eh": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "discourse_particles:wah piang": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "discourse_particles:alamak": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "discourse_particles:aiyo": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "discourse_particles:aiyah": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "discourse_particles:haiz": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "grammar_syntax:topic first": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "grammar_syntax:dropped subject or pronoun": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "grammar_syntax:dropped copula": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "grammar_syntax:no article": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "grammar_syntax:no plural suffix": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "grammar_syntax:unmarked tense": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 35
+    },
+    "grammar_syntax:Singlish grammar or vocabulary with no particles": {
+      "main_retained_minimum": 300,
+      "proportional_candidate_target": 70,
+      "planned_requests": 35,
+      "valid_candidates_with_request": 32
+    },
+    "aspect_time:already": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 23
+    },
+    "aspect_time:liao": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 23
+    },
+    "aspect_time:still": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 23
+    },
+    "aspect_time:never meaning did not": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 24,
+      "valid_candidates_with_request": 24
+    },
+    "aspect_time:last time meaning previously": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 24,
+      "valid_candidates_with_request": 24
+    },
+    "aspect_time:next time meaning later": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 23
+    },
+    "modal_existential:got meaning there is": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 23
+    },
+    "modal_existential:got meaning have": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 22
+    },
+    "modal_existential:got meaning did": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 23
+    },
+    "modal_existential:got or not": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 24,
+      "valid_candidates_with_request": 15
+    },
+    "modal_existential:can": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 21
+    },
+    "modal_existential:cannot": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 23
+    },
+    "modal_existential:can or not": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 16
+    },
+    "modal_existential:cannot make it": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 24,
+      "valid_candidates_with_request": 19
+    },
+    "questions_negation:or not": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 23
+    },
+    "questions_negation:anot": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 23
+    },
+    "questions_negation:is it": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 20
+    },
+    "questions_negation:what for": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 24,
+      "valid_candidates_with_request": 23
+    },
+    "questions_negation:how come": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 23
+    },
+    "questions_negation:rhetorical question": {
+      "main_retained_minimum": 200,
+      "proportional_candidate_target": 47,
+      "planned_requests": 23,
+      "valid_candidates_with_request": 23
+    },
+    "questions_negation:where got": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "questions_negation:cannot be": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 17
+    },
+    "questions_negation:never meaning did not": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "questions_negation:sure or not": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "questions_negation:don't play play": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 17
+    },
+    "verb_constructions:kena plus verb or noun": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "verb_constructions:give meaning let": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "verb_constructions:on or off the light": {
+      "main_retained_minimum": 100,
+      "proportional_candidate_target": 24,
+      "planned_requests": 12,
+      "valid_candidates_with_request": 12
+    },
+    "verb_constructions:borrow meaning lend": {
+      "main_retained_minimum": 100,
+      "proportional_candidate_target": 24,
+      "planned_requests": 12,
+      "valid_candidates_with_request": 12
+    },
+    "verb_constructions:follow meaning go with": {
+      "main_retained_minimum": 100,
+      "proportional_candidate_target": 24,
+      "planned_requests": 12,
+      "valid_candidates_with_request": 11
+    },
+    "verb_constructions:keep meaning put away": {
+      "main_retained_minimum": 100,
+      "proportional_candidate_target": 24,
+      "planned_requests": 12,
+      "valid_candidates_with_request": 12
+    },
+    "verb_constructions:send meaning take someone somewhere": {
+      "main_retained_minimum": 100,
+      "proportional_candidate_target": 24,
+      "planned_requests": 12,
+      "valid_candidates_with_request": 12
+    },
+    "degree_reduplication:damn": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 17
+    },
+    "degree_reduplication:very": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 17
+    },
+    "degree_reduplication:super": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "degree_reduplication:until as degree": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "degree_reduplication:so ... for what": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "degree_reduplication:quiet quiet": {
+      "main_retained_minimum": 100,
+      "proportional_candidate_target": 24,
+      "planned_requests": 12,
+      "valid_candidates_with_request": 11
+    },
+    "degree_reduplication:slowly slowly": {
+      "main_retained_minimum": 100,
+      "proportional_candidate_target": 24,
+      "planned_requests": 12,
+      "valid_candidates_with_request": 12
+    },
+    "degree_reduplication:see see": {
+      "main_retained_minimum": 100,
+      "proportional_candidate_target": 24,
+      "planned_requests": 12,
+      "valid_candidates_with_request": 12
+    },
+    "degree_reduplication:wait wait": {
+      "main_retained_minimum": 100,
+      "proportional_candidate_target": 24,
+      "planned_requests": 12,
+      "valid_candidates_with_request": 12
+    },
+    "degree_reduplication:try try": {
+      "main_retained_minimum": 100,
+      "proportional_candidate_target": 24,
+      "planned_requests": 12,
+      "valid_candidates_with_request": 12
+    },
+    "local_vocabulary:sian": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:paiseh": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:kiasu": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:jialat": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:bo jio": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:kaypoh": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:suay": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:siao": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:bo bian": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 0
+    },
+    "local_vocabulary:ho seh": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:chao keng": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:makan": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:kena": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:alamak": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:lepak": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:habis": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:tahan": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:agak agak": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:gostan": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:jalan jalan": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:kancheong": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:ham sup": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:sui": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:chi sin": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:jiayou": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:suan le": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:mafan": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:bu yao": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:hai shi": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:goondu": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:mama shop": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:thambi": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:shag": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:pangseh": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:fly kite": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:onz": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:chio": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:atas": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:cmi": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:kopi-o kosong": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:teh peng": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:ah gong": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:last time ah": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "local_vocabulary:chope": {
+      "main_retained_minimum": 5,
+      "proportional_candidate_target": 2,
+      "planned_requests": 1,
+      "valid_candidates_with_request": 1
+    },
+    "pragmatics:sarcasm": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "pragmatics:understatement": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "pragmatics:indirect request": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 17
+    },
+    "pragmatics:indirect refusal": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "pragmatics:resignation": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 16
+    },
+    "pragmatics:face-saving": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    },
+    "pragmatics:natural mild profanity": {
+      "main_retained_minimum": 150,
+      "proportional_candidate_target": 35,
+      "planned_requests": 18,
+      "valid_candidates_with_request": 18
+    }
+  },
+  "requested_functions_in_valid_candidates": {
+    "discourse_particles:meh:doubt": 18,
+    "discourse_particles:sia:emphasis": 18,
+    "discourse_particles:ya:acknowledging": 9,
+    "discourse_particles:leh:mild objection": 12,
+    "discourse_particles:ah:drawing attention": 12,
+    "discourse_particles:nia:restricting to only this much": 9,
+    "discourse_particles:hah:marking surprise or asking for confirmation": 9,
+    "discourse_particles:lah:assuring": 12,
+    "discourse_particles:lor:resignation": 17,
+    "discourse_particles:what:asserting a fact already known": 18,
+    "discourse_particles:hor:checking agreement": 9,
+    "discourse_particles:one:emphatic assertion": 18,
+    "discourse_particles:mah:giving an obvious explanation": 9,
+    "discourse_particles:ah:seeking agreement": 12,
+    "discourse_particles:what:correcting an assumption": 17,
+    "discourse_particles:sia:surprise": 17,
+    "discourse_particles:meh:surprise": 17,
+    "discourse_particles:one:habitual characterisation": 17,
+    "discourse_particles:leh:seeking agreement": 12,
+    "discourse_particles:lah:softening": 12,
+    "discourse_particles:lor:obvious consequence": 17,
+    "discourse_particles:ah:softening": 11,
+    "discourse_particles:lah:emphasising": 11,
+    "discourse_particles:leh:softening": 11
+  },
+  "requested_feature_domains_in_valid_candidates": {
+    "questions_negation:or not": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "modal_existential:got or not": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "health and clinics",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "verb_constructions:kena plus verb or noun": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:alamak": [
+      "school and university"
+    ],
+    "discourse_particles:meh": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "work and office"
+    ],
+    "local_vocabulary:kiasu": [
+      "friends and social"
+    ],
+    "local_vocabulary:paiseh": [
+      "National Service"
+    ],
+    "local_vocabulary:kopi-o kosong": [
+      "food and hawker centres"
+    ],
+    "modal_existential:cannot": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "grammar_syntax:topic first": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:mafan": [
+      "food and hawker centres"
+    ],
+    "aspect_time:last time meaning previously": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:jiayou": [
+      "friends and social"
+    ],
+    "pragmatics:understatement": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:ho seh": [
+      "housing and neighbours"
+    ],
+    "verb_constructions:on or off the light": [
+      "National Service",
+      "friends and social",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "verb_constructions:keep meaning put away": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "school and university",
+      "work and office"
+    ],
+    "local_vocabulary:habis": [
+      "friends and social"
+    ],
+    "discourse_particles:alamak": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT"
+    ],
+    "degree_reduplication:slowly slowly": [
+      "family and home",
+      "festivals",
+      "friends and social",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:pangseh": [
+      "shopping and money"
+    ],
+    "local_vocabulary:tahan": [
+      "family and home"
+    ],
+    "pragmatics:indirect refusal": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "discourse_particles:sia": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT"
+    ],
+    "modal_existential:got meaning did": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:siao": [
+      "National Service"
+    ],
+    "verb_constructions:follow meaning go with": [
+      "National Service",
+      "food and hawker centres",
+      "health and clinics",
+      "housing and neighbours",
+      "school and university",
+      "work and office"
+    ],
+    "degree_reduplication:wait wait": [
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "work and office"
+    ],
+    "questions_negation:what for": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "grammar_syntax:no plural suffix": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:chi sin": [
+      "National Service"
+    ],
+    "discourse_particles:ya": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "health and clinics",
+      "online and gaming"
+    ],
+    "degree_reduplication:see see": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "transport and MRT"
+    ],
+    "discourse_particles:leh": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:atas": [
+      "work and office"
+    ],
+    "modal_existential:got meaning there is": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:kena": [
+      "family and home"
+    ],
+    "pragmatics:natural mild profanity": [
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "discourse_particles:ah": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:suay": [
+      "food and hawker centres"
+    ],
+    "questions_negation:rhetorical question": [
+      "National Service",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "discourse_particles:nia": [
+      "National Service",
+      "friends and social",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "work and office"
+    ],
+    "questions_negation:how come": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "work and office"
+    ],
+    "discourse_particles:hah": [
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "school and university",
+      "work and office"
+    ],
+    "discourse_particles:haiz": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:goondu": [
+      "transport and MRT"
+    ],
+    "verb_constructions:borrow meaning lend": [
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "work and office"
+    ],
+    "local_vocabulary:bu yao": [
+      "work and office"
+    ],
+    "discourse_particles:lah": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "school and university",
+      "transport and MRT",
+      "work and office"
+    ],
+    "questions_negation:never meaning did not": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "aspect_time:still": [
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:fly kite": [
+      "work and office"
+    ],
+    "local_vocabulary:sui": [
+      "family and home"
+    ],
+    "degree_reduplication:so ... for what": [
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "work and office"
+    ],
+    "grammar_syntax:unmarked tense": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "modal_existential:got meaning have": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "aspect_time:next time meaning later": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "pragmatics:resignation": [
+      "food and hawker centres",
+      "friends and social",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:shag": [
+      "transport and MRT"
+    ],
+    "grammar_syntax:dropped copula": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:suan le": [
+      "festivals"
+    ],
+    "local_vocabulary:ham sup": [
+      "work and office"
+    ],
+    "degree_reduplication:until as degree": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:lepak": [
+      "housing and neighbours"
+    ],
+    "local_vocabulary:onz": [
+      "transport and MRT"
+    ],
+    "local_vocabulary:jialat": [
+      "food and hawker centres"
+    ],
+    "verb_constructions:give meaning let": [
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "online and gaming",
+      "shopping and money",
+      "work and office"
+    ],
+    "local_vocabulary:thambi": [
+      "shopping and money"
+    ],
+    "questions_negation:cannot be": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "degree_reduplication:try try": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "online and gaming",
+      "work and office"
+    ],
+    "discourse_particles:lor": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "discourse_particles:what": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "questions_negation:sure or not": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "work and office"
+    ],
+    "aspect_time:already": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "work and office"
+    ],
+    "aspect_time:liao": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "pragmatics:face-saving": [
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "discourse_particles:walao": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "online and gaming",
+      "shopping and money"
+    ],
+    "discourse_particles:aiyah": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "discourse_particles:hor": [
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "online and gaming",
+      "shopping and money",
+      "work and office"
+    ],
+    "grammar_syntax:Singlish grammar or vocabulary with no particles": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "work and office"
+    ],
+    "discourse_particles:wah lau eh": [
+      "National Service",
+      "festivals",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "school and university",
+      "work and office"
+    ],
+    "modal_existential:can": [
+      "National Service",
+      "festivals",
+      "food and hawker centres",
+      "health and clinics",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "work and office"
+    ],
+    "local_vocabulary:makan": [
+      "work and office"
+    ],
+    "local_vocabulary:teh peng": [
+      "food and hawker centres"
+    ],
+    "local_vocabulary:hai shi": [
+      "National Service"
+    ],
+    "local_vocabulary:cmi": [
+      "food and hawker centres"
+    ],
+    "questions_negation:anot": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "degree_reduplication:damn": [
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "online and gaming",
+      "school and university",
+      "transport and MRT",
+      "work and office"
+    ],
+    "discourse_particles:one": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "work and office"
+    ],
+    "pragmatics:sarcasm": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:agak agak": [
+      "food and hawker centres"
+    ],
+    "grammar_syntax:no article": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "questions_negation:don't play play": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "health and clinics",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "aspect_time:never meaning did not": [
+      "National Service",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "discourse_particles:wah piang": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "work and office"
+    ],
+    "local_vocabulary:kaypoh": [
+      "health and clinics"
+    ],
+    "discourse_particles:mah": [
+      "National Service",
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:chio": [
+      "transport and MRT"
+    ],
+    "discourse_particles:aiyo": [
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "school and university",
+      "transport and MRT",
+      "work and office"
+    ],
+    "pragmatics:indirect request": [
+      "family and home",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "verb_constructions:send meaning take someone somewhere": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "shopping and money",
+      "work and office"
+    ],
+    "local_vocabulary:chao keng": [
+      "National Service"
+    ],
+    "questions_negation:where got": [
+      "National Service",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "degree_reduplication:super": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "school and university",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:kancheong": [
+      "health and clinics"
+    ],
+    "grammar_syntax:dropped subject or pronoun": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "online and gaming",
+      "shopping and money",
+      "transport and MRT",
+      "work and office"
+    ],
+    "local_vocabulary:last time ah": [
+      "family and home"
+    ],
+    "degree_reduplication:very": [
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "shopping and money",
+      "work and office"
+    ],
+    "local_vocabulary:sian": [
+      "National Service"
+    ],
+    "local_vocabulary:ah gong": [
+      "family and home"
+    ],
+    "local_vocabulary:bo jio": [
+      "online and gaming"
+    ],
+    "local_vocabulary:mama shop": [
+      "housing and neighbours"
+    ],
+    "local_vocabulary:jalan jalan": [
+      "shopping and money"
+    ],
+    "local_vocabulary:chope": [
+      "food and hawker centres"
+    ],
+    "questions_negation:is it": [
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "health and clinics",
+      "housing and neighbours",
+      "shopping and money",
+      "work and office"
+    ],
+    "modal_existential:can or not": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "online and gaming",
+      "school and university",
+      "transport and MRT"
+    ],
+    "modal_existential:cannot make it": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "friends and social",
+      "housing and neighbours",
+      "shopping and money",
+      "work and office"
+    ],
+    "local_vocabulary:gostan": [
+      "transport and MRT"
+    ],
+    "degree_reduplication:quiet quiet": [
+      "National Service",
+      "family and home",
+      "festivals",
+      "food and hawker centres",
+      "health and clinics",
+      "online and gaming",
+      "school and university",
+      "transport and MRT"
+    ]
+  },
+  "reasons": {
+    "Reply does not use the requested feature \"quiet quiet\".": 1,
+    "Author gate: authored text is empty or starts with commentary; authored text is empty or starts with commentary; authored text is empty or starts with commentary": 5,
+    "Reply does not use the requested feature \"cannot make it\".": 5,
+    "Reply uses a particle but the feature requires particle-free Singlish.": 3,
+    "Reply does not use the requested feature \"got or not\".": 9,
+    "Author gate: authored text does not contain \"don't play play\"; authored text does not contain \"don't play play\"; authored text does not contain \"don't play play\"": 1,
+    "Reply does not use the requested feature \"follow\".": 1,
+    "Reply does not use the requested feature \"damn\".": 1,
+    "Reply does not use the requested feature \"can\".": 2,
+    "Reply does not use the requested feature \"cannot be\".": 1,
+    "Reply does not use the requested feature \"can or not\".": 4,
+    "Reply does not use the requested feature \"very\".": 1,
+    "Reply does not use the requested feature \"got\".": 1,
+    "Author gate: authored text does not contain \"what for\"; authored text does not contain \"what for\"; authored text does not contain \"what for\"": 1,
+    "Manual review: tag 'is it?' turns a promise into doubt.": 1,
+    "Manual review: 'can or not?' bolted onto reported speech.": 1,
+    "Manual review: 'is it?' misused; changes a plan into doubt.": 1,
+    "Manual review: 'can or not?' asks permission for a refusal.": 1,
+    "Manual review: 'can update me can or not' doubles 'can' (ungrammatical).": 1,
+    "Manual review: 'is it?' misused; changes an offer into doubt.": 1
+  },
+  "usage": {
+    "author": {
+      "completion_tokens": 148452,
+      "prompt_tokens": 642718,
+      "total_tokens": 791170
+    },
+    "distillation": {
+      "completion_tokens": 613459,
+      "prompt_tokens": 1184779,
+      "total_tokens": 1798238
+    }
+  },
+  "completed_provider_calls": {
+    "author": 2213,
+    "distillation": 2210
+  },
+  "usage_totals": {
+    "input_tokens": 1827497,
+    "output_tokens": 761911,
+    "total_tokens": 2589408,
+    "reasoning_tokens": 298464,
+    "cached_input_tokens": 0,
+    "records": 4423,
+    "records_with_incomplete_usage": 0,
+    "pricing": {
+      "currency": "USD",
+      "input_per_million": null,
+      "output_per_million": null
+    },
+    "estimated_recorded_usage_cost": null,
+    "cost_complete": false,
+    "cost_basis": "Recorded input/output tokens only; failed billed requests, cached-token discounts and separately billed reasoning may be unknown."
+  },
+  "provider_calls": {
+    "planned": 4393,
+    "recorded_responses": 4423,
+    "cumulative_attempts": 4473,
+    "cumulative_retries": 24,
+    "cumulative_rate_limits": 0,
+    "attempts_without_recorded_usage": 50,
+    "unknown_failed_billed_attempts": 50,
+    "accounting_limit": "Attempt counters cover invocations that exported a report; a process killed before export can leave additional uncounted attempts. Author retries after a failed gate add calls beyond the plan."
+  },
+  "planned_calls": {
+    "distillation": 2217,
+    "author": 2176
+  },
+  "planned_template_usage": {
+    "formal_en/formal_to_formal": {
+      "system": {
+        "0": 22,
+        "1": 26,
+        "2": 20,
+        "3": 24,
+        "4": 33
+      },
+      "user": {
+        "0": 27,
+        "1": 21,
+        "2": 28,
+        "3": 25,
+        "4": 24
+      }
+    },
+    "formal_en/professional_reply": {
+      "system": {
+        "0": 7,
+        "1": 5,
+        "2": 10,
+        "3": 9,
+        "4": 11
+      },
+      "user": {
+        "0": 7,
+        "1": 8,
+        "2": 8,
+        "3": 14,
+        "4": 5
+      }
+    },
+    "formal_en/singlish_to_formal": {
+      "system": {
+        "0": 15,
+        "1": 15,
+        "2": 20,
+        "3": 17,
+        "4": 16
+      },
+      "user": {
+        "0": 15,
+        "1": 14,
+        "2": 17,
+        "3": 19,
+        "4": 18
+      }
+    },
+    "neighbour/chat": {
+      "system": {
+        "0": 7,
+        "1": 9,
+        "2": 14,
+        "3": 10,
+        "4": 6
+      },
+      "user": {
+        "0": 46
+      }
+    },
+    "neighbour/comprehension": {
+      "system": {
+        "0": 10,
+        "1": 12,
+        "2": 7,
+        "3": 9,
+        "4": 7
+      },
+      "user": {
+        "0": 5,
+        "1": 7,
+        "2": 11,
+        "3": 12,
+        "4": 10
+      }
+    },
+    "neighbour/en_to_target": {
+      "system": {
+        "0": 25,
+        "1": 20,
+        "2": 26,
+        "3": 18,
+        "4": 17
+      },
+      "user": {
+        "0": 22,
+        "1": 20,
+        "2": 20,
+        "3": 27,
+        "4": 17
+      }
+    },
+    "neighbour/target_to_en": {
+      "system": {
+        "0": 22,
+        "1": 20,
+        "2": 19,
+        "3": 17,
+        "4": 25
+      },
+      "user": {
+        "0": 19,
+        "1": 21,
+        "2": 23,
+        "3": 23,
+        "4": 17
+      }
+    },
+    "singlish/chat_qa": {
+      "system": {
+        "0": 4,
+        "1": 9,
+        "2": 14,
+        "3": 13,
+        "4": 6
+      },
+      "user": {
+        "0": 8,
+        "1": 7,
+        "2": 9,
+        "3": 14,
+        "4": 8
+      }
+    },
+    "singlish/en_paragraph_to_singlish": {
+      "system": {
+        "0": 12,
+        "1": 10,
+        "2": 20,
+        "3": 10,
+        "4": 18
+      },
+      "user": {
+        "0": 17,
+        "1": 5,
+        "2": 14,
+        "3": 19,
+        "4": 15
+      }
+    },
+    "singlish/english_reply": {
+      "system": {
+        "0": 24,
+        "1": 31,
+        "2": 29,
+        "3": 28,
+        "4": 27
+      },
+      "user": {
+        "0": 32,
+        "1": 20,
+        "2": 24,
+        "3": 32,
+        "4": 31
+      }
+    },
+    "singlish/expression_in_context": {
+      "system": {
+        "0": 8,
+        "1": 15,
+        "2": 19,
+        "3": 12,
+        "4": 15
+      },
+      "user": {
+        "0": 21,
+        "1": 15,
+        "2": 8,
+        "3": 11,
+        "4": 14
+      }
+    },
+    "singlish/formal_to_singlish": {
+      "system": {
+        "0": 4,
+        "1": 7,
+        "2": 12,
+        "3": 9,
+        "4": 10
+      },
+      "user": {
+        "0": 5,
+        "1": 12,
+        "2": 7,
+        "3": 8,
+        "4": 10
+      }
+    },
+    "singlish/implied_meaning": {
+      "system": {
+        "0": 15,
+        "1": 14,
+        "2": 9,
+        "3": 10,
+        "4": 8
+      },
+      "user": {
+        "0": 10,
+        "1": 16,
+        "2": 12,
+        "3": 10,
+        "4": 8
+      }
+    },
+    "singlish/literal": {
+      "system": {
+        "0": 50,
+        "1": 31,
+        "2": 45,
+        "3": 37,
+        "4": 46
+      },
+      "user": {
+        "0": 40,
+        "1": 46,
+        "2": 39,
+        "3": 40,
+        "4": 44
+      }
+    },
+    "singlish/meaning_and_tone": {
+      "system": {
+        "0": 25,
+        "1": 29,
+        "2": 20,
+        "3": 28,
+        "4": 23
+      },
+      "user": {
+        "0": 26,
+        "1": 31,
+        "2": 22,
+        "3": 24,
+        "4": 22
+      }
+    },
+    "singlish/paraphrase": {
+      "system": {
+        "0": 13,
+        "1": 30,
+        "2": 18,
+        "3": 17,
+        "4": 15
+      },
+      "user": {
+        "0": 10,
+        "1": 16,
+        "2": 27,
+        "3": 25,
+        "4": 15
+      }
+    },
+    "singlish/particle_function": {
+      "system": {
+        "0": 15,
+        "1": 9,
+        "2": 9,
+        "3": 17,
+        "4": 19
+      },
+      "user": {
+        "0": 18,
+        "1": 7,
+        "2": 14,
+        "3": 14,
+        "4": 16
+      }
+    },
+    "singlish/professional_reply": {
+      "system": {
+        "0": 14,
+        "1": 16,
+        "2": 15,
+        "3": 17,
+        "4": 16
+      },
+      "user": {
+        "0": 15,
+        "1": 21,
+        "2": 12,
+        "3": 15,
+        "4": 15
+      }
+    },
+    "singlish/rewrite": {
+      "system": {
+        "0": 93,
+        "1": 70,
+        "2": 79,
+        "3": 76,
+        "4": 99
+      },
+      "user": {
+        "0": 84,
+        "1": 75,
+        "2": 87,
+        "3": 89,
+        "4": 82
+      }
+    },
+    "singlish/scene_to_singlish": {
+      "system": {
+        "0": 12,
+        "1": 11,
+        "2": 12,
+        "3": 21,
+        "4": 13
+      },
+      "user": {
+        "0": 15,
+        "1": 16,
+        "2": 14,
+        "3": 13,
+        "4": 11
+      }
+    },
+    "singlish/sg_paragraph_to_english": {
+      "system": {
+        "0": 3,
+        "1": 7,
+        "2": 7,
+        "3": 5,
+        "4": 6
+      },
+      "user": {
+        "0": 16,
+        "1": 3,
+        "2": 3,
+        "3": 4,
+        "4": 2
+      }
+    },
+    "singlish/side_by_side": {
+      "system": {
+        "0": 5,
+        "1": 7,
+        "2": 10,
+        "3": 14,
+        "4": 5
+      },
+      "user": {
+        "0": 13,
+        "1": 9,
+        "2": 5,
+        "3": 5,
+        "4": 9
+      }
+    },
+    "singlish/singlish_reply": {
+      "system": {
+        "0": 19,
+        "1": 22,
+        "2": 25,
+        "3": 24,
+        "4": 26
+      },
+      "user": {
+        "0": 19,
+        "1": 20,
+        "2": 28,
+        "3": 19,
+        "4": 30
+      }
+    }
+  },
+  "pools": {
+    "formal_en/formal/formal_to_formal": {
+      "planned": 125,
+      "status": {
+        "ok": 125
+      },
+      "reasons": {},
+      "feature_realised": {
+        "None": 125
+      },
+      "author_attempts": {
+        "1": 125
+      },
+      "short_reasoning": 96
+    },
+    "formal_en/formal/professional_reply": {
+      "planned": 42,
+      "status": {
+        "ok": 42
+      },
+      "reasons": {},
+      "feature_realised": {
+        "None": 42
+      },
+      "author_attempts": {
+        "1": 42
+      },
+      "short_reasoning": 17
+    },
+    "formal_en/formal/singlish_to_formal": {
+      "planned": 83,
+      "status": {
+        "ok": 83
+      },
+      "reasons": {},
+      "feature_realised": {
+        "None": 83
+      },
+      "author_attempts": {
+        "1": 83
+      },
+      "short_reasoning": 50
+    },
+    "neighbour/chat/chat": {
+      "planned": 46,
+      "status": {
+        "ok": 46
+      },
+      "reasons": {},
+      "feature_realised": {
+        "None": 46
+      },
+      "author_attempts": {
+        "1": 46
+      },
+      "short_reasoning": 32
+    },
+    "neighbour/comprehension/comprehension": {
+      "planned": 45,
+      "status": {
+        "ok": 45
+      },
+      "reasons": {},
+      "feature_realised": {
+        "None": 45
+      },
+      "author_attempts": {
+        "1": 45
+      },
+      "short_reasoning": 28
+    },
+    "neighbour/translate/en_to_target": {
+      "planned": 106,
+      "status": {
+        "ok": 106
+      },
+      "reasons": {},
+      "feature_realised": {
+        "None": 106
+      },
+      "author_attempts": {
+        "1": 106
+      },
+      "short_reasoning": 82
+    },
+    "neighbour/translate/target_to_en": {
+      "planned": 103,
+      "status": {
+        "ok": 103
+      },
+      "reasons": {},
+      "feature_realised": {
+        "None": 103
+      },
+      "author_attempts": {
+        "1": 103
+      },
+      "short_reasoning": 63
+    },
+    "singlish/comprehension/chat_qa": {
+      "planned": 46,
+      "status": {
+        "ok": 45,
+        "rejected": 1
+      },
+      "reasons": {
+        "Author gate": 1
+      },
+      "feature_realised": {
+        "pass": 39,
+        "unverified": 6
+      },
+      "author_attempts": {
+        "1": 44,
+        "2": 1
+      },
+      "short_reasoning": 31
+    },
+    "singlish/comprehension/expression_in_context": {
+      "planned": 69,
+      "status": {
+        "ok": 69
+      },
+      "reasons": {},
+      "feature_realised": {
+        "pass": 69
+      },
+      "author_attempts": {
+        "1": 69
+      },
+      "short_reasoning": 49
+    },
+    "singlish/comprehension/implied_meaning": {
+      "planned": 56,
+      "status": {
+        "rejected": 2,
+        "ok": 54
+      },
+      "reasons": {
+        "Author gate": 2
+      },
+      "feature_realised": {
+        "unverified": 54
+      },
+      "author_attempts": {
+        "1": 53,
+        "3": 1
+      },
+      "short_reasoning": 29
+    },
+    "singlish/comprehension/paraphrase": {
+      "planned": 93,
+      "status": {
+        "ok": 93
+      },
+      "reasons": {},
+      "feature_realised": {
+        "unverified": 23,
+        "pass": 70
+      },
+      "author_attempts": {
+        "1": 88,
+        "2": 4,
+        "3": 1
+      },
+      "short_reasoning": 62
+    },
+    "singlish/comprehension/particle_function": {
+      "planned": 69,
+      "status": {
+        "ok": 69
+      },
+      "reasons": {},
+      "feature_realised": {
+        "pass": 69
+      },
+      "author_attempts": {
+        "1": 69
+      },
+      "short_reasoning": 36
+    },
+    "singlish/conversation/english_reply": {
+      "planned": 139,
+      "status": {
+        "ok": 138,
+        "rejected": 1
+      },
+      "reasons": {
+        "Author gate": 1
+      },
+      "feature_realised": {
+        "pass": 107,
+        "unverified": 31
+      },
+      "author_attempts": {
+        "1": 136,
+        "2": 1,
+        "3": 1
+      },
+      "short_reasoning": 96
+    },
+    "singlish/conversation/professional_reply": {
+      "planned": 78,
+      "status": {
+        "ok": 78
+      },
+      "reasons": {},
+      "feature_realised": {
+        "pass": 62,
+        "unverified": 16
+      },
+      "author_attempts": {
+        "1": 77,
+        "2": 1
+      },
+      "short_reasoning": 45
+    },
+    "singlish/conversation/singlish_reply": {
+      "planned": 116,
+      "status": {
+        "ok": 111,
+        "rejected": 5
+      },
+      "reasons": {
+        "Reply uses a particle but the feature requires particle-free Singlish.": 2,
+        "Reply does not use the requested feature \"got or not\".": 2,
+        "Reply does not use the requested feature \"follow\".": 1
+      },
+      "feature_realised": {
+        "pass": 88,
+        "unverified": 23
+      },
+      "author_attempts": {
+        "1": 111
+      },
+      "short_reasoning": 24
+    },
+    "singlish/dual_register/formal_to_singlish": {
+      "planned": 42,
+      "status": {
+        "ok": 39,
+        "rejected": 3
+      },
+      "reasons": {
+        "Reply does not use the requested feature \"can\".": 2,
+        "Reply does not use the requested feature \"got or not\".": 1
+      },
+      "feature_realised": {
+        "pass": 24,
+        "unverified": 15
+      },
+      "author_attempts": {
+        "1": 39
+      },
+      "short_reasoning": 8
+    },
+    "singlish/dual_register/side_by_side": {
+      "planned": 41,
+      "status": {
+        "ok": 41
+      },
+      "reasons": {},
+      "feature_realised": {
+        "pass": 33,
+        "unverified": 8
+      },
+      "author_attempts": {},
+      "short_reasoning": 8
+    },
+    "singlish/en2sg/rewrite": {
+      "planned": 417,
+      "status": {
+        "ok": 397,
+        "rejected": 20
+      },
+      "reasons": {
+        "Manual review: tag 'is it?' turns a promise into doubt.": 1,
+        "Reply does not use the requested feature \"cannot make it\".": 3,
+        "Reply uses a particle but the feature requires particle-free Singlish.": 1,
+        "Reply does not use the requested feature \"damn\".": 1,
+        "Reply does not use the requested feature \"cannot be\".": 1,
+        "Manual review: 'is it?' misused; changes a plan into doubt.": 1,
+        "Reply does not use the requested feature \"can or not\".": 3,
+        "Reply does not use the requested feature \"very\".": 1,
+        "Manual review: 'can or not?' asks permission for a refusal.": 1,
+        "Reply does not use the requested feature \"got or not\".": 5,
+        "Manual review: 'can update me can or not' doubles 'can' (ungrammatical).": 1,
+        "Manual review: 'is it?' misused; changes an offer into doubt.": 1
+      },
+      "feature_realised": {
+        "pass": 311,
+        "unverified": 86
+      },
+      "author_attempts": {
+        "1": 396,
+        "3": 1
+      },
+      "short_reasoning": 80
+    },
+    "singlish/paragraph/en_paragraph_to_singlish": {
+      "planned": 70,
+      "status": {
+        "ok": 67,
+        "rejected": 3
+      },
+      "reasons": {
+        "Manual review: 'can or not?' bolted onto reported speech.": 1,
+        "Reply does not use the requested feature \"got or not\".": 1,
+        "Reply does not use the requested feature \"can or not\".": 1
+      },
+      "feature_realised": {
+        "pass": 56,
+        "unverified": 11
+      },
+      "author_attempts": {
+        "1": 67
+      },
+      "short_reasoning": 11
+    },
+    "singlish/paragraph/scene_to_singlish": {
+      "planned": 69,
+      "status": {
+        "ok": 65,
+        "rejected": 4
+      },
+      "reasons": {
+        "Reply does not use the requested feature \"quiet quiet\".": 1,
+        "Reply does not use the requested feature \"cannot make it\".": 2,
+        "Reply does not use the requested feature \"got\".": 1
+      },
+      "feature_realised": {
+        "pass": 47,
+        "unverified": 18
+      },
+      "author_attempts": {
+        "1": 65
+      },
+      "short_reasoning": 10
+    },
+    "singlish/paragraph/sg_paragraph_to_english": {
+      "planned": 28,
+      "status": {
+        "ok": 28
+      },
+      "reasons": {},
+      "feature_realised": {
+        "pass": 25,
+        "unverified": 3
+      },
+      "author_attempts": {
+        "1": 28
+      },
+      "short_reasoning": 7
+    },
+    "singlish/sg2en/literal": {
+      "planned": 209,
+      "status": {
+        "ok": 206,
+        "rejected": 3
+      },
+      "reasons": {
+        "Author gate": 3
+      },
+      "feature_realised": {
+        "pass": 159,
+        "unverified": 47
+      },
+      "author_attempts": {
+        "1": 202,
+        "2": 4
+      },
+      "short_reasoning": 56
+    },
+    "singlish/sg2en/meaning_and_tone": {
+      "planned": 125,
+      "status": {
+        "ok": 125
+      },
+      "reasons": {},
+      "feature_realised": {
+        "pass": 98,
+        "unverified": 27
+      },
+      "author_attempts": {
+        "1": 122,
+        "2": 2,
+        "3": 1
+      },
+      "short_reasoning": 80
+    }
+  },
+  "actual_feature_coverage": "pending post-filter verification",
+  "authentic_grounded_jobs": 0,
+  "generator_reasoning_effort": "medium",
+  "models": {
+    "distill": {
+      "model": "kimi-k3",
+      "reasoning_effort": "medium"
+    },
+    "author": {
+      "model": "bedrock.gpt-6.1-terra",
+      "reasoning_effort": "low"
+    }
+  }
+}

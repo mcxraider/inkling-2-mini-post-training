@@ -1,0 +1,48 @@
+{
+  "count": 50,
+  "dataset": "gmmlu_zh",
+  "dataset_id": "CohereLabs/Global-MMLU",
+  "files": {
+    "prompts": {
+      "path": "prompts.jsonl",
+      "sha256": "cb59892b2f998e4b28b009402de6493fccaf63e054c87bd1e3d529719abba002"
+    },
+    "samples": {
+      "path": "samples.jsonl",
+      "sha256": "d9f0d14ed78c22aef568dd5e675adb9ab8e4cd1051e64cc8a60b0b222b585a11"
+    }
+  },
+  "folder": "mandarin",
+  "language": "mandarin",
+  "prompt_template": "prompts/eval/global_mmlu_zh.jinja",
+  "prompt_template_sha256": "902e5a5a3dfead1536dab432ef07f31d3c253847b6b7919483a2d4d418c37976",
+  "release": "v2",
+  "revision": "0e619dbeb34206cd48705a1a0ea7fb21cae09993",
+  "sampling": {
+    "common_ids": 13522,
+    "dropped_empty": 2,
+    "dropped_misaligned": 176,
+    "pool": 13344,
+    "pool_by_stratum": {
+      "Business": 691,
+      "Humanities": 4361,
+      "Medical": 1444,
+      "Other": 851,
+      "STEM": 3035,
+      "Social Sciences": 2962
+    },
+    "selected_by_stratum": {
+      "Business": 3,
+      "Humanities": 16,
+      "Medical": 6,
+      "Other": 3,
+      "STEM": 11,
+      "Social Sciences": 11
+    },
+    "stratify_by": "subject_category"
+  },
+  "seed": 42,
+  "source_language": "zh",
+  "source_sha256": "e1ba0c287b650043b8686fa5c506d1f2718b098a7f88f724ade55a76f0062ae7",
+  "split": "test"
+}

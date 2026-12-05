@@ -1,0 +1,96 @@
+{
+  "config_hashes": {
+    "seat/en2sg/inkling_2_mini": "745145bd009793a4",
+    "seat/en2sg/kimi_k3": "50886d7eb37aa1e3"
+  },
+  "config_path": "configs/eval/multilingual_bench_sft_holdout_v1.yaml",
+  "created_at": "2026-12-05T07:47:19+00:00",
+  "data": {
+    "external_eval": {
+      "config": "configs/eval/sft_holdout_v1.yaml",
+      "counts": {
+        "seat_en2sg": 131
+      },
+      "eval_split": "test",
+      "files": {
+        "exclusions": {
+          "path": "singlish/exclusions.jsonl",
+          "sha256": "0028b9fe37977b02a6e85fa686174ad3b82000d0e733ec784cd75d175103e45e"
+        },
+        "provenance": {
+          "path": "singlish/provenance.jsonl",
+          "sha256": "d9517d36d992f832f92995c20a4eecd8268ea0d13138e1d05a31fafae240ee04"
+        },
+        "seat_en2sg:prompts": {
+          "path": "singlish/prompts.jsonl",
+          "sha256": "7ea90ee4b722c44e75348674323170d3e9e8e6af212c480a4dac6a42ee01a73c"
+        },
+        "seat_en2sg:samples": {
+          "path": "singlish/samples.jsonl",
+          "sha256": "7f41a75552ffc8338727ee365c53ec74888dec062cf669a4652b55475067c564"
+        }
+      },
+      "kind": "sft_holdout",
+      "label": "SFT translation holdout",
+      "manifest_sha256": "11b1900877c4c5fc92ef70eaf807865328fc26af72824ab2f7a941ec1a283b3a",
+      "path": "data/benchmarks/sft_holdout_v1/test",
+      "reasoning_effort": {
+        "seat": "none"
+      },
+      "release": "sft_holdout_v1"
+    }
+  },
+  "fingerprint": "9b2ff2278977534f",
+  "invocations": [
+    {
+      "argv": [
+        "infer",
+        "--config",
+        "configs/eval/multilingual_bench_sft_holdout_v1.yaml",
+        "--run-id",
+        "bench-sft-holdout-v1",
+        "--tasks",
+        "seat",
+        "--variants",
+        "en2sg"
+      ],
+      "budget_exhausted": [],
+      "command": "infer",
+      "finished_at": "2026-12-05T07:49:34+00:00",
+      "pending_calls": 262,
+      "selected_calls": 262,
+      "spent_usd": {
+        "inkling_2_mini": 0.010586,
+        "kimi_k3": 0.129762
+      },
+      "started_at": "2026-12-05T07:47:19+00:00",
+      "status_counts": {
+        "inkling_2_mini/ok": 128,
+        "inkling_2_mini/truncated": 3,
+        "kimi_k3/ok": 131
+      },
+      "versions": {
+        "huggingface-hub": "1.33.0",
+        "openai": "2.54.0",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "python": "3.12.13",
+        "sacrebleu": "2.6.0",
+        "seaborn": "0.13.2"
+      }
+    }
+  ],
+  "models": [
+    "inkling_2_mini",
+    "kimi_k3"
+  ],
+  "reasoning_effort": {
+    "seat/en2sg/inkling_2_mini": "none",
+    "seat/en2sg/kimi_k3": "none"
+  },
+  "run_id": "bench-sft-holdout-v1",
+  "seed": 42,
+  "tasks": [
+    "seat"
+  ]
+}

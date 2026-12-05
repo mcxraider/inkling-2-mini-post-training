@@ -1,0 +1,64 @@
+experiment: multilingual_bench
+seed: 42
+output_root: outputs/multilingual_bench
+eval_set:
+  config: configs/eval/external_eval_v2.yaml
+  data_root: data
+  split: test
+generation:
+  temperature: 0
+  max_tokens: 8192
+concurrency: 10
+timeout_s: 180
+progress_every: 50
+retry:
+  max_attempts: 6
+  base_delay_s: 2
+  max_delay_s: 60
+budget:
+  total_usd: 25
+  per_model_usd:
+    inkling_2_mini: 5
+    kimi_k3: 20
+models:
+  inkling_2_mini:
+    model_id: thinkingmachines/Inkling-2-Mini:deepinfra
+    base_url: https://router.huggingface.co/v1
+    api_key_env: HF_TOKEN
+    input_cost: 0.075
+    output_cost: 0.3
+    extra_body: {}
+  kimi_k3:
+    backend: kimi_gateway
+    requests_per_minute: 60
+    input_cost: 3.0
+    output_cost: 15.0
+pilot:
+  limit_per_variant: 20
+judge:
+  model_env: OPENAI_JUDGE_MODEL
+  api_key_env: OPENAI_API_KEY
+  base_url_env: OPENAI_JUDGE_BASE_URL
+  execution: batch
+  reasoning_effort: low
+  prompt_cache_key: singlish-judge-v6-batch-low-8192
+  max_output_tokens: 8192
+  concurrency: 8
+  budget_usd: 80
+  pricing_date: '2026-12-04'
+  input_cost: 2.0
+  cached_input_cost: 0.1
+  cache_write_cost: 2.5
+  output_cost: 10.0
+  variants:
+  - en2sg
+  context: Informal everyday conversation between Singaporean friends.
+  dimensions:
+  - meaning_fidelity
+  - naturalness
+  - register
+  - fluency
+  - offensive_caricature
+  prompts:
+    system: prompts/eval/singlish_judge_system.md
+    user: prompts/eval/singlish_judge_user.jinja

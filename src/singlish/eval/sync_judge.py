@@ -247,6 +247,10 @@ def run_sync_judge(args, cfg, settings, *, client=None, sleep=asyncio.sleep):
     if not math.isfinite(cap) or cap < 0:
         raise ValueError("Judge budget must be finite and nonnegative.")
     ctx, _ = mb.load_run(cfg, args.run_id)
+    from singlish.eval.bench_combine import validate_baseline
+
+    if cfg.get("baseline"):
+        validate_baseline(ctx, settings)
     directory = mb.judge_dir(ctx.run_dir, judge_id)
     manifest_path = directory / "manifest.json"
 

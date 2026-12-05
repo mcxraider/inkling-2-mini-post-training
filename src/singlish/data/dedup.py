@@ -1,14 +1,15 @@
-"""Retrieve possible duplicates, adjudicate meaning, and preserve contrast groups."""
+"""Deterministic exact and MinHash/LSH fuzzy deduplication."""
 
 from collections import Counter, defaultdict
 from copy import deepcopy
 from hashlib import sha256
 import json
-import re
 from unicodedata import normalize
 
+import regex
+
 from singlish.data.answer_format import strip_output_block
-from singlish.data.decontaminate import cosine, encode_texts, normalize_prompt
+from singlish.data.decontaminate import normalize_prompt
 
 
 def canonical_content(record):
@@ -31,7 +32,6 @@ def canonical_content(record):
         messages.append(item)
     def cleaned(value):
         if isinstance(value, str):
-            # Case and internal whitespace can change code, entities and tool arguments.
             return normalize("NFKC", value).strip()
         if isinstance(value, list):
             return [cleaned(item) for item in value]
@@ -45,101 +45,179 @@ def content_hash(record):
     return sha256(canonical_content(record).encode()).hexdigest()
 
 
-def semantic_text(record):
-    # OUTPUT_BLOCK is identical in every saved user turn; it would make records look alike.
-    return "\n".join(
-        f"{item.get('role')}: {strip_output_block(item.get('content') or '') if item.get('role') == 'user' else item.get('content') or ''}"
-        for item in record.get("messages", [])
-    )
+def lexical_text(record):
+    parts = []
+    for message in record.get("messages", []):
+        if message.get("role") not in {"user", "assistant"}:
+            continue
+        text = message.get("content") or ""
+        if message.get("role") == "user":
+            text = strip_output_block(text)
+        if text.strip():
+            parts.append(f"{message.get('role')}: {text}")
+    return "\n".join(parts)
 
 
-def shingles(record):
-    words = re.findall(r"\w+", normalize_prompt(semantic_text(record)))
-    return {" ".join(words[index:index + 3]) for index in range(max(1, len(words) - 2))}
+DEFAULTS = {"fuzzy_threshold": .91, "n_grams": 5, "num_buckets": 14, "hashes_per_bucket": 8, "seed": 42}
+ALGORITHM = "datatrove-verified-conversation-v1"
+DATATROVE_VERSION = "0.10.1"
 
 
-def minhash_signature(values, permutations=64):
-    encoded = [value.encode() for value in values] or [b""]
-    return tuple(min(int.from_bytes(sha256(index.to_bytes(2, "big") + value).digest()[:8], "big") for value in encoded) for index in range(permutations))
+def shingles(record, n_grams=5):
+    words = regex.findall(r"[\p{L}\p{N}\p{M}_]+", normalize_prompt(lexical_text(record)))
+    return {" ".join(words[index:index + n_grams]) for index in range(len(words) - n_grams + 1)}
 
 
-def candidate_pairs(records, encoder=None, jaccard_threshold=.8, cosine_threshold=.92):
-    """LSH retrieval plus bounded block cosine search; no NxN allocation."""
-    values, buckets, candidates = [], defaultdict(list), set()
-    for index, record in enumerate(records):
-        grams = shingles(record)
-        values.append(grams)
-        signature = minhash_signature(grams)
-        for band in range(16):
-            key = (band, signature[band * 4:(band + 1) * 4])
-            for other in buckets[key]:
-                candidates.add((other, index))
-            buckets[key].append(index)
-    result = {}
+def minhash_signature(values):
+    from singlish.data.datatrove_dedup import signature
+    return signature(values, {key: value for key, value in DEFAULTS.items() if key != "fuzzy_threshold"})
+
+
+def validate_dedup_spec(spec=None):
+    spec = {} if spec is None else spec
+    if not isinstance(spec, dict) or set(spec) - DEFAULTS.keys():
+        raise ValueError("Deduplication accepts only " + ", ".join(DEFAULTS) + ".")
+    spec = DEFAULTS | spec
+    threshold = spec["fuzzy_threshold"]
+    if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 < threshold <= 1:
+        raise ValueError("fuzzy_threshold must be a number in (0, 1].")
+    for key in ("n_grams", "num_buckets", "hashes_per_bucket", "seed"):
+        value = spec[key]
+        if type(value) is not int or value < (0 if key == "seed" else 1):
+            raise ValueError(f"{key} must be {'a nonnegative' if key == 'seed' else 'a positive'} integer.")
+    if spec["seed"] >= 2**32:
+        raise ValueError("seed must be less than 2**32.")
+    return spec
+
+
+def candidate_pairs(records, *, jaccard_threshold=.91, artifact_dir=None, **settings):
+    from singlish.data.datatrove_dedup import fuzzy_candidates
+    spec = validate_dedup_spec({"fuzzy_threshold": jaccard_threshold, **settings})
+    threshold = spec.pop("fuzzy_threshold")
+    values = [shingles(record, spec["n_grams"]) for record in records]
+    candidates = fuzzy_candidates(records, [normalize_prompt(lexical_text(record)) for record in records],
+                                  spec, artifact_dir)
+    result = []
     for a, b in candidates:
         union = values[a] | values[b]
-        score = len(values[a] & values[b]) / max(1, len(union))
-        if score > jaccard_threshold:
-            result[(a, b)] = {"jaccard": score}
-    if encoder and records:
-        import numpy as np
-        vectors = np.asarray(encode_texts(encoder, [semantic_text(record) for record in records]), dtype=np.float32)
-        for start in range(0, len(vectors), 128):
-            for previous in range(0, start + 1, 128):
-                block = vectors[start:start + 128] @ vectors[previous:previous + 128].T
-                for row, column in np.argwhere(block > cosine_threshold):
-                    a, b = previous + int(column), start + int(row)
-                    if a < b:
-                        result.setdefault((a, b), {})["cosine"] = float(block[row, column])
-    return [(a, b, scores) for (a, b), scores in sorted(result.items())]
+        score = len(values[a] & values[b]) / len(union) if union else 0
+        if union and score >= threshold:
+            result.append((a, b, {"jaccard": score}))
+    return result
 
 
-def deduplicate(records, judge=None, encoder=None):
-    """Return survivors, audit decisions, and related-ID groups for split isolation."""
+def ranked_records(records):
     records = list(records)
-    dropped, logs, links = set(), [], []
-    frequencies = Counter(tag for record in records for tag in record.get("phenomena", []))
-    def rank(index):
-        record = records[index]
+    ids = [record.get("id") for record in records]
+    if any(not isinstance(key, str) or not key.strip() for key in ids) or len(set(ids)) != len(ids):
+        raise ValueError("Deduplication requires distinct nonempty record IDs.")
+    frequencies = Counter(tag for record in records for tag in set(record.get("phenomena", [])))
+    def rank(record):
         score = record.get("judge_score", (record.get("judge") or {}).get("weighted_score", 0)) or 0
         coverage = sum(1 / frequencies[tag] for tag in set(record.get("phenomena", [])))
-        return (-score, -coverage, str(record.get("id")))
-    by_hash = {}
-    for index, record in enumerate(records):
-        key = content_hash(record)
-        if key in by_hash:
-            other = by_hash[key]
-            keep, remove = sorted((other, index), key=rank)
-            dropped.add(remove)
-            by_hash[key] = keep
-            links.append([records[other]["id"], record["id"]])
-            logs.append({"id": records[remove]["id"], "kept_id": records[keep]["id"], "reason": "exact_duplicate"})
+        return (-score, -coverage, record["id"])
+    return sorted(records, key=rank)
+
+
+def decision(left, right, stage, score, threshold, reason, *, remove=True, **extra):
+    return {"id": right["id"], "related_id": left["id"],
+            **({"kept_id": left["id"], "removed_id": right["id"]} if remove else {}),
+            "stage": stage, "method": "canonical_sha256" if stage == "exact" else "minhash_lsh_jaccard",
+            "score_name": "canonical_equality" if stage == "exact" else "jaccard",
+            "score": score, "scores": {"exact" if stage == "exact" else "jaccard": score},
+            "threshold": threshold, "action": "remove" if remove else "retain", "reason": reason,
+            "left_record": deepcopy(left), "right_record": deepcopy(right), **extra}
+
+
+def contrast_ids(record):
+    values = record.get("contrast_group_ids", [])
+    if not isinstance(values, list) or any(not isinstance(value, str) or not value for value in values):
+        raise ValueError("contrast_group_ids must be a list of nonempty strings.")
+    groups = set(values)
+    if record.get("contrast_group_id"):
+        groups.add(str(record["contrast_group_id"]))
+    return groups
+
+
+def inherit_contrasts(record, groups):
+    if groups - contrast_ids(record):
+        return dict(record, contrast_group_ids=sorted(groups | contrast_ids(record)))
+    return record
+
+
+def metadata_links(records):
+    seen, links = {}, []
+    for record in records:
+        values = [(field, str(record[field])) for field in (
+            "source_group_id", "semantic_group_id", "duplicate_group_id") if record.get(field)]
+        values.extend(("contrast_group_id", group) for group in sorted(contrast_ids(record)))
+        for key in values:
+            if key in seen:
+                links.append([seen[key], record["id"]])
+            else:
+                seen[key] = record["id"]
+    return links
+
+
+def exact_deduplicate(records, *, artifact_dir=None):
+    from singlish.data.datatrove_dedup import exact_survivors
+    records = ranked_records(records)
+    contents = [canonical_content(record) for record in records]
+    survivor_positions = exact_survivors(records, contents, artifact_dir)
+    representatives, logs, links = {}, [], metadata_links(records)
+    for position, (record, key) in enumerate(zip(records, contents)):
+        if position not in survivor_positions:
+            left = representatives[key]
+            logs.append(decision(left, record, "exact", 1.0, 1.0, "exact_duplicate", content_hash=sha256(key.encode()).hexdigest()))
+            links.append([left["id"], record["id"]])
+            representatives[key] = inherit_contrasts(left, contrast_ids(record))
         else:
-            by_hash[key] = index
-    for a, b, scores in candidate_pairs(records, encoder):
-        if a in dropped or b in dropped:
-            continue
-        left, right = records[a], records[b]
-        # Any related variants remain in a single train/validation group.
-        links.append([left["id"], right["id"]])
-        if left.get("contrast_group_id") and left.get("contrast_group_id") == right.get("contrast_group_id"):
-            logs.append({"id": right["id"], "related_id": left["id"], "reason": "protected_contrast", "scores": scores})
-            continue
-        try:
-            resolution = judge.duplicate(left, right) if judge else {"verdict": "uncertain", "reason": "No adjudicator configured."}
-        except (ValueError, TypeError, KeyError) as exc:
-            resolution = {"verdict": "uncertain", "reason": type(exc).__name__}
-        log = {"id": right["id"], "related_id": left["id"], "scores": scores, "resolution": resolution}
-        if resolution["verdict"] == "duplicate":
-            keep, remove = sorted((a, b), key=rank)
-            dropped.add(remove)
-            log.update(id=records[remove]["id"], kept_id=records[keep]["id"], reason="semantic_duplicate")
-        elif resolution["verdict"] == "uncertain":
-            # A suspicious unresolved pair is not automatically released.
-            keep, remove = sorted((a, b), key=rank)
-            dropped.add(remove)
-            log.update(id=records[remove]["id"], kept_id=records[keep]["id"], reason="duplicate_unresolved")
-        else:
-            log["reason"] = "meaningful_variation"
-        logs.append(log)
+            representatives[key] = record
+    return list(representatives.values()), logs, links
+
+
+def fuzzy_structure(record):
+    value = json.loads(canonical_content(record))
+    for message in value["messages"]:
+        message.pop("reasoning_content", None)
+        if message.get("role") in {"user", "assistant"}:
+            message.pop("content", None)
+    return value
+
+
+def fuzzy_deduplicate(records, *, fuzzy_threshold=.91, artifact_dir=None, **settings):
+    spec = validate_dedup_spec({"fuzzy_threshold": fuzzy_threshold, **settings})
+    spec.pop("fuzzy_threshold")
+    records = ranked_records(records)
+    pairs = defaultdict(list)
+    for a, b, scores in candidate_pairs(records, jaccard_threshold=fuzzy_threshold, artifact_dir=artifact_dir, **spec):
+        pairs[b].append((a, scores["jaccard"]))
+    dropped, logs, links = set(), [], metadata_links(records)
+    structures = [fuzzy_structure(record) for record in records]
+    for b, right in enumerate(records):
+        for a, score in pairs[b]:
+            if a in dropped:
+                continue
+            left = records[a]
+            if contrast_ids(left) & contrast_ids(right):
+                logs.append(decision(left, right, "fuzzy", score, fuzzy_threshold, "protected_contrast", remove=False))
+                links.append([left["id"], right["id"]])
+            elif structures[a] != structures[b]:
+                logs.append(decision(left, right, "fuzzy", score, fuzzy_threshold, "protected_system_or_tools", remove=False))
+            else:
+                dropped.add(b)
+                logs.append(decision(left, right, "fuzzy", score, fuzzy_threshold, "fuzzy_duplicate"))
+                links.append([left["id"], right["id"]])
+                records[a] = inherit_contrasts(left, contrast_ids(right))
+                break
     return [record for index, record in enumerate(records) if index not in dropped], logs, links
+
+
+def deduplicate(records, *, fuzzy_threshold=.91, artifact_dir=None, **settings):
+    from pathlib import Path
+    spec = validate_dedup_spec({"fuzzy_threshold": fuzzy_threshold, **settings})
+    directory = Path(artifact_dir) if artifact_dir is not None else None
+    kept, exact_logs, exact_links = exact_deduplicate(records, artifact_dir=directory / "exact" if directory else None)
+    kept, fuzzy_logs, fuzzy_links = fuzzy_deduplicate(kept, **spec,
+        artifact_dir=directory / "fuzzy" if directory else None)
+    return kept, exact_logs + fuzzy_logs, exact_links + fuzzy_links

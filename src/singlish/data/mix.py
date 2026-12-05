@@ -12,11 +12,15 @@ import os
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
+from time import time_ns
 
 import yaml
 
 from singlish.data.generate import atomic_write, digest, usage_cost_summary, write_json
 from singlish.data.grid import allocate, feature_inventory
+from singlish.data.embeddings import EmbeddingError, make_encoder, validate_embedding_spec
+from singlish.data.similarity import SimilarityDiagnostics
+from singlish.data.dedup import ALGORITHM, DATATROVE_VERSION, deduplicate, exact_deduplicate, metadata_links, validate_dedup_spec
 from singlish.data.shards import candidate_files, has_candidates
 from singlish.data.tokenization import NativeTokenizer, token_summary
 from singlish.utils.io import read_jsonl
@@ -144,9 +148,10 @@ def usage_report(paths, judge):
             "cost_scope": "Source-run usage includes all generated candidates; judge usage includes this audit cache. Unknown billed failures are not an invoice total."}
 
 
-def group_records(records, semantic_groups=()):
-    """Transitive source, contrast, and semantic groups must share a split."""
-    links = [group.get("ids", []) if isinstance(group, dict) else group for group in semantic_groups]
+def group_records(records, duplicate_groups=()):
+    """Transitive source, contrast, and duplicate groups must share a split."""
+    links = [group.get("ids", []) if isinstance(group, dict) else group for group in duplicate_groups]
+    links.extend(metadata_links(records))
     parent = {key: key for group in links for key in group}
     parent.update({r["id"]: r["id"] for r in records})
 
@@ -160,15 +165,6 @@ def group_records(records, semantic_groups=()):
         a, b = find(a), find(b)
         parent[max(a, b)] = min(a, b)
 
-    seen = {}
-    for record in records:
-        for field in ("source_group_id", "contrast_group_id", "semantic_group_id"):
-            if record.get(field):
-                key = (field, str(record[field]))
-                if key in seen:
-                    union(record["id"], seen[key])
-                else:
-                    seen[key] = record["id"]
     for ids in links:
         for key in ids[1:]:
             union(ids[0], key)
@@ -206,7 +202,7 @@ def coverage_report(records, inventory, singlish_target):
     }
 
 
-def select_grouped(records, quotas, validation_fraction=.05, seed=42, inventory=(), semantic_groups=(), time_limit=60,
+def select_grouped(records, quotas, validation_fraction=.05, seed=42, inventory=(), duplicate_groups=(), time_limit=60,
                    domain_weights=None):
     """Solve exact strata counts and group-safe splits; provisional feature minima are soft."""
     import numpy as np
@@ -229,7 +225,7 @@ def select_grouped(records, quotas, validation_fraction=.05, seed=42, inventory=
     if deficits:
         return [], {"reason": "retained_quota_shortfall", "deficits": deficits}
     val_counts = allocate(round(sum(quotas.values()) * validation_fraction), quotas)
-    groups = group_records(records, semantic_groups)
+    groups = group_records(records, duplicate_groups)
     n = len(records)
     width = 2 * n + 2 * len(groups)
     objective = [-.01 * float(r.get("judge_score", 4)) + i / max(1, n) * 1e-6
@@ -343,13 +339,13 @@ def release_lock(path):
 
 def build_dataset(config, *, root=PROJECT_ROOT, profile="main", run_id, judge, screen, tokenizer,
                   encoder=None, refill=None, language_detector=None):
-    from singlish.data.dedup import deduplicate
     from singlish.data.filters import evaluate_record
 
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}", run_id):
         raise ValueError("Provide a safe nonempty dataset --run-id.")
     if screen is None or tokenizer is None or judge is None:
         raise ValueError("Release requires benchmark screening, native tokenizer validation, and a judge.")
+    dedup_spec = validate_dedup_spec(config.get("deduplication"))
     quotas = profile_quotas(config, profile)
     paths = candidate_paths(config, root)
     if not paths:
@@ -359,7 +355,9 @@ def build_dataset(config, *, root=PROJECT_ROOT, profile="main", run_id, judge, s
     identity = {"config": public_config(config), "profile": profile,
                 "inputs": {str(p): sha256(p.read_bytes()).hexdigest() for p in paths},
                 "taxonomy": digest(coverage), "judge": getattr(judge, "identity", {}),
-                "tokenizer": getattr(tokenizer, "identity", {}), "benchmarks": getattr(screen, "identity", {})}
+                "tokenizer": getattr(tokenizer, "identity", {}), "benchmarks": getattr(screen, "identity", {}),
+                "embedding": getattr(encoder, "identity", {}),
+                "deduplication": {"algorithm": ALGORITHM, "datatrove": DATATROVE_VERSION, **dedup_spec}}
     identity["implementation"] = digest({str(p.relative_to(Path(__file__).parents[1])): sha256(p.read_bytes()).hexdigest()
                                          for directory in (Path(__file__).parent, Path(__file__).parents[1] / "eval")
                                          for p in sorted(directory.glob("*.py"))})
@@ -388,6 +386,14 @@ def build_dataset(config, *, root=PROJECT_ROOT, profile="main", run_id, judge, s
                     raise ValueError("Existing released dataset checksum mismatch.")
             if set(manifest.get("files", {})) != {"train.jsonl", "val.jsonl"} or manifest.get("status") != "complete":
                 raise ValueError("Existing release manifest is incomplete.")
+            artifact_index = audit_dir / "deduplication-artifacts.json"
+            if manifest.get("deduplication_artifacts_sha256"):
+                if sha256(artifact_index.read_bytes()).hexdigest() != manifest["deduplication_artifacts_sha256"]:
+                    raise ValueError("Deduplication artifact inventory checksum mismatch.")
+                inventory = json.loads(artifact_index.read_text())
+                for name, checksum in inventory["files"].items():
+                    if sha256((audit_dir / "intermediate" / name).read_bytes()).hexdigest() != checksum:
+                        raise ValueError("Deduplication artifact checksum mismatch.")
             return manifest
         records = load_candidates(paths)
         initial_count = len(records)
@@ -406,24 +412,14 @@ def build_dataset(config, *, root=PROJECT_ROOT, profile="main", run_id, judge, s
                 valid.append(record)
         attempted_initial = attempted_source_ids(paths) | {str(r["source_id"]) for r in records if r.get("source_id")}
         records = valid
-        # Remove identical records before model calls, retaining their grouping relationships.
-        from singlish.data.dedup import content_hash
-        exact, exact_drops, exact_links = {}, [], []
-        for record in records:
-            key = content_hash(record)
-            if key in exact:
-                exact_drops.append({"id": record["id"], "kept_id": exact[key]["id"], "reason": "exact_duplicate"})
-                exact_links.append([record["id"], exact[key]["id"]])
-            else:
-                exact[key] = record
-        components = group_records(records, exact_links)
+        records, exact_drops, exact_links = exact_deduplicate(records, artifact_dir=audit_dir / "intermediate" / "early-exact")
+        components = group_records(valid, exact_links)
         for component, members in components.items():
             hints = {r.get("split_group_hint") for r in members} - {None}
             for record in members:
-                record["semantic_group_id"] = component
+                record["duplicate_group_id"] = component
                 if hints:
                     record["split_group_hint"] = next(iter(hints)) if len(hints) == 1 else "conflict"
-        records = list(exact.values())
         policy = config.get("refill", {})
         rounds, fraction = policy.get("max_rounds", 2), policy.get("candidate_fraction", .25)
         if type(rounds) is not int or not 0 <= rounds <= 2 or not 0 <= fraction <= .25:
@@ -438,6 +434,7 @@ def build_dataset(config, *, root=PROJECT_ROOT, profile="main", run_id, judge, s
         if not 0 <= stability_fraction <= 1 or type(stability_max) is not int or not 0 <= stability_max <= 20:
             raise ValueError("Judge stability sample must be a fraction0–1 and at most20 records.")
         selected, selection, report_coverage = [], {}, {}
+        similarity = getattr(screen, "diagnostics", None)
         for round_index in range(rounds + 1):
             for record in records:
                 if record["id"] in processed:
@@ -481,7 +478,26 @@ def build_dataset(config, *, root=PROJECT_ROOT, profile="main", run_id, judge, s
             for key, repeat in stability.items():
                 if not repeat["agreement"]:
                     approved.pop(key, None)
-            kept, drops, groups = deduplicate(list(approved.values()), judge=judge, encoder=encoder)
+            kept, drops, groups = deduplicate(list(approved.values()), **dedup_spec,
+                artifact_dir=audit_dir / "intermediate" / f"round-{round_index}")
+            groups = exact_links + groups
+            grouping_records = {record["id"]: record for record in valid}
+            grouping_records.update(approved)
+            inherited_hints = {}
+            for members in group_records(list(grouping_records.values()), groups).values():
+                hints = {record.get("split_group_hint") for record in members} - {None}
+                ids = sorted(record["id"] for record in members)
+                groups.append(ids)
+                if hints:
+                    hint = next(iter(hints)) if len(hints) == 1 else "conflict"
+                    inherited_hints.update({key: hint for key in ids})
+            kept = [dict(record, split_group_hint=inherited_hints[record["id"]])
+                    if record["id"] in inherited_hints else record for record in kept]
+            for item in drops:
+                item.update(run_id=run_id, round=round_index)
+            round_drops = [dict(item, run_id=run_id, round=round_index) for item in exact_drops] + drops
+            _jsonl(audit_dir / f"deduplication-round-{round_index}.jsonl", round_drops)
+            _jsonl(audit_dir / "deduplication-groups.jsonl", ({"ids": link} for link in groups))
             selected, selection = select_grouped(kept, quotas, config.get("validation_fraction", .05),
                                                 config.get("seed", 42), inventory, groups,
                                                 config.get("selection_time_limit", 60), coverage.get("domains"))
@@ -490,8 +506,13 @@ def build_dataset(config, *, root=PROJECT_ROOT, profile="main", run_id, judge, s
             gaps = {k: v["deficit"] for k, v in report_coverage["features"].items() if v["deficit"]}
             _jsonl(audit_dir / "decisions.jsonl", audit)
             _jsonl(audit_dir / "accepted.jsonl", kept)
-            _jsonl(audit_dir / "deduplication.jsonl", exact_drops + drops)
+            _jsonl(audit_dir / "deduplication.jsonl", round_drops)
+            from singlish.data.datatrove_dedup import checksums
+            write_json(audit_dir / "deduplication-artifacts.json", {**identity["deduplication"],
+                "files": checksums(audit_dir / "intermediate")})
             write_json(audit_dir / "coverage.json", report_coverage)
+            if similarity is not None:
+                write_json(audit_dir / "similarity.json", {"embedding": getattr(encoder, "identity", {}), **similarity.report()})
             _jsonl(audit_dir / "judge_stability.jsonl", stability.values())
             if round_index == rounds or refill_used >= budget or (selected and not gaps) or refill is None:
                 break
@@ -525,8 +546,14 @@ def build_dataset(config, *, root=PROJECT_ROOT, profile="main", run_id, judge, s
                   "refill_candidates": refill_used, "refill_limit": budget,
                   "verdicts": dict(Counter(a["verdict"] for a in audit)),
                   "judge_stability": {"sampled": len(stability), "agreements": sum(s["agreement"] for s in stability.values())},
-                  "tokens": token_summary(selected), "identity_sha256": digest(identity)}
+                  "tokens": token_summary(selected), "identity_sha256": digest(identity),
+                  "deduplication_artifacts_sha256": sha256((audit_dir / "deduplication-artifacts.json").read_bytes()).hexdigest()}
         report["usage"] = usage_report(paths + refill_paths, judge)
+        if hasattr(encoder, "report"):
+            embedding_report = encoder.report()
+            write_json(audit_dir / "embeddings.json", embedding_report)
+            report["embedding"] = {key: value for key, value in embedding_report.items() if key not in {"requests", "vectors"}}
+            report["embedding"]["vectors_sha256"] = digest(embedding_report["vectors"])
         write_json(audit_dir / "report.json", report)
         if not selected:
             return report
@@ -571,36 +598,49 @@ def main(argv=None):
     try:
         config = load_experiment(args.config)
         quotas = profile_quotas(config, args.profile)
+        validate_dedup_spec(config.get("deduplication"))
+        embedding_spec = validate_embedding_spec(config["embedding"])
         paths = candidate_paths(config, PROJECT_ROOT)
         if args.check:
             feature_inventory(yaml.safe_load(_resolve(PROJECT_ROOT, config["coverage"]).read_text()))
             print(f"Build SFT mix — validated {config['experiment']}, {sum(quotas.values())} retained targets; {len(paths)} input files.")
             return 0
-        from singlish.data.decontaminate import BenchmarkScreen, E5Encoder, load_benchmarks
+        from singlish.data.decontaminate import BenchmarkScreen, load_benchmarks
         from singlish.eval.judge import SFTJudge
         from singlish.data.filters import language_confidence
         from singlish.data.refill import RefillGenerator
 
-        if not args.run_id:
-            raise ValueError("Provide --run-id for an audited dataset build.")
+        if not args.run_id or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}", args.run_id):
+            raise ValueError("Provide a safe --run-id for an audited dataset build.")
         references, checksums = load_benchmarks(_resolve(PROJECT_ROOT, config["benchmark_dir"]), config["benchmark_splits"])
-        encoder = E5Encoder(config["embedding"])
-        screen = BenchmarkScreen(references, encoder=encoder, threshold=.9)
-        screen.identity = {"checksums": checksums, "embedding": config["embedding"]}
-        tokenizer_spec = dict(config["tokenizer"])
-        tokenizer_spec["model"] = tokenizer_spec.get("model") or os.environ.get("INKLING_BASE_MODEL")
-        tokenizer_spec["revision"] = tokenizer_spec.get("revision") or os.environ.get("INKLING_BASE_REVISION")
-        tokenizer = NativeTokenizer(tokenizer_spec)
-        judge = SFTJudge(config["judge"], cache_dir=_resolve(PROJECT_ROOT, config["filtered_root"]) / args.run_id / "judge")
+        encoder = make_encoder(embedding_spec, PROJECT_ROOT)
+        judge = None
         try:
+            diagnostics = SimilarityDiagnostics(embedding_spec["contamination_threshold"])
+            screen = BenchmarkScreen(references, encoder=encoder, threshold=embedding_spec["contamination_threshold"], diagnostics=diagnostics)
+            screen.identity = {"checksums": checksums, "embedding": getattr(encoder, "identity", embedding_spec)}
+            tokenizer_spec = dict(config["tokenizer"])
+            tokenizer_spec["model"] = tokenizer_spec.get("model") or os.environ.get("INKLING_BASE_MODEL")
+            tokenizer_spec["revision"] = tokenizer_spec.get("revision") or os.environ.get("INKLING_BASE_REVISION")
+            tokenizer = NativeTokenizer(tokenizer_spec)
+            judge = SFTJudge(config["judge"], cache_dir=_resolve(PROJECT_ROOT, config["filtered_root"]) / args.run_id / "judge")
             refill = RefillGenerator(config, root=PROJECT_ROOT, run_id=args.run_id) if config.get("refill", {}).get("enabled", True) else None
             report = build_dataset(config, profile=args.profile, run_id=args.run_id, judge=judge, screen=screen,
                                    tokenizer=tokenizer, encoder=encoder, refill=refill, language_detector=language_confidence)
         finally:
-            judge.close()
+            try:
+                if hasattr(encoder, "report"):
+                    audit_dir = _resolve(PROJECT_ROOT, config["filtered_root"]) / args.run_id
+                    if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}", args.run_id):
+                        write_json(audit_dir / f"embedding-invocation-{time_ns()}.json", encoder.report())
+            finally:
+                if judge is not None:
+                    judge.close()
+                if hasattr(encoder, "close"):
+                    encoder.close()
         print(json.dumps({k: report[k] for k in ("status", "retained", "selection", "refill_candidates")}, indent=2))
         return 0 if report["status"] == "complete" else 1
-    except (OSError, ValueError, KeyError, yaml.YAMLError) as exc:
+    except (OSError, ValueError, KeyError, EmbeddingError, yaml.YAMLError) as exc:
         parser.error(str(exc))
 
 

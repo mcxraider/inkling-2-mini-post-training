@@ -1,0 +1,69 @@
+{
+  "status": "complete",
+  "identity": {
+    "stage": "all",
+    "inputs": {
+      "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/data/processed/post-dedup/pre-dedup-candidates.jsonl": "64d79722dbc36e78769c2250f256a103ead2f7bda0eefa63b7778ff545193135"
+    },
+    "source": {},
+    "deduplication": {
+      "fuzzy_threshold": 0.75,
+      "n_grams": 5,
+      "num_buckets": 14,
+      "hashes_per_bucket": 8,
+      "seed": 42
+    },
+    "algorithm": "datatrove-verified-conversation-v1",
+    "datatrove": "0.10.1",
+    "implementation": {
+      "dedup.py": "a057fab76b1d47853bcc026129c49a2abeb816e039fc7f8107b22aab78bb2ba3",
+      "datatrove_dedup.py": "557921620ec22f78b4572ec50f5d14b406b86c4337e32afb32b7f553fb0a4288",
+      "dedup_cli.py": "69da6e9b7230808c663707d4d4ab90c1f9e5a109d24b7e0ce2fa189642a47943",
+      "answer_format.py": "b606631c2748fda06908c5c32bf16abb112ba7f19398f693bfe9b3886cb4ac89",
+      "decontaminate.py": "3027710e17193e30aeb7d18540aabdc81d8d609f2d593559f4fafb1c40ebdde3",
+      "schema.py": "7b81f290482d124cc726af27cc353f73bcef743bf63a7a05ba18348aa98c3d3e"
+    }
+  },
+  "input_records": 15181,
+  "merged_input": {
+    "path": "pre-dedup-candidates.jsonl",
+    "records": 15181,
+    "sha256": "64d79722dbc36e78769c2250f256a103ead2f7bda0eefa63b7778ff545193135"
+  },
+  "retained": 15181,
+  "removed": 0,
+  "decisions": 0,
+  "cumulative_decisions": 0,
+  "files": {
+    "decisions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "groups.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "post-dedup-candidates.jsonl": "8cf4de03eab80fabd5680f10bd2d9519c649b477c1ad1fb30d017da72e06f997",
+    "pre-dedup-candidates.jsonl": "64d79722dbc36e78769c2250f256a103ead2f7bda0eefa63b7778ff545193135",
+    "survivors.jsonl": "8cf4de03eab80fabd5680f10bd2d9519c649b477c1ad1fb30d017da72e06f997"
+  },
+  "intermediates": {
+    "intermediate/exact/manifest.json": "f8c52696b1b0cb88d813f5901ea543283d51955145e1a300e3442e66486a5f11",
+    "intermediate/exact/positions.jsonl": "c7aa408c8a38db2f6f6b7cb929168f98783be872f5f927a9ba36d7c9f6b421b8",
+    "intermediate/exact/settings.json": "4517c404547e199fded7a3f77cfcdc0768228de8e8bd05806e5498b1fa0ebc3c",
+    "intermediate/exact/signatures/0000/00000.c4_sig": "5c5843d422448b48a2ebbcc370b5c13b114eb53fa9b79b934ec476bd0df94567",
+    "intermediate/exact/verified.json": "84b15a611926e1689be6530c4e391c0bb79b58351a3c413167a2926b9835b6a2",
+    "intermediate/fuzzy/candidate-pairs.jsonl": "db2506ee9e84df3f36e6d9af06d61422eebfb3a0c350799bf594c8619d0cac09",
+    "intermediate/fuzzy/manifest.json": "54695516143a66f630124fe34c526df8b64f08cf8b5c4a6081665ffadb3c3abf",
+    "intermediate/fuzzy/positions.jsonl": "c7aa408c8a38db2f6f6b7cb929168f98783be872f5f927a9ba36d7c9f6b421b8",
+    "intermediate/fuzzy/settings.json": "651aa135ee584e1a074caab358d52a87d10233aa300a356345f7ad758676b847",
+    "intermediate/fuzzy/signatures/bucket_000/00000.minhash.sig": "2fcd178b8d96b413219bd723accd82bf384b6e3cba81a36eb13fde068c5d10ae",
+    "intermediate/fuzzy/signatures/bucket_001/00000.minhash.sig": "96c8dcd9006d4da829a717930503bb55b3182e59c9f2d3adb9ed8dfe2c9011f8",
+    "intermediate/fuzzy/signatures/bucket_002/00000.minhash.sig": "715331946ace3384d07d8d90e89a73e227012f0cc1850733f458ad40212356da",
+    "intermediate/fuzzy/signatures/bucket_003/00000.minhash.sig": "4b5de9f6ff0097340ce53229d86826297905b12e0936f1884d897f337f4e13df",
+    "intermediate/fuzzy/signatures/bucket_004/00000.minhash.sig": "62898871af8685f86fb1c5d7243827c62ebda417564af3e9769f78dcd43b0e0f",
+    "intermediate/fuzzy/signatures/bucket_005/00000.minhash.sig": "0637aa5b88d3d65eb8c9812517fb3b9ad5e8ce9f8a3320ee349e17d051daed5f",
+    "intermediate/fuzzy/signatures/bucket_006/00000.minhash.sig": "24e087083906396fa346d9c181e53d7ee74ce18d48f27da4e6ec197f3d6b39fa",
+    "intermediate/fuzzy/signatures/bucket_007/00000.minhash.sig": "615a0f5d91cfb92906c8958deb936bc09b7b3f88b59d5d4c9f5238617ee18820",
+    "intermediate/fuzzy/signatures/bucket_008/00000.minhash.sig": "75bf7aafdf46822abc86c7ba71b56088c558daa24a63817913a8368cbcc2822b",
+    "intermediate/fuzzy/signatures/bucket_009/00000.minhash.sig": "649c643d07c4e6f4af368c93c023061959803d9da09e75be5b6333a3258aac1a",
+    "intermediate/fuzzy/signatures/bucket_010/00000.minhash.sig": "cb0782504c1f200a423638a9a65c920546adcae6fa9bd88dcfc7375fd9d97ee0",
+    "intermediate/fuzzy/signatures/bucket_011/00000.minhash.sig": "498b573a7ca68fdb4a7b94f6102900022a4a0bdd703a0d5fd98546755faf3f6d",
+    "intermediate/fuzzy/signatures/bucket_012/00000.minhash.sig": "ac1c39deb65ce2ab6860d796835bf6ab7144b062befc63f461d45e15fa4a71aa",
+    "intermediate/fuzzy/signatures/bucket_013/00000.minhash.sig": "597d330e5cf5e3bb52cfbbc4e1488517d023da830dff7641ccbe86c88a381d24"
+  }
+}

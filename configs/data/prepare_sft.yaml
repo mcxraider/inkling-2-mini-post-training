@@ -1,0 +1,10 @@
+input: data/processed/post-dedup/post-dedup-candidates.jsonl
+processed_dir: data/processed/inkling2-mini-sft-v1
+train_output: data/SFT/train/inkling2-mini-sft-v1.jsonl
+test_output: data/SFT/test/inkling2-mini-sft-v1.jsonl
+seed: 42
+reasoning_effort: low
+report_sequence_length: 4096
+tokenizer:
+  model: thinkingmachines/Inkling-2-Mini
+  revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
