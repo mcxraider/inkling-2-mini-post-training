@@ -12,9 +12,11 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 ├── .env.example               # Kimi, GPT-6.1 Sol judge, W&B, and HF settings. Never commit .env.
 │
 ├── configs/                   # One YAML file per experiment
-│   ├── data/   gen_sft.yaml, gen_replay.yaml, gen_replay_v4.yaml, mix_v6.yaml
+│   ├── data/   gen_sft.yaml, gen_replay.yaml, gen_replay_v4.yaml, mix_v6.yaml,
+│   │           dedup.yaml, prepare_sft.yaml
 │   ├── train/  sft_pilot.yaml, sft_v1.yaml, dpo_v1.yaml
-│   ├── eval/   fast.yaml, full.yaml, external_eval_v2.yaml, multilingual_bench.yaml
+│   ├── eval/   fast.yaml, full.yaml, external_eval_v2.yaml, multilingual_bench.yaml,
+│   │           sft_holdout_v1.yaml, multilingual_bench_sft_holdout_v1.yaml
 │   └── serve/  sglang.yaml, vllm_replay.yaml, vllm_eval.yaml
 │
 ├── prompts/                   # Versioned prompt templates
@@ -24,7 +26,9 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 │   ├── eval/        SEAT and Global-MMLU prompts, Singlish judge rubric
 │   └── style_guide.md         # What counts as good Singlish
 │
-├── data/                      # Gitignored except generated candidate shards (candidates/part-*.jsonl, index.json).
+├── data/                      # Gitignored except generated candidate shards (candidates/part-*.jsonl, index.json)
+│                              # and force-added published releases (combined export, post-dedup,
+│                              # inkling2-mini-sft-v1, data/SFT/, frozen benchmarks, baseline PDF in eval/).
 │                              # Create the directory tree with make init-data.
 │   ├── external/              # Downloaded prompts and inputs, one directory per source
 │   │   ├── tulu3_mixture/
@@ -39,21 +43,29 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 │   ├── generated/<run_id>/    # Raw, unfiltered outputs
 │   │   ├── kimi/              # Singlish tasks, formal English, neighbouring languages
 │   │   └── inkling_base/      # Replay and safety answers
+│   ├── generated/combined/    # Flat shard export (make export-generated)
 │   ├── filtered/<run_id>/     # Survivors and drop_log.jsonl with a reason per drop
 │   ├── processed/sft_v1/      # train.jsonl, val.jsonl, and manifest.json with slice counts
+│   ├── processed/post-dedup/  # Standalone exact → fuzzy dedup output (make dedup-all)
+│   ├── processed/inkling2-mini-sft-v1/  # SFT preparation audit and manifest (make prepare-sft)
+│   ├── SFT/{train,test}/      # Messages-only SFT exports for the trainer
 │   ├── preference/dpo_v1/     # SFT samples, 50 human labels, GPT-6.1 labels, judge agreement, and pairs
 │   └── benchmarks/            # dev and test splits, plus CHECKSUMS
 │       ├── external_eval/     # Frozen v1 SEAT + Global-MMLU zh/ms eval set (kept for prior runs)
 │       ├── external_eval_v2/  # Current frozen eval set, dev/test (make eval-ext-set)
+│       ├── sft_holdout_v1/    # SFT translation holdout supplement (make bench-sft-prepare)
 │       ├── singlish/          # sg_gen, sg_comp, minimal_pairs, mcq, register_leakage
 │       └── regression/        # ifeval, gsm8k (test), math_500, bfcl (subset), flores_200 (devtest), xstest, rabakbench
 │
 ├── src/singlish/              # Importable library code
-│   ├── data/      schema.py, grid.py, generate.py, filters.py, dedup.py,
-│   │              mix.py, decontaminate.py, progress.py, eval_prepare.py, eval_release.py, ...
+│   ├── data/      schema.py, grid.py, generate.py, filters.py, dedup.py, dedup_cli.py,
+│   │              datatrove_dedup.py, embeddings.py, similarity.py, mix.py, decontaminate.py,
+│   │              export_generated.py, prepare_sft.py, sft_holdout.py, progress.py,
+│   │              eval_prepare.py, eval_release.py, ...
 │   ├── train/     sft.py, dpo.py, merge.py
 │   ├── eval/      tasks.py, metrics.py, judge.py, harness.py, report.py,
 │   │              multilingual_bench.py, sync_judge.py, batch_judge.py  # API benchmark: SEAT chrF++, Global-MMLU, LLM judge
+│   │              bench_combine.py  # Offline combined report for base + supplement runs
 │   ├── serve/     client.py  # OpenAI-compatible client for the SGLang endpoint
 │   ├── labeling/  app.py     # Gradio labeling app
 │   └── utils/     io.py, seed.py, run.py
@@ -66,7 +78,11 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 │   ├── 05_eval.py
 │   ├── 06_sample_for_dpo.py
 │   ├── 07_judge_pairs.py
-│   └── 08_train_dpo.py
+│   ├── 08_train_dpo.py
+│   ├── export_generated.py    # make export-generated
+│   ├── prepare_sft.py         # make prepare-sft
+│   ├── prepare_sft_holdout.py # make bench-sft-prepare
+│   └── render_prompt_samples.py
 │
 ├── infra/modal/               # Cloud entry points
 │   ├── serve_sglang.py
@@ -78,7 +94,8 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 │                              # test_eval_prepare.py, test_multilingual_bench.py, ...)
 │
 ├── notebooks/                 # Exploration only
-├── outputs/                   # Gitignored run artifacts under runs/<run_id>/{config,metrics,samples}
+├── outputs/                   # Gitignored run artifacts under runs/<run_id>/{config,metrics,samples};
+│                              # selected benchmark runs, dedup audit, and reference review are force-added
 └── reports/                   # Final tables, figures, and write-up draft
 ```
 
@@ -98,7 +115,7 @@ Make uses `uv run --locked --isolated` to install from `uv.lock` in a temporary 
 
 The generation and dataset assembly commands execute the SFT data pipeline. Training, evaluation, labeling, and deployment remain scaffold integration points. `--check` validates configuration without inference; it does not certify missing source data, native model templates, benchmark references, or provider connectivity. Copy `.env.example` to `.env` when connecting providers. Set `OPENAI_JUDGE_MODEL` to the actual GPT-6.1 Sol ID available to your account, `INKLING_BASE_MODEL` to the base model, and `INKLING_BASE_REVISION` to its pinned tokenizer revision.
 
-The `pipeline` dependency group includes the external-source tools, chrF, symbolic maths, grouped quota selection, and native chat-template validation. Use `uv run --locked --isolated --python 3.12 --group pipeline` for direct pipeline commands; `make test`, `make generate-replay`, and `make build-mix` select this group automatically. The `bench` group (Python 3.12) adds the API-benchmark dependencies (sacrebleu, OpenAI client, pandas, plotting); the `bench-*` targets select it.
+The `pipeline` dependency group includes the external-source tools, chrF, symbolic maths, grouped quota selection, and native chat-template validation. Use `uv run --locked --isolated --python 3.12 --group pipeline` for direct pipeline commands; `make test`, `make generate-replay`, and `make build-mix` select this group automatically. The `bench` group (Python 3.12) adds the API-benchmark dependencies (sacrebleu, OpenAI client, pandas, plotting); the `bench-*` targets select it. The `dedup` group (pinned DataTrove 0.10.1, also included by `pipeline`) backs the `dedup-*` targets.
 
 ## Pull the external SFT inputs
 
@@ -783,7 +800,8 @@ largest-remainder rounding. Related source, contrast, and duplicate groups stay
 in one split; infeasible grouped allocations fail rather than leak groups.
 The source candidate's requested `length` metadata is not used for stratification.
 
-Outputs are ignored data artifacts:
+Outputs are ignored data artifacts by default; the `inkling2-mini-sft-v1` release
+listed below has been force-added to the repository:
 
 - `data/processed/inkling2-mini-sft-v1/cleaned.jsonl`: converted examples before splitting.
 - `reasoning_audit.jsonl` in that directory: original/sanitized reasoning and removed sentence spans and rules.
