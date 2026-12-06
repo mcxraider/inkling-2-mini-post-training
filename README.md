@@ -13,7 +13,7 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 │
 ├── configs/                   # One YAML file per experiment
 │   ├── data/   gen_sft.yaml, gen_replay.yaml, gen_replay_v4.yaml, mix_v6.yaml,
-│   │           dedup.yaml, prepare_sft.yaml
+│   │           dedup.yaml, prepare_sft.yaml, prepare_sft_v2.yaml, prepare_sft_v3.yaml
 │   ├── train/  sft_pilot.yaml, sft_v1.yaml, dpo_v1.yaml
 │   ├── eval/   fast.yaml, full.yaml, external_eval_v2.yaml, multilingual_bench.yaml,
 │   │           sft_holdout_v1.yaml, multilingual_bench_sft_holdout_v1.yaml
@@ -47,7 +47,10 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 │   ├── filtered/<run_id>/     # Survivors and drop_log.jsonl with a reason per drop
 │   ├── processed/sft_v1/      # train.jsonl, val.jsonl, and manifest.json with slice counts
 │   ├── processed/post-dedup/  # Standalone exact → fuzzy dedup output (make dedup-all)
-│   ├── processed/inkling2-mini-sft-v1/  # SFT preparation audit and manifest (make prepare-sft)
+│   ├── processed/inkling2-mini-sft-v1/  # Base SFT preparation audit and manifest (dedup-to-95/5)
+│   ├── processed/sft-mmlu-rehearsal-v1/ # Frozen Global-MMLU rehearsal selection (reused, never resampled)
+│   ├── processed/inkling2-mini-sft-v2/  # Additive SFT audit and manifest (prepare_sft_v2.yaml)
+│   ├── processed/inkling2-mini-sft-v3/  # Current additive SFT audit and manifest (make prepare-sft)
 │   ├── SFT/{train,test}/      # Messages-only SFT exports for the trainer
 │   ├── preference/dpo_v1/     # SFT samples, 50 human labels, GPT-6.1 labels, judge agreement, and pairs
 │   └── benchmarks/            # dev and test splits, plus CHECKSUMS
@@ -60,7 +63,7 @@ A post-training scaffold for improving Singlish generation and comprehension. Th
 ├── src/singlish/              # Importable library code
 │   ├── data/      schema.py, grid.py, generate.py, filters.py, dedup.py, dedup_cli.py,
 │   │              datatrove_dedup.py, embeddings.py, similarity.py, mix.py, decontaminate.py,
-│   │              export_generated.py, prepare_sft.py, sft_holdout.py, progress.py,
+│   │              export_generated.py, prepare_sft.py, sft_supplements.py, sft_holdout.py, progress.py,
 │   │              eval_prepare.py, eval_release.py, ...
 │   ├── train/     sft.py, dpo.py, merge.py
 │   ├── eval/      tasks.py, metrics.py, judge.py, harness.py, report.py,
@@ -760,8 +763,68 @@ as the API benchmark. Build that set once with `make eval-ext-set`, run with
 
 ## Prepare the deduplicated Inkling SFT split
 
+The default `make prepare-sft` now uses `configs/data/prepare_sft_v3.yaml`.
+V3 preserves v2 training (14,621 rows) and its 1,360 test rows, then appends the
+frozen benchmark's 250 Malay and 250 Mandarin rows to test only (1,860 total).
+Frozen prompts and official answers are preserved; dev rows remain excluded.
+Training overlaps, count mismatches and language ID misalignment fail publication.
+Outputs use fresh `inkling2-mini-sft-v3` paths. Existing releases stay unchanged.
+The frozen rehearsal selection is reused without resampling. The following
+section describes the v2 foundation; reproduce it with an explicit v2 config.
+
+The v2 configuration builds the additive `inkling2-mini-sft-v2` release:
+
 ```sh
 make prepare-sft
+```
+
+`configs/data/prepare_sft_v2.yaml` verifies and extends the completed v1 release.
+It preserves all 14,421 Kimi training rows and 760 Kimi test rows in their original
+order and split, then appends 100 Global-MMLU Malay and 100 Mandarin examples to
+training, and the exact 600 frozen `external_eval_v2/test` SEAT examples to test.
+The resulting messages-only exports are `data/SFT/train/inkling2-mini-sft-v2.jsonl`
+(14,621 rows) and `data/SFT/test/inkling2-mini-sft-v2.jsonl` (1,360 rows).
+The 131 Kimi translation benchmark examples already belong to the 760 test rows;
+they are not duplicated. Benchmark and v1 releases remain unchanged.
+
+The pipeline verifies the base manifests, assignments, audits, group integrity
+and split checksums, both external benchmark splits and their release manifest,
+and every existing reference in `data/benchmarks/CHECKSUMS`. SEAT uses frozen
+benchmark prompts and human references verbatim, belongs only to test, and is
+checked for normalized exact source/prompt overlap with base training data.
+
+MMLU selection uses the benchmark's pinned source revision and subject-category
+sampler with seed 42. It selects 100 aligned question IDs shared by Malay and
+Mandarin, excluding current benchmark dev/test and recorded historical IDs
+(currently 570), plus normalized question-and-option duplicates. The existing
+language-specific prompts are paired with official A–D answers. No reasoning is
+invented for either supplement. MMLU rows go only to training to provide rehearsal
+exposure; effectiveness against forgetting still needs post-training evaluation.
+
+The first run freezes MMLU rows, prompts, provenance, source hashes, exclusions,
+selection and file checksums in `data/processed/sft-mmlu-rehearsal-v1/`. It may fetch
+the two pinned source files if absent from the Hugging Face cache. Subsequent runs
+verify and reuse that selection without fetching or resampling. Use
+`HF_HUB_OFFLINE=1 make prepare-sft` when source files and tokenizer assets are
+already cached and network access is unwanted. Missing prerequisites, selection
+shortfalls, corruption and changed frozen identities fail explicitly.
+
+The new preparation audit lives at `data/processed/inkling2-mini-sft-v2/`, with
+aligned cleaned rows, assignments, reasoning audits, warnings, representative
+supplement renderings, source/split counts and input/output hashes. Supplemental
+length bins use v1's cutoffs; the original 95/5 split is never recomputed. New rows
+are schema-validated and rendered with the same pinned native low-effort template;
+sequences above 4,096 tokens are reported without truncation. Outputs are staged,
+input hashes rechecked, and the completion manifest published last. Existing
+output paths are refused. To rebuild into a fresh release, copy the v2 config and
+choose fresh processed/train/test paths; keep the supplement directory to reuse
+the frozen selection, or choose a fresh supplement version if its identity changes.
+Generated v2 data remains ignored and is not committed automatically.
+
+The original dedup-to-95/5 preparation mode remains available explicitly:
+
+```sh
+make prepare-sft ARGS="--config configs/data/prepare_sft.yaml"
 ```
 
 `configs/data/prepare_sft.yaml` prepares the completed dedup export at

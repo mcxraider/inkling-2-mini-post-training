@@ -1,0 +1,15 @@
+base_processed_dir: data/processed/inkling2-mini-sft-v1
+processed_dir: data/processed/inkling2-mini-sft-v2
+train_output: data/SFT/train/inkling2-mini-sft-v2.jsonl
+test_output: data/SFT/test/inkling2-mini-sft-v2.jsonl
+eval_config: configs/eval/external_eval_v2.yaml
+data_root: data
+supplement_dir: data/processed/sft-mmlu-rehearsal-v1
+seat_test_count: 600
+mmlu_per_language: 100
+seed: 42
+reasoning_effort: low
+report_sequence_length: 4096
+tokenizer:
+  model: thinkingmachines/Inkling-2-Mini
+  revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9

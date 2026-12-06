@@ -136,4 +136,4 @@ dedup-exact dedup-fuzzy dedup-all:
 
 .PHONY: prepare-sft
 prepare-sft:
-	$(RUN) --python 3.12 --group pipeline python scripts/prepare_sft.py --config configs/data/prepare_sft.yaml $(ARGS)
+	$(RUN) --python 3.12 --group pipeline python scripts/prepare_sft.py --config configs/data/prepare_sft_v3.yaml $(ARGS)

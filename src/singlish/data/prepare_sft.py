@@ -152,6 +152,9 @@ def native_render(tokenizer, messages, effort):
 
 
 def prepare_sft(config, tokenizer=None):
+    if "base_processed_dir" in config:
+        from singlish.data.sft_supplements import prepare_additive
+        return prepare_additive(config, tokenizer)
     source = Path(config["input"])
     processed = Path(config["processed_dir"])
     destinations = {name: Path(config[f"{name}_output"]) for name in ("train", "test")}
@@ -225,6 +228,15 @@ def prepare_sft(config, tokenizer=None):
               "empty_reasoning": sum(not a["sanitized_reasoning"].strip() for a in audits),
               "unwrapped_answers": sum(a["answer_unwrapped"] for a in audits)},
               "sequence_lengths": {"maximum": max(sequence_lengths), "above_report_length": sum(n > config["report_sequence_length"] for n in sequence_lengths)}}
+    inputs = {source: sha256(source_bytes).hexdigest(), manifest_path: sha256(manifest_bytes).hexdigest(),
+              groups_path: sha256(groups_bytes).hexdigest()}
+    return publish_prepared(config, cleaned, audits, assignments, samples, result, inputs)
+
+
+def publish_prepared(config, cleaned, audits, assignments, samples, result, inputs):
+    processed = Path(config["processed_dir"])
+    destinations = {name: Path(config[f"{name}_output"]) for name in ("train", "test")}
+    splits = [a["split"] for a in assignments]
     processed.parent.mkdir(parents=True, exist_ok=True)
     with release_lock(processed.parent / f".{processed.name}.lock"):
         for path in (processed, *destinations.values()):
@@ -243,8 +255,9 @@ def prepare_sft(config, tokenizer=None):
                 path = Path(temporary) / f"{split}.jsonl"
                 write_jsonl(path, (row for row, name in zip(cleaned, splits, strict=True) if name == split))
                 staged_splits[split] = path
-            if source.read_bytes() != source_bytes or manifest_path.read_bytes() != manifest_bytes or groups_path.read_bytes() != groups_bytes:
-                raise ValueError("Dedup source changed during preparation.")
+            for path, checksum in inputs.items():
+                if sha256(Path(path).read_bytes()).hexdigest() != checksum:
+                    raise ValueError(f"Input changed during preparation: {path}")
             result["files"] = {p.name: sha256(p.read_bytes()).hexdigest() for p in staged.iterdir()}
             result["split_files"] = {str(destinations[s]): sha256(p.read_bytes()).hexdigest() for s, p in staged_splits.items()}
             published = []
@@ -264,8 +277,8 @@ def prepare_sft(config, tokenizer=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Prepare Inkling messages and a length-stratified 95/5 SFT split.")
-    parser.add_argument("--config", default="configs/data/prepare_sft.yaml")
+    parser = argparse.ArgumentParser(description="Prepare a base SFT split or extend it with frozen SEAT and MMLU data.")
+    parser.add_argument("--config", default="configs/data/prepare_sft_v3.yaml")
     args = parser.parse_args()
     result = prepare_sft(yaml.safe_load(Path(args.config).read_text()))
     print(json.dumps({k: result[k] for k in ("records", "counts", "length_cutoffs", "sanitization", "sequence_lengths")}, indent=2))
