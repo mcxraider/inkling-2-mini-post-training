@@ -137,3 +137,18 @@ dedup-exact dedup-fuzzy dedup-all:
 .PHONY: prepare-sft
 prepare-sft:
 	$(RUN) --python 3.12 --group pipeline python scripts/prepare_sft.py --config configs/data/prepare_sft_v3.yaml $(ARGS)
+
+SFT_CONTROL = $(RUN) --python 3.12 --group sft-control $(if $(wildcard .env),--env-file .env) python "src/[1]-sft/train.py"
+.PHONY: sft-check sft-prepare sft-pilot sft-hpo sft-export sft-deploy
+sft-check:
+	$(SFT_CONTROL) check $(ARGS)
+sft-prepare:
+	$(SFT_CONTROL) prepare $(ARGS)
+sft-pilot:
+	$(SFT_CONTROL) pilot $(ARGS)
+sft-hpo:
+	$(SFT_CONTROL) hpo $(ARGS)
+sft-export:
+	$(SFT_CONTROL) export $(ARGS)
+sft-deploy:
+	$(RUN) --python 3.12 --group sft-control $(if $(wildcard .env),--env-file .env) python -m modal deploy "src/[1]-sft/modal_app.py"

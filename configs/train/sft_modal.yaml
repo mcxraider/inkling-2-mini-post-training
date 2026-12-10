@@ -1,0 +1,47 @@
+app_name: inkling-sft
+mode: single
+study_name: inkling-sft-single-v2
+output_root: outputs/sft
+input_volume: inkling-sft-inputs
+output_volume: inkling-sft-runs
+model:
+  id: unsloth/Inkling-2-Mini
+  revision: 78ac8edb76a2b7379a97067be7f1c4ac86d11c99
+  load_in_4bit: false
+tokenizer:
+  id: thinkingmachines/Inkling-2-Mini
+  revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+data:
+  manifest: data/processed/inkling2-mini-sft-v3/manifest.json
+  train: data/SFT/train/inkling2-mini-sft-v3.jsonl
+  test: data/SFT/test/inkling2-mini-sft-v3.jsonl
+max_length: 4096
+reasoning_effort: low
+seed: 42
+trials: 1
+search:
+  learning_rate: [0.0001]
+  rank: [16]
+  alpha_multiplier: [2]
+  target_modules: [attention_mlp]
+  effective_batch_size: [32]
+  epochs: [3]
+loader:
+  num_workers: 2
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 2
+training:
+  batch_size: 1
+  lora_dropout: 0.05
+  weight_decay: 0.001
+  warmup_ratio: 0.05
+  logging_steps: 5
+  eval_steps: 100
+tracking:
+  enabled: false
+  experiment: inkling-sft-single
+  secret: mlflow-credentials
+hub:
+  enabled: false
+  secret: huggingface

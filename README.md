@@ -880,3 +880,53 @@ refused. For changed inputs or preprocessing, copy the config, choose fresh
 processed/train/test paths, and use `make prepare-sft ARGS="--config path/to/config.yaml"`.
 This preparation does not run the mix pipeline's quality judging or additional
 benchmark screening, and it does not start training or make generation calls.
+
+## MLflow tracking server pilot
+
+The local Optuna and one-H100-per-container SFT workflow is implemented in
+`src/[1]-sft/`. Start with `make sft-check`; deployment, pilot, scaling from one
+to four workers, optional MLflow, and adapter/merged Hub export are documented in
+[docs/modal_sft.md](docs/modal_sft.md). This workflow uses
+`configs/train/sft_modal.yaml` and dedicated `sft-*` Make targets; legacy
+`train-sft` targets retain their existing scaffold semantics.
+
+The default SFT config runs exactly one full three-epoch configuration. Set
+`INKLING_SFT_CONFIG=configs/train/sft_modal_hpo.yaml` for the separate six-dimension
+categorical TPE search, using the same config for deployment and controller.
+Both profiles have configurable DataLoaders and optional MLflow curves, performance
+metrics, resolved configuration, and retained/removed artifact references.
+
+`src/ml_flow_erver.py` defines a standalone CPU-only Modal service with proxy
+authentication, one container and one MLflow worker. SQLite metadata and proxied
+artifacts live on the dedicated `mlflow-data` Volume. Deploy when ready:
+
+```sh
+uv run --locked --isolated --python 3.12 --group modal \
+  python -m modal deploy src/ml_flow_erver.py
+```
+
+Use the actual HTTPS URL printed by deployment as `MLFLOW_TRACKING_URI`.
+Create a Modal proxy token separately and supply `Modal-Key: <token-id>` and
+`Modal-Secret: <token-secret>` headers on requests. Modal also accepts
+`Authorization: Bearer <token-id>.<token-secret>`; MLflow clients can set
+`MLFLOW_TRACKING_TOKEN` to that combined value and `MLFLOW_EXPERIMENT_NAME` to
+their experiment, after verifying the connection. Leave MLflow username/password
+variables unset when using bearer authentication. Keep credentials in environment
+variables or Modal Secrets, never source control. See
+[Modal authentication](https://modal.com/docs/guide/webhook-proxy-auth) and
+[MLflow client authentication](https://mlflow.org/docs/latest/self-hosting/architecture/tracking-server/).
+
+The browser dashboard also requires these authentication headers; opening the bare
+URL does not authenticate it. Browser authentication tooling is deferred. The
+SFT client logs metrics, configuration and checkpoint paths while keeping large
+checkpoints on its training Volume. Tracking is disabled until configured.
+
+Before GPU training with tracking enabled, smoke-test the deployed endpoint: confirm unauthenticated
+requests are rejected, then use an authenticated MLflow client to create a fresh
+connection-test run, log a parameter and metric, upload and retrieve a small
+artifact, and read them back by run ID after the server container shuts down and
+restarts. Verify concurrent clients before parallel trials. This skeleton has not
+been deployed or live-tested. SQLite on a Modal Volume is a pilot choice, not a
+validated production database; managed PostgreSQL and backups are deferred.
+SFT HPO and explicit Hub export are implemented in the workflow linked above;
+large checkpoints are not uploaded to MLflow.

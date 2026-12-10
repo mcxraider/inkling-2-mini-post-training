@@ -13,6 +13,13 @@ dependencies = [
 [dependency-groups]
 dev = ["pytest>=8,<10"]
 modal = ["modal==1.6.3"]
+sft-control = [
+    { include-group = "modal" },
+    "optuna==4.9.0",
+    "mlflow-skinny==3.18.0",
+    "huggingface-hub>=1,<2",
+    "transformers>=5,<6",
+]
 dedup = ["datatrove==0.10.1", "regex", "xxhash>=3,<4", "tokenizers>=0.21,<1"]
 external = [
     "huggingface-hub>=1,<2",
@@ -44,11 +51,21 @@ bench = [
     "sacrebleu>=2.4,<3",
     "seaborn>=0.13,<0.14",
 ]
+sft = [
+    "accelerate>=1,<2",
+    "datasets>=3,<5",
+    "mlflow>=2.16,<4",
+    "optuna>=4,<5",
+    "peft>=0.13,<1",
+    "torch>=2.5,<3",
+    "transformers>=5,<6",
+]
 
 [tool.uv.dependency-groups]
 external = { requires-python = "==3.12.*" }
 pipeline = { requires-python = "==3.12.*" }
 bench = { requires-python = "==3.12.*" }
+sft-control = { requires-python = "==3.12.*" }
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]
@@ -58,4 +75,4 @@ build-backend = "hatchling.build"
 packages = ["src/singlish"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "src"]
