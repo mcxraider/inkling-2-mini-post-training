@@ -1,0 +1,140 @@
+{
+  "status": "complete",
+  "config": {
+    "base_processed_dir": "data/processed/inkling2-mini-sft-v1",
+    "processed_dir": "data/processed/inkling2-mini-sft-v3",
+    "train_output": "data/SFT/train/inkling2-mini-sft-v3.jsonl",
+    "test_output": "data/SFT/test/inkling2-mini-sft-v3.jsonl",
+    "eval_config": "configs/eval/external_eval_v2.yaml",
+    "data_root": "data",
+    "supplement_dir": "data/processed/sft-mmlu-rehearsal-v1",
+    "seat_test_count": 600,
+    "mmlu_per_language": 100,
+    "seed": 42,
+    "reasoning_effort": "low",
+    "report_sequence_length": 4096,
+    "tokenizer": {
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
+    },
+    "mmlu_test_per_language": 250
+  },
+  "records": 16481,
+  "base_records": 15181,
+  "inputs": {
+    "data/processed/inkling2-mini-sft-v1/manifest.json": "5398feb33aa1b027a186af345f47674b2e2f0d4957ec54b065d1c0a8200a0cbe",
+    "data/processed/inkling2-mini-sft-v1/assignments.jsonl": "a934849fb571582c6e3361c03f5f9f08d936dcd0b1cda353710fc5376364642b",
+    "data/processed/inkling2-mini-sft-v1/cleaned.jsonl": "60070d9b46b1f82844e305a3645f2babaec8eaf910d37320837a87be5aedc8d9",
+    "data/processed/inkling2-mini-sft-v1/rendered_samples.jsonl": "b595380ce5372c7f172e6882f372da59c57326943a10894734e432b6324b5cae",
+    "data/processed/inkling2-mini-sft-v1/reasoning_audit.jsonl": "e1069a32230e870272eeadecede1bdd68306c6c38395aeed2d5f8fa0d24cba50",
+    "data/processed/inkling2-mini-sft-v1/warnings.jsonl": "ee3a8140c22d17fef0eef0a76e30169abc948a76d1334fa5b025111a9688a895",
+    "data/SFT/train/inkling2-mini-sft-v1.jsonl": "50119fffd94eaf7643d0625490a7e3fcae8a459802657293511d719e44a161dd",
+    "data/SFT/test/inkling2-mini-sft-v1.jsonl": "1bf78976451828ceeaa48943f2257a340d3a909e5f4ec7fff6193affe91d8c89",
+    "data/processed/post-dedup/groups.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "configs/eval/external_eval_v2.yaml": "401d7e32e3d40eb26491d1b5811adae0a56a2ae3eb51a7b5f1c728818038016a",
+    "data/benchmarks/CHECKSUMS": "bc08fe5589d1bcfff7b937e47e08351f500e8c7b70b5cd5e721e8be3457344ea",
+    "data/benchmarks/sft_holdout_v1/test/singlish/samples.jsonl": "7f41a75552ffc8338727ee365c53ec74888dec062cf669a4652b55475067c564",
+    "data/benchmarks/external_eval_v2/manifest.json": "d18508ac5b28d9310b7d16bee415157751bc7deae90e2a870e7b4a10fc218428",
+    "data/benchmarks/external_eval_v2/dev/manifest.json": "8414b333b3a45cecc7b6bb3c0730096aa9ad55f4325a316a0c83f9b7d9b160b5",
+    "data/benchmarks/external_eval_v2/exposure.json": "e4963c934c2e2023db1a8249bc9e80fdb7ed82df8947ec5b1040c690f9b7b021",
+    "data/benchmarks/external_eval_v2/test/manifest.json": "068df47898bf2497ba002eb526ef97928d0a2262865f2f06df78f123af068f21",
+    "data/benchmarks/external_eval_v2/dev/exposure.json": "e4963c934c2e2023db1a8249bc9e80fdb7ed82df8947ec5b1040c690f9b7b021",
+    "data/benchmarks/external_eval_v2/dev/malay/manifest.json": "d4c1c48ba624c208f612f94bb36010ffa73eb6b8581f150439f2a834ea97b930",
+    "data/benchmarks/external_eval_v2/dev/malay/prompts.jsonl": "b960a829b9c507218b4c463d5a4c8a441b83e4e3e4edbd8208dbf835d0566762",
+    "data/benchmarks/external_eval_v2/dev/malay/samples.jsonl": "c8bb487704ce85ced485c7395ca2b5c88be152a59a0235bea361f6d4b0bc4485",
+    "data/benchmarks/external_eval_v2/dev/mandarin/manifest.json": "97b2c737b09ede46b05c8559dd836a32b6224b9b08a67bfd7ffc025ae3443b17",
+    "data/benchmarks/external_eval_v2/dev/mandarin/prompts.jsonl": "cb59892b2f998e4b28b009402de6493fccaf63e054c87bd1e3d529719abba002",
+    "data/benchmarks/external_eval_v2/dev/mandarin/samples.jsonl": "d9f0d14ed78c22aef568dd5e675adb9ab8e4cd1051e64cc8a60b0b222b585a11",
+    "data/benchmarks/external_eval_v2/dev/singlish/manifest.json": "a2ca788962750d46e1759f3eefbee36b5e35e2731734277b943c40c6abbe90ab",
+    "data/benchmarks/external_eval_v2/dev/singlish/prompts.jsonl": "7140a10787c54d4c339d9b58dff68dfc94c8e1587f9f6d0d6e136c107758ac4c",
+    "data/benchmarks/external_eval_v2/dev/singlish/samples.jsonl": "ee6dfe8ecf072a575e8d3837cadb90d5f3b016dc15371c986566efca97b5b8c5",
+    "data/benchmarks/external_eval_v2/test/exposure.json": "e4963c934c2e2023db1a8249bc9e80fdb7ed82df8947ec5b1040c690f9b7b021",
+    "data/benchmarks/external_eval_v2/test/malay/manifest.json": "fe6fb1b0d343e1dc870611c08d3dec991f84944b8f67735a52d7fde657026b95",
+    "data/benchmarks/external_eval_v2/test/malay/prompts.jsonl": "70af6c147caab19d439aab1a3968b3ebe4ccfb71c72c35bc423c0875cc449429",
+    "data/benchmarks/external_eval_v2/test/malay/samples.jsonl": "0b87ddab9e83661ee0a0369fe792b9b217292b6724169d0a0504af840bbfa943",
+    "data/benchmarks/external_eval_v2/test/mandarin/manifest.json": "ee1b3701166cbf958bee7d6af311edddf942e5eed582d7599c50f2103f511079",
+    "data/benchmarks/external_eval_v2/test/mandarin/prompts.jsonl": "9481e5bde024e05eb4c5ea13ae8df39a326654ad6c8f342c2ecb534d0fd4f0bd",
+    "data/benchmarks/external_eval_v2/test/mandarin/samples.jsonl": "7bd11253ab32323dced0e4dc0428d1e2975b77f13e9795965cf3bc17ad42c400",
+    "data/benchmarks/external_eval_v2/test/singlish/manifest.json": "7fe0505c2a6de672d26f1ea3b35f9d0061c165d91140ccf724622864dc923fc2",
+    "data/benchmarks/external_eval_v2/test/singlish/prompts.jsonl": "6c4a60fea4db0ba8b35e27cc972f91220cabeb0d0a27adcff3f3352298fee8a6",
+    "data/benchmarks/external_eval_v2/test/singlish/samples.jsonl": "919ac7a01caabd7dd0bf02cac53dd1162a3cbac5ca69409865bc3d00476c3ed3",
+    "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/prompts/eval/global_mmlu_zh.jinja": "902e5a5a3dfead1536dab432ef07f31d3c253847b6b7919483a2d4d418c37976",
+    "/Users/Jerry_YANG_from.TP/govtech/inkling-post-training/prompts/eval/global_mmlu_ms.jinja": "17b2cfd28ec0ec95d57d2f4a4b2adcccb4f286011589fe4c7bf923ee6b82b518",
+    "data/processed/sft-mmlu-rehearsal-v1/rows.jsonl": "d8bc96aa8a2d416698f9778033ff0f127399039cbc9d36ea49b5e51e57bc1518",
+    "data/processed/sft-mmlu-rehearsal-v1/manifest.json": "14715743e03eb577478ae259103250d95269b9872b6ff590022694cf7f88a912"
+  },
+  "groups_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tokenizer": {
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+    "transformers_version": "5.24.1",
+    "chat_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
+  },
+  "length_cutoffs": {
+    "short_max": 54,
+    "medium_max": 173
+  },
+  "counts": {
+    "train": 14621,
+    "test": 1860
+  },
+  "source_counts": {
+    "global_mmlu_ms": {
+      "train": 100
+    },
+    "global_mmlu_test_ms": {
+      "test": 250
+    },
+    "global_mmlu_test_zh": {
+      "test": 250
+    },
+    "global_mmlu_zh": {
+      "train": 100
+    },
+    "kimi": {
+      "train": 14421,
+      "test": 760
+    },
+    "seat": {
+      "test": 600
+    }
+  },
+  "length_bin_counts": {
+    "short": 6397,
+    "medium": 5032,
+    "long": 5052
+  },
+  "split_bin_counts": {
+    "train": {
+      "short": 5042,
+      "medium": 4780,
+      "long": 4799
+    },
+    "test": {
+      "medium": 252,
+      "short": 1355,
+      "long": 253
+    }
+  },
+  "sanitization": {
+    "modified_traces": 9324,
+    "removed_sentences": 19746,
+    "empty_reasoning": 1633,
+    "unwrapped_answers": 0
+  },
+  "sequence_lengths": {
+    "maximum": 3329,
+    "above_report_length": 0
+  },
+  "files": {
+    "assignments.jsonl": "2b0e06a1710ea4e7b65e4cd1f067883266e87b494914b2256b1b510fb64cec7b",
+    "cleaned.jsonl": "ad6e4ea9229c05030faf1c9272536ac96af3ab64dfe32b81889091db07298c95",
+    "rendered_samples.jsonl": "73a89f56fe2c059dd9e0f580941dcd63ac0566e10df2c3644b08dc2064f2104b",
+    "reasoning_audit.jsonl": "fb7c8a2a8702eab6f0a73f90b6088f02ccf676c6e8a07815bc6c025a4195023d",
+    "warnings.jsonl": "65982cda446e2a8f627314e6f7dfb7724cb00fc7b87bb4001a8e76a7961eefe3"
+  },
+  "split_files": {
+    "data/SFT/train/inkling2-mini-sft-v3.jsonl": "f582be748898b7c46340506f2b53fa0b7ab0095585aaaf7aca7153d58802ac11",
+    "data/SFT/test/inkling2-mini-sft-v3.jsonl": "ea3531002e7b7e55c6ddd59c64a0dd4e28137688ff3d954b8465d49b29a50d53"
+  }
+}

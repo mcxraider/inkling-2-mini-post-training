@@ -1,0 +1,13 @@
+{
+  "tests/test_kimi_generation.py::test_rejects_assistant_explaining_an_assigned_feature": true,
+  "tests/test_kimi_generation.py::test_infeasible_feature_coverage_stops_before_generation": true,
+  "tests/test_replay_generation.py::test_safety_rewrite_is_only_the_input_not_an_answer": true,
+  "tests/test_replay_generation.py::test_generated_public_safety_rewrite_passes_provenance_and_quality_integration": true,
+  "tests/test_multilingual_bench.py::test_seat_prepare_flags_and_shared_order": true,
+  "tests/test_multilingual_bench.py::test_mmlu_excludes_misaligned_subject_and_matches_reference_sampling": true,
+  "tests/test_multilingual_bench.py::test_frozen_data_is_immutable": true,
+  "tests/test_multilingual_bench.py::test_fan_out_sends_identical_prompts_and_resume_skips_done": true,
+  "tests/test_multilingual_bench.py::test_limit_selects_prefix_and_reuse_copies_matching_rows": true,
+  "tests/test_multilingual_bench.py::test_gateway_client_parses_body_and_estimates_cost": true,
+  "tests/test_dedup.py::test_fuzzy_protections[reasoning]": true
+}

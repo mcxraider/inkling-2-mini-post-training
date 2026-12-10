@@ -1,0 +1,36 @@
+{
+  "identity": "e7f970fa19ec7fb24e0a8f9489c06815c2394e1ba20ca73c96da07edc50ffc2f",
+  "source": {
+    "splits": {
+      "train": "f582be748898b7c46340506f2b53fa0b7ab0095585aaaf7aca7153d58802ac11",
+      "test": "ea3531002e7b7e55c6ddd59c64a0dd4e28137688ff3d954b8465d49b29a50d53"
+    },
+    "manifest": "412ac2777e0f8fcfb112a93087bf421578cb2a18b95decc505405ffaf027e80e",
+    "template": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+    "counts": {
+      "train": 14621,
+      "test": 1860
+    }
+  },
+  "stats": {
+    "train": {
+      "rows": 14621,
+      "tokens": 5106889,
+      "maximum": 3329
+    },
+    "test": {
+      "rows": 1860,
+      "tokens": 385688,
+      "maximum": 2602
+    }
+  },
+  "evaluation_role": "tuning",
+  "tokenizer": {
+    "id": "thinkingmachines/Inkling-2-Mini",
+    "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
+  },
+  "files": {
+    "train.jsonl": "adcdc3b6541ba93c9638ff0268cee39e03c591a314b500fd3a742a2f7c1ae007",
+    "test.jsonl": "d8aabf4f23d4c52026f303c54df43c17d7d6109ae46b35fd2481638f84952d0f"
+  }
+}

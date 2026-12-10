@@ -1,0 +1,19 @@
+{
+  "dataset_id": "kumarsujit474/singlish-english-aligned-translation-seat",
+  "files": {
+    "pairs": {
+      "path": "seat.jsonl",
+      "sha256": "b8815ef20a95206823f138b3a0a628bc53f7e97f9e2947b6f9b08e1365cd9612"
+    }
+  },
+  "flags": {
+    "dup_english": 16,
+    "dup_singlish": 6,
+    "identical_pair": 4
+  },
+  "revision": "302667e3ecc97558996a07f386de166293f0f30f",
+  "rows": 1603,
+  "source_file": "SEAT_Dataset.csv",
+  "source_sha256": "8720ef732f880c3e2af0c64f72c9f1a96140f9a667cab499d7338e265f1bb96b",
+  "task": "seat"
+}
